@@ -7,7 +7,6 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
 
 {% assign home = site.data.home %}
 <div class="lab-home">
-  {% assign ongoing_projects = site.data.grants | where: 'status', 'ongoing' %}
   <section class="home-hero hero-copy" aria-labelledby="home-heading">
     <div class="hero-title">
       <h1 id="home-heading">{{ home.hero.name }}</h1>
@@ -59,37 +58,14 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     </div>
   </section>
 
-  {% assign professor = site.data.members.groups | where: 'id', 'professor' | first %}{% assign professor = professor.members | first %}
-  <section class="home-section home-pi" aria-labelledby="pi-heading">
-    <img src="{{ professor.photo | prepend: '/assets/img/members/' | relative_url }}" alt="{{ home.pi.name | escape }}" width="413" height="531" loading="lazy" decoding="async">
-    <div class="pi-copy">
-      <p class="section-label">03 / PRINCIPAL INVESTIGATOR</p>
-      <h2 id="pi-heading">{{ home.pi.name }}</h2>
-      <p class="pi-role" lang="ko">{{ home.pi.role }}</p>
-      <p class="pi-description" lang="ko">{{ home.pi.description }}</p>
-      <ul class="pi-credentials">{% for item in home.pi.credentials %}<li lang="ko">{{ item }}</li>{% endfor %}</ul>
-      <a class="text-link" href="{{ '/professor/' | relative_url }}">View profile <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-
-  <section class="home-section home-projects" aria-labelledby="projects-heading">
-    <div class="section-heading"><div><p class="section-label">04 / FUNDED RESEARCH</p><h2 id="projects-heading">Ongoing funded projects</h2></div><a class="text-link" href="{{ '/projects/' | relative_url }}">All projects <span aria-hidden="true">↗</span></a></div>
-    {% assign ongoing_sorted = ongoing_projects | sort: 'start' | reverse %}
-    <ol class="home-project-list">
-      {% for g in ongoing_sorted %}
-      <li><span class="project-index">0{{ forloop.index }}</span><div><h3 lang="ko">{{ g.title }}</h3><p><span>{{ g.agency }}</span>{% if g.ministry %}, <span>{{ g.ministry }}</span>{% endif %} · {{ g.start }} – {{ g.end }}</p></div></li>
-      {% endfor %}
-    </ol>
-  </section>
-
   <section class="home-section people-story" aria-labelledby="people-heading">
-    <div class="section-heading"><div><p class="section-label">05 / {{ home.people.eyebrow }}</p><h2 id="people-heading" lang="ko">{{ home.people.title | newline_to_br }}</h2><p lang="ko">{{ home.people.description }}</p></div><a class="text-link" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">↗</span></a></div>
+    <div class="section-heading"><div><p class="section-label">03 / {{ home.people.eyebrow }}</p><h2 id="people-heading" lang="ko">{{ home.people.title | newline_to_br }}</h2><p lang="ko">{{ home.people.description }}</p></div><a class="text-link" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">↗</span></a></div>
     {% include student-highlights.liquid %}
     {% assign member_count = 0 %}{% for group in site.data.members.groups %}{% assign member_count = member_count | plus: group.members.size %}{% endfor %}
     <div class="people-links"><p class="team-count">{{ member_count }} <span>people. Shared curiosity.</span></p><a class="text-link" href="{{ '/people/' | relative_url }}">Get to know 4ILab <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ '/photos/' | relative_url }}">View photo albums <span aria-hidden="true">↗</span></a></div>
   </section>
 
-  <section class="home-section home-news" aria-labelledby="news-heading"><div><p class="section-label">06 / LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2><a class="text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">↗</span></a></div><div class="news-stream">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="news-item"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><div>{% include news-content.liquid item=item %}</div></article>{% endfor %}</div></section>
+  <section class="home-section home-news" aria-labelledby="news-heading"><div><p class="section-label">04 / LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2><a class="text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">↗</span></a></div><div class="news-stream">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="news-item"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><div>{% include news-content.liquid item=item %}</div></article>{% endfor %}</div></section>
 
   <section class="home-join" aria-labelledby="join-heading"><div><p class="section-label">{{ home.join.eyebrow }}</p><h2 id="join-heading" lang="ko">{{ home.join.title }}</h2><p lang="ko">{{ home.join.description }}</p></div><div class="join-actions"><a class="home-button" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">↗</span></a><a class="text-link" href="mailto:{{ site.data.recruitment.email }}">{{ home.join.secondary_label }} <span aria-hidden="true">→</span></a></div></section>
 </div>

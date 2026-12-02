@@ -20,16 +20,6 @@ glance:
     - SIGIR
     - ICASSP
     - INTERSPEECH
-# Principal investigator summary. The full profile lives in _pages/professor.md.
-pi:
-  name: "Prof. Yoseob Han"
-  role: "숭실대학교 전자정보공학부 조교수"
-  description: "영상 역문제를 딥러닝으로 푸는 연구를 해 왔으며, CT·MRI 영상 복원에서 출발해 멀티모달 학습과 딥페이크 탐지로 연구를 넓히고 있습니다."
-  credentials:
-    - "KAIST 바이오및뇌공학 박사 (2019)"
-    - "Harvard Medical School · Massachusetts General Hospital 박사후연구원"
-    - "Los Alamos National Laboratory 박사후연구원"
-    - "세계 상위 2% 과학자 선정 (Stanford/Elsevier, 2024)"
 research:
   eyebrow: THE QUESTIONS WE EXPLORE
   title: "우리가 풀고 있는 문제들"

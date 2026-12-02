@@ -111,14 +111,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--global-theme-co
 .venue-track li { display: flex; align-items: center; white-space: nowrap; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--global-text-color); }
 .venue-track li::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--global-theme-color); margin: 0 30px; opacity: .6; }
 @keyframes venue-marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-.home-pi { display: grid; grid-template-columns: 220px 1fr; gap: 55px; align-items: center; border-top: 1px solid var(--global-divider-color); padding-top: 55px; }
-.home-pi > img { width: 100%; height: auto; border-radius: 6px; display: block; }
-.lab-home .home-pi h2 { margin-bottom: 6px; }
-.pi-role { font-size: 14px; font-weight: 500; color: var(--global-theme-color); margin: 0 0 16px; }
-.pi-description { font-size: 14px; color: var(--global-text-color-light); max-width: 620px; word-break: keep-all; }
-.pi-credentials { list-style: none; padding: 0; margin: 20px 0 24px; max-width: 620px; font-size: 13px; }
-.pi-credentials li { padding: 10px 0; border-top: 1px solid var(--global-divider-color); word-break: keep-all; }
-.pi-credentials li:last-child { border-bottom: 1px solid var(--global-divider-color); }
 .people-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .home-section { margin: 85px 0; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 32px; }
@@ -146,7 +138,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--global-theme-co
 .research-spotlight .section-label { color: #c2d4ff; }
 .spotlight-intro h2 { font-size: clamp(2.5rem, 4vw, 3.6rem); font-weight: 500; }
 // Korean headings break between words, not characters, and the Korean spotlight line is longer than the English one.
-.spotlight-intro h2, .section-heading h2, .home-join h2, .home-pi h2 { word-break: keep-all; }
+.spotlight-intro h2, .section-heading h2, .home-join h2 { word-break: keep-all; }
 html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
 .spotlight-intro > p:not(.section-label) { color: #c4d3eb; font-size: 13px; margin: 18px 0 0; }
 .research-spotlight .text-link { color: #dce7ff; }
@@ -159,12 +151,6 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
 .paper-bottom { margin-top: auto; display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 10px; color: #c4d3eb; }
 .paper-bottom > span:last-child { font-size: 24px; color: #c2d4ff; transition: transform .2s; }
 .spotlight-paper:hover .paper-bottom > span:last-child { transform: translate(4px, -4px); }
-.home-projects { border-top: 1px solid var(--global-divider-color); padding-top: 55px; }
-.home-project-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--global-divider-color); }
-.home-project-list li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--global-divider-color); }
-.project-index { font: 11px monospace; color: var(--global-theme-color); padding-top: 6px; }
-.home-project-list h3 { font-size: 18px; line-height: 1.5; margin: 0 0 6px; word-break: keep-all; }
-.home-project-list p { font-size: 12px; color: var(--global-text-color-light); margin: 0; }
 .people-story { border-top: 1px solid var(--global-divider-color); padding-top: 55px; }
 .people-story .section-heading > div > p:last-child { max-width: 560px; }
 .student-highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -205,7 +191,6 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
   .research-spotlight { gap: 30px; padding: 35px; }
   .spotlight-papers { grid-template-columns: 1fr; }
   .spotlight-paper { padding: 22px 0; }
-  .home-pi { grid-template-columns: 170px 1fr; gap: 35px; }
   .home-news { gap: 30px; }
 }
 @media (max-width: 640px) {
@@ -238,12 +223,7 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
   .spotlight-paper h3 { font-size: 26px; }
   .people-story { padding-top: 35px; }
   .student-highlights { grid-template-columns: 1fr; gap: 14px; }
-  .home-projects { padding-top: 35px; }
-  .home-project-list li { grid-template-columns: 32px 1fr; padding: 18px 0; }
-  .home-project-list h3 { font-size: 16px; }
     .home-glance { padding: 20px 0; }
-  .home-pi { grid-template-columns: 1fr; gap: 24px; padding-top: 35px; }
-  .home-pi > img { max-width: 160px; }
   .home-news { grid-template-columns: 1fr; gap: 30px; padding-top: 35px; }
   .news-item { grid-template-columns: 1fr; gap: 8px; }
   .home-join { flex-direction: column; align-items: flex-start; padding: 30px 25px; margin-top: 55px; gap: 25px; }
