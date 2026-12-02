@@ -137,7 +137,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--global-theme-co
 .research-spotlight .section-label { color: #c2d4ff; }
 .spotlight-intro h2 { font-size: clamp(2.5rem, 4vw, 3.6rem); font-weight: 500; }
 // Korean headings break between words, not characters, and the Korean spotlight line is longer than the English one.
-.spotlight-intro h2, .people-copy h2, .section-heading h2, .home-join h2, .home-pi h2 { word-break: keep-all; }
+.spotlight-intro h2, .section-heading h2, .home-join h2, .home-pi h2 { word-break: keep-all; }
 html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
 .spotlight-intro > p:not(.section-label) { color: #c4d3eb; font-size: 13px; max-width: 270px; margin: 20px 0; }
 .research-spotlight .text-link { color: #dce7ff; }
@@ -150,13 +150,21 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
 .paper-bottom { display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 10px; color: #c4d3eb; }
 .paper-bottom > span:last-child { font-size: 24px; color: #c2d4ff; transition: transform .2s; }
 .spotlight-paper:hover .paper-bottom > span:last-child { transform: translate(4px, -4px); }
-.people-story { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 65px; }
-.people-story figure img { width: 100%; height: auto; aspect-ratio: 1.3; object-fit: cover; border-radius: 6px; }
-.people-story figcaption { font: 10px monospace; color: var(--global-text-color-light); margin-top: 12px; }
-.people-copy > p:not(.section-label) { font-size: 14px; color: var(--global-text-color-light); word-break: keep-all; max-width: 390px; }
-.team-faces { display: flex; align-items: center; margin: 24px 0 15px; flex-wrap: wrap; }
-.team-faces img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--global-bg-color); margin-right: -8px; object-fit: cover; object-position: center 25%; }
-.team-faces > span { font-size: 10px; margin-left: 20px; color: var(--global-text-color-light); }
+.home-projects { border-top: 1px solid var(--global-divider-color); padding-top: 55px; }
+.home-project-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--global-divider-color); }
+.home-project-list li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--global-divider-color); }
+.project-index { font: 11px monospace; color: var(--global-theme-color); padding-top: 6px; }
+.home-project-list h3 { font-size: 18px; line-height: 1.5; margin: 0 0 6px; word-break: keep-all; }
+.home-project-list p { font-size: 12px; color: var(--global-text-color-light); margin: 0; }
+.people-story { border-top: 1px solid var(--global-divider-color); padding-top: 55px; }
+.people-story .section-heading > div > p:last-child { max-width: 560px; }
+.student-highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.student-highlights li { border: 1px solid var(--global-divider-color); border-top: 3px solid var(--global-theme-color); border-radius: 6px; background: var(--global-card-bg-color); padding: 24px 22px; }
+.student-highlights h3 { font-size: 17px; font-weight: 600; margin: 0 0 10px; word-break: keep-all; }
+.student-highlights p { font-size: 13px; line-height: 1.8; color: var(--global-text-color-light); margin: 0; word-break: keep-all; }
+.people-story .people-links { align-items: center; margin-top: 26px; }
+.post .student-highlights { margin: 1rem 0 2.2rem; }
+.team-count { font-size: 12px; margin: 0 12px 0 0; }
 .home-news { display: grid; grid-template-columns: .7fr 1.3fr; gap: 60px; border-top: 1px solid var(--global-divider-color); padding-top: 55px; }
 .home-news h2 { font-size: 2.4rem; }
 .news-item { display: grid; grid-template-columns: 85px 1fr; gap: 22px; border-bottom: 1px solid var(--global-divider-color); padding: 20px 0; }
@@ -186,9 +194,7 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
   .research-story-body { padding: 20px 17px; }
   .research-story h3 { font-size: 18px; }
   .research-spotlight { gap: 35px; padding: 35px; }
-  .people-story { gap: 35px; }
   .home-pi { grid-template-columns: 170px 1fr; gap: 35px; }
-  .team-faces > span { width: 100%; margin: 10px 0 0; }
   .home-news { gap: 30px; }
 }
 @media (max-width: 640px) {
@@ -218,13 +224,15 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
   .spotlight-intro h2 { max-width: 260px; }
   html[lang="ko"] .spotlight-intro h2 { font-size: 2.2rem; max-width: 300px; }
   .spotlight-paper h3 { font-size: 26px; }
-  .people-story { grid-template-columns: 1fr; gap: 28px; }
+  .people-story { padding-top: 35px; }
+  .student-highlights { grid-template-columns: 1fr; gap: 14px; }
+  .home-projects { padding-top: 35px; }
+  .home-project-list li { grid-template-columns: 32px 1fr; padding: 18px 0; }
+  .home-project-list h3 { font-size: 16px; }
   .glance-stats > div { padding: 24px 20px; }
   .home-glance { padding: 20px 0; }
   .home-pi { grid-template-columns: 1fr; gap: 24px; padding-top: 35px; }
   .home-pi > img { max-width: 160px; }
-  .people-story figure img { aspect-ratio: 1.45; }
-  .team-faces > span { width: auto; margin: 0 0 0 20px; }
   .home-news { grid-template-columns: 1fr; gap: 30px; padding-top: 35px; }
   .news-item { grid-template-columns: 1fr; gap: 8px; }
   .home-join { flex-direction: column; align-items: flex-start; padding: 30px 25px; margin-top: 55px; gap: 25px; }

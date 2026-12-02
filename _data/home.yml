@@ -56,10 +56,15 @@ research:
 people:
   eyebrow: THE PEOPLE BEHIND THE IDEAS
   title: "함께 질문하고,\n함께 성장합니다."
-  description: "각자의 호기심을 함께 나누며 연구합니다. 논문을 발표하는 순간도, 연구실에서 보내는 평범한 하루도 4ILab의 이야기입니다."
-  image: /assets/img/photos/2026-06-23-03.jpg
-  image_alt: "대한전자공학회 하계종합학술대회 포스터 세션에서 발표하는 구성원들"
-  image_caption: "Poster session · Jeju, June 2026"
+  description: "4ILab의 학생들은 자신의 연구 주제를 이끌고, 논문으로 완성합니다. 구성원들이 최근에 이룬 성과입니다."
+  # Shown on the home page and on /join/. Keep each item to facts that the news and publications pages back up.
+  highlights:
+    - label: "학생 제1저자 논문"
+      text: "석사과정 학생들이 제1저자로 WACV, BMVC, IEEE Access에 논문을 발표했습니다."
+    - label: "장학금 · 연구장려금"
+      text: "한국연구재단 석사과정생 연구장려금과 서울장학재단 AI 대학원 장학생에 선정되었습니다."
+    - label: "국내외 학회 참가"
+      text: "ICEIC 2026(마카오), MICCAI 2025(대전) 등 국내외 학회에 참가해 연구를 나눕니다."
 join:
   eyebrow: YOUR NEXT CHAPTER
   title: "다음 질문을, 함께 풀어볼까요?"

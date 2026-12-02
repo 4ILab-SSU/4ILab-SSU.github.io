@@ -20,7 +20,7 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
       <p class="hero-description" lang="ko">{{ home.hero.description }}</p>
       <div class="home-actions">
         <a class="home-button" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="{{ '/people/' | relative_url }}">Meet the team <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <dl class="glance-stats" aria-label="Lab at a glance">
@@ -70,12 +70,24 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     </div>
   </section>
 
-  <section class="home-section people-story" aria-labelledby="people-heading">
-    <figure><img src="{{ home.people.image | relative_url }}" alt="{{ home.people.image_alt | escape }}" width="1280" height="1151" loading="lazy" decoding="async"><figcaption>{{ home.people.image_caption }}</figcaption></figure>
-    <div class="people-copy"><p class="section-label">04 / {{ home.people.eyebrow }}</p><h2 id="people-heading" lang="ko">{{ home.people.title | newline_to_br }}</h2><p lang="ko">{{ home.people.description }}</p><div class="team-faces" aria-hidden="true">{% assign students = site.data.members.groups | where: 'id', 'graduate' | first %}{% for member in students.members limit: 5 %}<img src="{{ member.photo | prepend: '/assets/img/members/' | relative_url }}" alt="" width="44" height="44" loading="lazy">{% endfor %}{% assign member_count = 0 %}{% for group in site.data.members.groups %}{% assign member_count = member_count | plus: group.members.size %}{% endfor %}<span>{{ member_count }} <span>people. Shared curiosity.</span></span></div><div class="people-links"><a class="text-link" href="{{ '/people/' | relative_url }}">Get to know 4ILab <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ '/photos/' | relative_url }}">View photo albums <span aria-hidden="true">↗</span></a></div></div>
+  <section class="home-section home-projects" aria-labelledby="projects-heading">
+    <div class="section-heading"><div><p class="section-label">04 / FUNDED RESEARCH</p><h2 id="projects-heading">Ongoing funded projects</h2></div><a class="text-link" href="{{ '/projects/' | relative_url }}">All projects <span aria-hidden="true">↗</span></a></div>
+    {% assign ongoing_sorted = ongoing_projects | sort: 'start' | reverse %}
+    <ol class="home-project-list">
+      {% for g in ongoing_sorted %}
+      <li><span class="project-index">0{{ forloop.index }}</span><div><h3 lang="ko">{{ g.title }}</h3><p><span>{{ g.agency }}</span>{% if g.ministry %}, <span>{{ g.ministry }}</span>{% endif %} · {{ g.start }} – {{ g.end }}</p></div></li>
+      {% endfor %}
+    </ol>
   </section>
 
-  <section class="home-section home-news" aria-labelledby="news-heading"><div><p class="section-label">05 / LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2><a class="text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">↗</span></a></div><div class="news-stream">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="news-item"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><div>{% include news-content.liquid item=item %}</div></article>{% endfor %}</div></section>
+  <section class="home-section people-story" aria-labelledby="people-heading">
+    <div class="section-heading"><div><p class="section-label">05 / {{ home.people.eyebrow }}</p><h2 id="people-heading" lang="ko">{{ home.people.title | newline_to_br }}</h2><p lang="ko">{{ home.people.description }}</p></div><a class="text-link" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">↗</span></a></div>
+    {% include student-highlights.liquid %}
+    {% assign member_count = 0 %}{% for group in site.data.members.groups %}{% assign member_count = member_count | plus: group.members.size %}{% endfor %}
+    <div class="people-links"><p class="team-count">{{ member_count }} <span>people. Shared curiosity.</span></p><a class="text-link" href="{{ '/people/' | relative_url }}">Get to know 4ILab <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ '/photos/' | relative_url }}">View photo albums <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="home-section home-news" aria-labelledby="news-heading"><div><p class="section-label">06 / LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2><a class="text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">↗</span></a></div><div class="news-stream">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="news-item"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><div>{% include news-content.liquid item=item %}</div></article>{% endfor %}</div></section>
 
   <section class="home-join" aria-labelledby="join-heading"><div><p class="section-label">{{ home.join.eyebrow }}</p><h2 id="join-heading" lang="ko">{{ home.join.title }}</h2><p lang="ko">{{ home.join.description }}</p></div><div class="join-actions"><a class="home-button" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">↗</span></a><a class="text-link" href="mailto:{{ site.data.recruitment.email }}">{{ home.join.secondary_label }} <span aria-hidden="true">→</span></a></div></section>
 </div>

@@ -1,0 +1,6 @@
+{% comment %} What members have achieved; shown on the home page and the join page. Edit the list in _data/home.yml. {% endcomment %}
+<ul class="student-highlights">
+  {% for item in site.data.home.people.highlights %}
+  <li><h3 lang="ko">{{ item.label }}</h3><p lang="ko">{{ item.text }}</p></li>
+  {% endfor %}
+</ul>

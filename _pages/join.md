@@ -14,6 +14,10 @@ We welcome inquiries from students interested in AI for imaging and information,
   <p>{{ site.data.recruitment.notice }}</p>
 </div>
 
+## What our members achieve
+
+{% include student-highlights.liquid %}
+
 ## Research topics
 
 - Medical image reconstruction and analysis (MRI/CT) — *preferred*
