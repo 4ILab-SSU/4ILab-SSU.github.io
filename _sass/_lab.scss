@@ -137,21 +137,26 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--global-theme-co
 .research-story-body > p:not(.section-label) { color: var(--global-text-color-light); font-size: 13px; line-height: 1.8; word-break: keep-all; margin-bottom: 24px; }
 .story-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--global-divider-color); padding-top: 14px; margin-top: auto; font-size: 9px; letter-spacing: .2px; }
 .story-bottom > span:last-child { font-size: 20px; }
-.research-spotlight { display: grid; grid-template-columns: .9fr 1.1fr; gap: 75px; background: #10385f; color: #f7f9fc; padding: 55px; border-radius: 8px; }
+// The intro runs across the top; the featured papers sit below it in three columns.
+.research-spotlight { display: grid; grid-template-columns: 1fr; gap: 44px; background: #10385f; color: #f7f9fc; padding: 55px; border-radius: 8px; }
+.spotlight-intro { display: grid; grid-template-columns: 1fr auto; column-gap: 40px; align-items: end; }
+.spotlight-intro > .section-label, .spotlight-intro > h2 { grid-column: 1 / -1; }
+.spotlight-intro > h2 { margin-bottom: 0; }
+.spotlight-intro h2 br { display: none; }
 .research-spotlight .section-label { color: #c2d4ff; }
 .spotlight-intro h2 { font-size: clamp(2.5rem, 4vw, 3.6rem); font-weight: 500; }
 // Korean headings break between words, not characters, and the Korean spotlight line is longer than the English one.
 .spotlight-intro h2, .section-heading h2, .home-join h2, .home-pi h2 { word-break: keep-all; }
 html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
-.spotlight-intro > p:not(.section-label) { color: #c4d3eb; font-size: 13px; max-width: 270px; margin: 20px 0; }
+.spotlight-intro > p:not(.section-label) { color: #c4d3eb; font-size: 13px; margin: 18px 0 0; }
 .research-spotlight .text-link { color: #dce7ff; }
-.spotlight-papers { display: flex; flex-direction: column; justify-content: center; }
-.spotlight-paper { display: block; padding: 24px 0; color: #fff !important; border-top: 1px solid #526b8b; }
-.spotlight-paper:last-child { border-bottom: 1px solid #526b8b; }
+.spotlight-papers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; }
+.spotlight-paper { display: flex; flex-direction: column; padding: 24px 0 4px; color: #fff !important; border-top: 1px solid #526b8b; }
+.spotlight-papers .spotlight-note { grid-column: 1 / -1; }
 .paper-index { color: #c2d4ff; font-size: 10px; letter-spacing: 1px; }
-.spotlight-paper h3 { font-size: 28px; margin: 13px 0 10px; }
+.spotlight-paper h3 { font-size: 26px; margin: 13px 0 10px; }
 .spotlight-paper > p { font-size: 13px; color: #c4d3eb; word-break: keep-all; margin-bottom: 17px; }
-.paper-bottom { display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 10px; color: #c4d3eb; }
+.paper-bottom { margin-top: auto; display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 10px; color: #c4d3eb; }
 .paper-bottom > span:last-child { font-size: 24px; color: #c2d4ff; transition: transform .2s; }
 .spotlight-paper:hover .paper-bottom > span:last-child { transform: translate(4px, -4px); }
 .home-projects { border-top: 1px solid var(--global-divider-color); padding-top: 55px; }
@@ -197,7 +202,9 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
   .research-stories { gap: 14px; }
   .research-story-body { padding: 20px 17px; }
   .research-story h3 { font-size: 18px; }
-  .research-spotlight { gap: 35px; padding: 35px; }
+  .research-spotlight { gap: 30px; padding: 35px; }
+  .spotlight-papers { grid-template-columns: 1fr; }
+  .spotlight-paper { padding: 22px 0; }
   .home-pi { grid-template-columns: 170px 1fr; gap: 35px; }
   .home-news { gap: 30px; }
 }
@@ -223,11 +230,11 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
   .research-story-body { padding: 25px; }
   .research-story h3 { font-size: 23px; }
   .research-story-body > p:not(.section-label) { font-size: 14px; }
-  .research-spotlight { grid-template-columns: 1fr; gap: 25px; padding: 30px 25px; }
+  .research-spotlight { gap: 25px; padding: 30px 25px; }
+  .spotlight-intro { grid-template-columns: 1fr; }
+  .spotlight-intro > .text-link { justify-self: start; margin-top: 16px; }
   .spotlight-intro h2 { font-size: 2.6rem; }
-  .spotlight-intro h2 br { display: none; }
-  .spotlight-intro h2 { max-width: 260px; }
-  html[lang="ko"] .spotlight-intro h2 { font-size: 2.2rem; max-width: 300px; }
+  html[lang="ko"] .spotlight-intro h2 { font-size: 2.2rem; }
   .spotlight-paper h3 { font-size: 26px; }
   .people-story { padding-top: 35px; }
   .student-highlights { grid-template-columns: 1fr; gap: 14px; }
@@ -266,7 +273,7 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
 .lab-footer .footer-bottom span { color: #c4d3eb; }
 
 .lab-home .home-join p:not(.section-label) { color: #354b69; }
-.spotlight-note { color: #c4d3eb; font-size: 10px; margin: 15px 0 0; }
+.spotlight-note { color: #c4d3eb; font-size: 10px; margin: 22px 0 0; }
 
 /* High-contrast research badges, shared by the legend and paper entries. */
 .publication-areas { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 30px; }
