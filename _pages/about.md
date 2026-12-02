@@ -7,15 +7,15 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
 
 {% assign home = site.data.home %}
 <div class="lab-home">
-  {% capture journal_count %}{% bibliography_count --query @article %}{% endcapture %}
-  {% capture conference_count %}{% bibliography_count --query @inproceedings %}{% endcapture %}
   {% assign ongoing_projects = site.data.grants | where: 'status', 'ongoing' %}
-  <section class="home-hero" aria-labelledby="home-heading">
-    <div class="hero-copy">
+  <section class="home-hero hero-copy" aria-labelledby="home-heading">
+    <div class="hero-title">
       <h1 id="home-heading">{{ home.hero.name }}</h1>
       <p class="hero-full-name">{{ home.hero.full_name | escape }}</p>
       <p class="hero-korean-name" lang="ko">{{ home.hero.name_ko | escape }}</p>
       <p class="hero-affiliation"><span>{{ home.hero.affiliation }}</span><span>{{ home.hero.location }}</span></p>
+    </div>
+    <div class="hero-lead">
       <p class="hero-tagline">{{ home.hero.headline }} <span>{{ home.hero.headline_accent }}</span></p>
       <p class="hero-description" lang="ko">{{ home.hero.description }}</p>
       <div class="home-actions">
@@ -23,12 +23,6 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
         <a class="text-link" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <dl class="glance-stats" aria-label="Lab at a glance">
-      <div><dt>Journal papers</dt><dd>{{ journal_count | strip }}</dd></div>
-      <div><dt>Conference papers</dt><dd>{{ conference_count | strip }}</dd></div>
-      <div><dt>Patents filed &amp; registered</dt><dd>{{ site.data.patents.size }}</dd></div>
-      <div><dt>Ongoing funded projects</dt><dd>{{ ongoing_projects.size }}</dd></div>
-    </dl>
   </section>
 
   <section class="home-glance" aria-label="Published in">
