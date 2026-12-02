@@ -1,13 +1,9 @@
----
-layout: page
-title: Yoseob Han, Ph.D.
-permalink: /professor/
-description: Assistant Professor · IT Convergence Major, Department of Electronic Engineering, Soongsil University
-nav: false
----
-
 {% assign professor = site.data.members.groups | where: 'id', 'professor' | first %}
 {% assign professor = professor.members | first %}
+<div class="professor-heading">
+  <div class="professor-name">Yoseob Han, Ph.D.</div>
+  <div class="professor-affiliation">Assistant Professor · IT Convergence Major, Department of Electronic Engineering, Soongsil University</div>
+</div>
 <div class="professor-intro">
   <img class="professor-portrait" src="{{ professor.photo | prepend: '/assets/img/members/' | relative_url }}" alt="Yoseob Han · 한요섭" width="180" height="232">
 <div class="contact-block">
@@ -21,11 +17,8 @@ nav: false
   </p>
 </div>
 </div>
-
-Yoseob Han is an Assistant Professor in the Department of Electronic Engineering at Soongsil University, where he leads 4ILab. His research focuses on solving inverse problems in imaging with deep learning — from CT/MRI reconstruction and interior tomography to multimodal generation, retrieval and deepfake detection. He was selected as one of the World's Top 2% Scientists in 2024.
-
-## Education
-
+<p class="professor-bio" markdown="span">Yoseob Han is an Assistant Professor in the Department of Electronic Engineering at Soongsil University, where he leads 4ILab. His research focuses on solving inverse problems in imaging with deep learning — from CT/MRI reconstruction and interior tomography to multimodal generation, retrieval and deepfake detection. He was selected as one of the World's Top 2% Scientists in 2024.</p>
+<h3>Education</h3>
 <ul class="prof-timeline">
   <li>
     <div class="tl-title">Ph.D. in Bio and Brain Engineering, KAIST</div>
@@ -40,9 +33,7 @@ Yoseob Han is an Assistant Professor in the Department of Electronic Engineering
     <div class="tl-meta">Feb. 2013</div>
   </li>
 </ul>
-
-## Experience
-
+<h3>Experience</h3>
 <ul class="prof-timeline">
   <li>
     <div class="tl-title">Assistant Professor, Soongsil University</div>
@@ -61,11 +52,3 @@ Yoseob Han is an Assistant Professor in the Department of Electronic Engineering
     <div class="tl-meta">Nov. 2019 – Sep. 2020 · Applied Mathematics and Plasma Physics (T-5) and Applied Modern Physics (P-21) · Deep learning for limited-view tomography of dynamic processes</div>
   </li>
 </ul>
-
-## Selected publications
-
-<div class="publications">
-  {% bibliography --group_by none --query @*[selected=true]* %}
-</div>
-
-See the full list on the [publications]({{ '/publications/' | relative_url }}) page.

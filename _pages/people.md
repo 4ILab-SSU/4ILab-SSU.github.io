@@ -1,23 +1,22 @@
 ---
 layout: page
-title: researchers & students
-nav_title: people
+title: people
 permalink: /people/
-description: Researchers and students of 4ILab.
+description: Members of 4ILab.
 nav: true
 nav_order: 1
-dropdown: true
-children:
-  - title: professor
-    permalink: /professor/
-  - title: researchers & students
-    permalink: /people/
 ---
 
 {% assign icon_map = "github:fa-brands fa-github|scholar:ai ai-google-scholar|linkedin:fa-brands fa-linkedin|youtube:fa-brands fa-youtube|homepage:fa-solid fa-house|twitter:fa-brands fa-x-twitter|orcid:ai ai-orcid" | split: "|" %}
 
 {% for group in site.data.members.groups %}
-{% if group.id == 'professor' %}{% continue %}{% endif %}
+{% if group.id == 'professor' %}
+<div class="members-group members-professor" id="professor">
+  <h2>{{ group.title }}</h2>
+{% include professor-profile.liquid %}
+</div>
+{% continue %}
+{% endif %}
 <div class="members-group" id="{{ group.id }}">
   <h2>{{ group.title }}</h2>
   {% if group.note %}<p class="members-note">{{ group.note }}</p>{% endif %}
