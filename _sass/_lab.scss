@@ -157,11 +157,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--global-theme-co
 html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
 .spotlight-intro > p:not(.section-label) { color: #c4d3eb; font-size: 13px; margin: 18px 0 0; }
 .research-spotlight .text-link { color: #dce7ff; }
-.spotlight-papers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; }
+.spotlight-papers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 30px; }
+@media (max-width: 1199px) { .spotlight-papers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .spotlight-paper { display: flex; flex-direction: column; padding: 24px 0 4px; color: #fff !important; border-top: 1px solid #526b8b; }
 .spotlight-papers .spotlight-note { grid-column: 1 / -1; }
 .paper-index { color: #c2d4ff; font-size: 10px; letter-spacing: 1px; }
-.spotlight-paper h3 { font-size: 26px; margin: 13px 0 10px; }
+.spotlight-paper h3 { font-size: 23px; line-height: 1.3; margin: 13px 0 10px; }
 .spotlight-paper > p { font-size: 13px; color: #c4d3eb; word-break: keep-all; margin-bottom: 17px; }
 .paper-bottom { margin-top: auto; display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 10px; color: #c4d3eb; }
 .paper-bottom > span:last-child { font-size: 24px; color: #c2d4ff; transition: transform .2s; }

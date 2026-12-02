@@ -1,5 +1,5 @@
 # "Latest research highlight" box on the home page. Edit freely.
-title: Papers accepted to WACV 2027 and BMVC 2026
+title: Papers accepted to WACV 2027, BMVC 2026 and MICCAI 2026
 items:
   - title: "TMAL: Topology-preserving Multi-offset Affinity Learning for Curvilinear Structure Segmentation"
     short_title: TMAL
@@ -19,4 +19,10 @@ items:
     summary: "눈의 움직임을 따라가며, 시선의 방향을 더 잘 이해하는 방법을 탐구합니다."
     url: /publications/#lee2026eyetag
     authors: Jungmin Lee, Niamat Ullah⁺, Yoseob Han⁺
+  - title: "Improved Vascular Segmentation via Binary Flow Matching with Straight-Path Regularization"
+    short_title: Binary Flow Matching
+    venue: MICCAI 2026
+    summary: "플로 매칭으로, 확산 모델보다 적은 단계에 혈관을 분할하는 방법을 연구합니다."
+    url: /publications/#kim2026bfm
+    authors: Yongjun Kim, Kyong Hwan Jin, Yoseob Han, Kanghyun Ryu
 note: "* equal contribution · ⁺ corresponding authors"
