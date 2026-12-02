@@ -48,7 +48,6 @@
         - { kind: paper, label: "MICCAI 2026", url: "https://papers.miccai.org/miccai-2026/0492-Paper1869.html" }
         - { kind: paper, label: "ICASSP 2026", url: "https://doi.org/10.1109/ICASSP55912.2026.11465038" }
         - { kind: paper, label: "IEEE Access 2025", url: "https://ieeexplore.ieee.org/document/11218923" }
-        - { kind: code, label: "Vessel segmentation", url: "https://github.com/4ILab-SSU/vessel-segmentation" }
         - { kind: code, label: "BFM", url: "https://github.com/YongjunKim98/BFM" }
         - { kind: code, label: "CoMed-SAM", url: "https://github.com/hunzo300/CoMed-SAM" }
     - title: "Imaging beyond medicine"

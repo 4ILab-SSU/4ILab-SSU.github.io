@@ -9,8 +9,8 @@ nav_order: 8
 
 <div class="contact-block">
   <h3>Office</h3>
-  <p>🏢 Room 1106, Hyeongnam Engineering Building (형남공학관)</p>
-  <p>📞 +82-2-828-7150 &nbsp;·&nbsp; ✉️ <a href="mailto:yoseob.han@ssu.ac.kr">yoseob.han@ssu.ac.kr</a></p>
+  <p>Room 1106, Hyeongnam Engineering Building (형남공학관)</p>
+  <p>+82-2-828-7150 &nbsp;·&nbsp; <a href="mailto:yoseob.han@ssu.ac.kr">yoseob.han@ssu.ac.kr</a></p>
 </div>
 
 <div class="contact-block">

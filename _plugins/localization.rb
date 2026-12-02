@@ -47,7 +47,11 @@ module LabLocalization
         source.data['localized'] = true
         english = Jekyll::PageWithoutAFile.new(site, site.source, 'en', name)
         english.content = source.content.dup
-        english.data = source.data.dup.merge('lang' => 'en', 'permalink' => '/en' + source.url, 'nav' => false, 'sitemap' => true)
+        # Single news items are one-line pages; keep them out of the sitemap and search results.
+        news_item = source.respond_to?(:collection) && source.collection&.label == 'news'
+        source.data['sitemap'] = false if news_item
+        source.data['noindex'] = true if news_item
+        english.data = source.data.dup.merge('lang' => 'en', 'permalink' => '/en' + source.url, 'nav' => false, 'sitemap' => !news_item)
         site.pages << english
         source.data['lang'] = 'ko'
         # News is written in English; the root edition shows the Korean text and lists keep the English one.
@@ -131,8 +135,19 @@ module LabLocalization
       link['href'] = site.config['url'] + (locale == 'en' ? '/en' : '') + path
       head.add_child(link)
     end
-    html.css('meta[name="description"], meta[property="og:description"], meta[property="og:title"]').each do |node|
+    html.css('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').each do |node|
       node['content'] = translate(node['content'], dictionary)
+    end
+    # Share titles follow the translated <title>; a page named like the site is not repeated.
+    html.css('meta[property="og:title"], meta[name="twitter:title"]').each do |node|
+      node['content'] = node['content'].split(' | ').map { |part| dictionary[normalize(part)] || part }.uniq.join(' | ')
+    end
+    html.css('meta[property="og:locale"]').each { |node| node['content'] = lang == 'ko' ? 'ko_KR' : 'en_US' }
+    html.css('meta[name="twitter:card"]').each { |node| node['content'] = 'summary_large_image' }
+    if page.data['noindex']
+      robots = Nokogiri::XML::Node.new('meta', html)
+      robots['name'] = 'robots'; robots['content'] = 'noindex, follow'
+      head.add_child(robots)
     end
     payload = Nokogiri::XML::Node.new('script', html)
     payload['type'] = 'application/json'; payload['id'] = 'site-language-data'

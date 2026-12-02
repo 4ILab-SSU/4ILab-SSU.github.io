@@ -23,4 +23,4 @@ nav_order: 5
 </div>
 {% endfor %}
 
-Online lecture: [딥러닝 강좌할껀데 실습만 합니다 (Goorm EDU)](https://edu.goorm.io/lecture/19373/) · Video lectures on [YouTube](https://www.youtube.com/@hanyoseob).
+Video lectures: [YouTube](https://www.youtube.com/@hanyoseob).

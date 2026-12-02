@@ -11,14 +11,13 @@ nav: false
 <div class="professor-intro">
   <img class="professor-portrait" src="{{ professor.photo | prepend: '/assets/img/members/' | relative_url }}" alt="Yoseob Han · 한요섭" width="180" height="232">
 <div class="contact-block">
-  <p>🏢 Room 1106, Hyeongnam Engineering Building (형남공학관), Soongsil University</p>
-  <p>📞 +82-2-828-7150 &nbsp;·&nbsp; ✉️ <a href="mailto:yoseob.han@ssu.ac.kr">yoseob.han@ssu.ac.kr</a></p>
+  <p>Room 1106, Hyeongnam Engineering Building (형남공학관), Soongsil University</p>
+  <p>+82-2-828-7150 &nbsp;·&nbsp; <a href="mailto:yoseob.han@ssu.ac.kr">yoseob.han@ssu.ac.kr</a></p>
   <p>
     <a class="link-pill" href="https://scholar.google.com/citations?user=awRbnvQAAAAJ">Google Scholar</a>
     <a class="link-pill" href="https://github.com/hanyoseob">GitHub</a>
     <a class="link-pill" href="https://www.linkedin.com/in/yoseob-han-650988127/">LinkedIn</a>
     <a class="link-pill" href="https://www.youtube.com/@hanyoseob">YouTube</a>
-    <a class="link-pill" href="https://edu.goorm.io/lecture/19373/">Goorm EDU lecture</a>
   </p>
 </div>
 </div>
