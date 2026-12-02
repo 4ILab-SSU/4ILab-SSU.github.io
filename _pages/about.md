@@ -17,10 +17,12 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     </div>
     <div class="hero-lead">
       <p class="hero-tagline">{{ home.hero.headline }} <span>{{ home.hero.headline_accent }}</span></p>
-      <p class="hero-description" lang="ko">{{ home.hero.description }}</p>
-      <div class="home-actions">
-        <a class="home-button" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">→</span></a>
+      <div class="hero-lead-body">
+        <p class="hero-description" lang="ko">{{ home.hero.description }}</p>
+        <div class="home-actions">
+          <a class="home-button" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </section>
