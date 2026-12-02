@@ -150,7 +150,7 @@ groups:
         photo: hyeongjun-kim.jpg
         email: gudwns1404@soongsil.ac.kr
         department: Electronic Engineering (EE)
-        since: "2025.09"
+        since: "2026.03"
         interests: [Object Detection, Synthetic Data Generation]
       - name: Minchang Kim
         role: M.S. Student
@@ -158,7 +158,7 @@ groups:
         photo: minchang-kim.jpg
         email: minchang@soongsil.ac.kr
         department: Computer Software (CS)
-        since: "2026.02"
+        since: "2026.03"
         interests: [Deepfake Detection, Reinforcement Learning]
         links:
           github: https://github.com/alsckd99
