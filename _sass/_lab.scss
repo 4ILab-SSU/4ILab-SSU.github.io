@@ -84,6 +84,60 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--global-theme-co
   .research-area-visual { max-width: 420px; }
   .research-theme-grid { grid-template-columns: 1fr; }
 }
+// Join page: written for undergraduates deciding whether to start research.
+.join-page > section { margin: 0 0 64px; }
+.join-page h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.4px; margin: 0; word-break: keep-all; }
+.join-page h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; word-break: keep-all; }
+.join-lead { background: linear-gradient(150deg, #12406c, #0a1d36); color: #f3f6fc; border-radius: 10px; padding: 48px; }
+.join-page .join-lead h2 { color: #fff; font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.3; margin-bottom: 16px; }
+.join-lead p { color: #cddaf0; max-width: 680px; line-height: 1.85; margin: 0 0 28px; word-break: keep-all; }
+.join-lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+.join-button { display: inline-flex; gap: 12px; align-items: center; background: #fff; color: #10385f !important; font-weight: 600; font-size: .92rem; padding: 13px 22px; border-radius: 6px; text-decoration: none !important; }
+.join-button:hover { background: #dce7ff; }
+.join-button span { color: #10385f; }
+.join-text-link { font-size: .88rem; font-weight: 600; border-bottom: 1px solid currentColor; padding-bottom: 3px; text-decoration: none !important; white-space: nowrap; }
+.join-lead .join-text-link { color: #dce7ff !important; }
+.join-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 22px; }
+.join-heading > p { font-size: .82rem; color: var(--global-text-color-light); margin: 0; }
+.join-paths { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.join-path { position: relative; border: 1px solid var(--global-divider-color); border-top: 3px solid var(--global-theme-color); border-radius: 8px; background: var(--global-card-bg-color); padding: 22px 20px; }
+.join-path-stage { display: block; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; color: var(--global-theme-color); margin-bottom: 10px; }
+.join-page .join-path h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.join-path p { font-size: .86rem; line-height: 1.75; color: var(--global-text-color-light); margin: 0; word-break: keep-all; }
+.join-roadmap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.join-roadmap li { border-top: 1px solid var(--global-divider-color); padding-top: 16px; }
+.join-step-number { display: block; font: 11px monospace; color: var(--global-theme-color); margin-bottom: 10px; }
+.join-roadmap p, .join-apply p, .join-topic p { font-size: .86rem; line-height: 1.75; color: var(--global-text-color-light); margin: 0; word-break: keep-all; }
+.join-team { margin: 26px 0 0; padding: 16px 20px; border-radius: 8px; background: color-mix(in srgb, var(--global-theme-color) 9%, transparent); font-size: .92rem; word-break: keep-all; }
+.join-page .student-highlights { margin: 0; }
+.join-topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.join-topic { display: block; border: 1px solid var(--global-divider-color); border-radius: 8px; background: var(--global-card-bg-color); padding: 22px; color: var(--global-text-color) !important; text-decoration: none !important; transition: border-color .2s; }
+.join-topic:hover { border-color: var(--global-theme-color); }
+.join-topic-label { display: block; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; color: var(--global-theme-color); margin-bottom: 10px; }
+.join-page .join-topic h3 { line-height: 1.5; margin-bottom: 8px; }
+.join-faq details { border-top: 1px solid var(--global-divider-color); }
+.join-faq details:last-child { border-bottom: 1px solid var(--global-divider-color); }
+.join-faq summary { cursor: pointer; padding: 16px 28px 16px 0; font-weight: 600; position: relative; list-style: none; word-break: keep-all; }
+.join-faq summary::-webkit-details-marker { display: none; }
+.join-faq summary::after { content: "+"; position: absolute; right: 4px; top: 13px; font-size: 1.2rem; font-weight: 400; color: var(--global-theme-color); }
+.join-faq details[open] summary::after { content: "−"; }
+.join-faq details p { margin: 0 0 18px; max-width: 760px; color: var(--global-text-color-light); line-height: 1.8; word-break: keep-all; }
+.join-apply { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.join-apply li { display: grid; grid-template-columns: 36px 1fr; border: 1px solid var(--global-divider-color); border-radius: 8px; background: var(--global-card-bg-color); padding: 22px; }
+.join-apply .join-step-number { padding-top: 4px; }
+.join-contact { font-size: 1.1rem; font-weight: 600; margin: 0 0 14px; }
+.join-forms { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 26px; font-size: .84rem; color: var(--global-text-color-light); }
+.join-forms .link-pill { margin: 0; }
+.join-who { width: 100%; font-size: .9rem; }
+.join-who th, .join-who td { padding: 11px 12px; border-top: 1px solid var(--global-divider-color); text-align: left; }
+.join-explore { font-size: .92rem; border-top: 1px solid var(--global-divider-color); padding-top: 22px; }
+.join-explore strong { margin-right: 12px; }
+@media (max-width: 900px) {
+  .join-page > section { margin-bottom: 48px; }
+  .join-lead { padding: 32px 24px; }
+  .join-topics, .join-apply { grid-template-columns: 1fr; }
+  .join-paths, .join-roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 // Lab life hub: previews of news, photo albums and the conference calendar.
 .lab-life-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .lab-life-card { border: 1px solid var(--global-divider-color); border-radius: 8px; background: var(--global-card-bg-color); padding: 26px; min-width: 0; }

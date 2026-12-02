@@ -7,59 +7,75 @@ nav: true
 nav_order: 7
 ---
 
-We welcome inquiries from students interested in AI for imaging and information, including undergraduate research and graduate study.
+{% assign copy = site.data.join[page.lang] %}
+{% assign rec = site.data.recruitment %}
+{% assign counts = "postdocs,phd,ms,undergraduate" | split: "," %}
+{% assign n_post = 0 %}{% assign n_grad = 0 %}{% assign n_ug = 0 %}
+{% for group in site.data.members.groups %}
+  {% if group.id == 'postdocs' %}{% assign n_post = group.members.size %}{% endif %}
+  {% if group.id == 'phd' or group.id == 'ms' %}{% assign n_grad = n_grad | plus: group.members.size %}{% endif %}
+  {% if group.id == 'undergraduate' %}{% assign n_ug = group.members.size %}{% endif %}
+{% endfor %}
+<div class="join-page">
+  <section class="join-lead">
+    <h2>{{ copy.lead_title }}</h2>
+    <p>{{ copy.lead }}</p>
+    <div class="join-lead-actions">
+      <a class="join-button" href="mailto:{{ rec.email }}?subject={{ copy.mail_subject | url_encode }}">{{ copy.cta_primary }} <span aria-hidden="true">→</span></a>
+      <a class="join-text-link" href="{{ '/research/' | relative_url }}">{{ copy.cta_secondary }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 
-<div class="contact-block">
-  <h2>Recruitment notice · 모집 안내</h2>
-  <p>{{ site.data.recruitment.notice }}</p>
-</div>
+  <section aria-labelledby="join-paths">
+    <div class="join-heading"><h2 id="join-paths">{{ copy.paths_title }}</h2><p>{{ copy.paths_note }}</p></div>
+    <ol class="join-paths">
+      {% for path in copy.paths %}
+      <li class="join-path"><span class="join-path-stage">{{ path.stage }}</span><h3>{{ path.title }}</h3><p>{{ path.text }}</p></li>
+      {% endfor %}
+    </ol>
+    <p class="join-team"><strong>{{ copy.team_title }}.</strong> {{ copy.team | replace: '%P%', n_post | replace: '%G%', n_grad | replace: '%U%', n_ug }}</p>
+  </section>
 
-## What our members achieve
+  <section aria-labelledby="join-roadmap">
+    <div class="join-heading"><h2 id="join-roadmap">{{ copy.roadmap_title }}</h2><p>{{ copy.roadmap_note }}</p></div>
+    <ol class="join-roadmap">
+      {% for step in copy.roadmap %}<li><span class="join-step-number">0{{ forloop.index }}</span><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>{% endfor %}
+    </ol>
+  </section>
 
-{% include student-highlights.liquid %}
+  <section aria-labelledby="join-achievements">
+    <div class="join-heading"><h2 id="join-achievements">{{ copy.achievements_title }}</h2></div>
+    {% include student-highlights.liquid %}
+  </section>
 
-## Research topics
+  <section aria-labelledby="join-topics">
+    <div class="join-heading"><h2 id="join-topics">{{ copy.topics_title }}</h2><a class="join-text-link" href="{{ '/research/' | relative_url }}">{{ copy.topics_link }} <span aria-hidden="true">↗</span></a></div>
+    <div class="join-topics">
+      {% for area in site.data.home.research.areas %}
+      <a class="join-topic" href="{{ '/research/' | relative_url }}#{{ area.id }}"><span class="join-topic-label">{{ area.label }}</span><h3 lang="ko">{{ area.title }}</h3><p lang="ko">{{ area.description }}</p></a>
+      {% endfor %}
+    </div>
+  </section>
 
-- Medical image reconstruction and analysis (MRI/CT) — *preferred*
-- Multimodal generation & retrieval (text · image · audio)
-- Deepfake audio/video detection
-- Self-directed AI research projects
+  <section aria-labelledby="join-faq">
+    <div class="join-heading"><h2 id="join-faq">{{ copy.faq_title }}</h2></div>
+    <div class="join-faq">
+      {% for item in copy.faq %}<details><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>{% endfor %}
+    </div>
+  </section>
 
-## Who can apply
+  <section aria-labelledby="join-apply">
+    <div class="join-heading"><h2 id="join-apply">{{ copy.apply_title }}</h2></div>
+    <ol class="join-apply">
+      {% for step in copy.apply %}<li><span class="join-step-number">0{{ forloop.index }}</span><div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div></li>{% endfor %}
+    </ol>
+    <p class="join-contact"><a href="mailto:{{ rec.email }}?subject={{ copy.mail_subject | url_encode }}">{{ rec.email }}</a></p>
+    <div class="join-forms"><span>{{ copy.forms_title }}</span>{% for resource in rec.resources %}<a class="link-pill" href="{{ resource.url | escape }}">{{ resource.title | escape }} ↗</a>{% endfor %}</div>
+    <div class="table-responsive"><table class="join-who">
+      <thead><tr>{% for h in copy.who_head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in copy.who %}<tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
 
-| Track | Eligibility |
-| --- | --- |
-| Undergraduate researcher / intern | Undergraduate students |
-| Combined B.S.–M.S. program | Undergraduates who have completed 5+ semesters |
-| M.S. / Ph.D. / Integrated program | Undergraduate or graduate students |
-
-## How to apply
-
-{% if page.lang == 'ko' %}
-다음 서류를 <a href="mailto:yoseob.han@ssu.ac.kr">yoseob.han@ssu.ac.kr</a>로 보내주세요.
-{% else %}
-Send the following documents to <a href="mailto:yoseob.han@ssu.ac.kr">yoseob.han@ssu.ac.kr</a>:
-{% endif %}
-
-1. **(Required)** Statement of purpose / 자기소개서
-2. **(Required)** Academic transcript / 성적증명서
-3. *(Optional)* Portfolio
-
-### Application forms · 지원 양식
-
-<div class="resource-links">
-  {% for resource in site.data.recruitment.resources %}
-    <a class="link-pill" href="{{ resource.url | escape }}">{{ resource.title | escape }} ↗</a>
-  {% endfor %}
-</div>
-
-For questions about openings and research opportunities, contact <a href="mailto:{{ site.data.recruitment.email }}">{{ site.data.recruitment.email }}</a>.
-
-<div class="contact-block" style="margin-top:1.5rem">
-  <h3>Explore the lab</h3>
-  {% if page.lang == 'ko' %}
-  <p><a href="{{ '/people/' | relative_url }}">구성원</a>과 <a href="{{ '/research/' | relative_url }}">연구</a>를 살펴보고, <a href="{{ '/photos/' | relative_url }}">연구실 생활</a>도 만나보세요.</p>
-  {% else %}
-  <p>Meet our <a href="{{ '/people/' | relative_url }}">members</a>, browse our <a href="{{ '/research/' | relative_url }}">research</a>, and see <a href="{{ '/photos/' | relative_url }}">life at 4ILab</a>.</p>
-  {% endif %}
+  <p class="join-explore"><strong>{{ copy.explore_title }}</strong> <a href="{{ '/people/' | relative_url }}">{{ copy.explore[0] }}</a> · <a href="{{ '/research/' | relative_url }}">{{ copy.explore[1] }}</a> · <a href="{{ '/lab-life/' | relative_url }}">{{ copy.explore[2] }}</a></p>
 </div>

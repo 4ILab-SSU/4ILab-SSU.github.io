@@ -1,0 +1,118 @@
+# Text for /join/. Korean and English are written side by side; keep the two blocks in step.
+# `paths` describes how the lab is run; keep it in line with actual practice.
+ko:
+  lead_title: "학부 때 시작한 연구가, 논문이 됩니다."
+  lead: "4ILab은 학부연구생과 함께 연구합니다. 수업에서 배운 딥러닝이 CT·MRI 영상, 음성, 영상 데이터에서 실제로 어떻게 쓰이는지 경험하고, 그 결과를 학회 발표와 논문으로 이어 갑니다."
+  cta_primary: "면담 신청하기"
+  cta_secondary: "연구 분야 보기"
+  mail_subject: "[4ILab] 학부연구 면담 신청"
+  paths_title: "체계적으로 운영되는 연구실"
+  paths_note: "연구의 시작부터 논문까지, 단계마다 함께합니다."
+  paths:
+    - stage: "연구팀"
+      title: "팀으로 움직입니다"
+      text: "연구 주제별 팀으로 운영합니다. 팀마다 리더가 있고, 학부연구생도 팀 안에서 자신의 역할을 맡습니다."
+    - stage: "멘토링"
+      title: "단계에 맞춰 지도합니다"
+      text: "교수와 박사후연구원, 대학원생 선배가 각자의 단계에 맞춰 함께 지도합니다."
+    - stage: "정기 미팅"
+      title: "꾸준히 점검합니다"
+      text: "정기 미팅에서 진행 상황을 공유하고, 다음에 할 일을 함께 정합니다."
+    - stage: "연구 계획"
+      title: "일정에 맞춰 준비합니다"
+      text: "학회 일정에 맞춰 연구 계획을 세우고, 실험부터 논문 작성까지 차례로 이어 갑니다."
+  roadmap_title: "학부연구생의 첫걸음"
+  roadmap_note: "참여 시기와 속도는 학업 일정에 맞춰 조정합니다."
+  roadmap:
+    - { title: "기초 다지기", text: "딥러닝의 기초와 논문 읽는 법을 익힙니다." }
+    - { title: "직접 구현하기", text: "관심 분야의 논문 하나를 골라 직접 구현해 봅니다." }
+    - { title: "연구에 참여하기", text: "선배의 연구에 참여해 실험을 맡고, 매주 결과를 함께 논의합니다." }
+    - { title: "결과 나누기", text: "결과를 정리해 학회 발표와 논문으로 이어 갑니다." }
+  team_title: "혼자 시작하지 않습니다"
+  team: "박사후연구원 %P%명과 대학원생 %G%명, 학부연구생 %U%명이 함께 연구합니다."
+  achievements_title: "구성원들의 성과"
+  topics_title: "참여할 수 있는 연구"
+  topics_link: "연구 자세히 보기"
+  who_title: "지원 대상"
+  who_head: ["참여 과정", "지원 자격"]
+  who:
+    - ["학부연구생 / 인턴", "학부 재학생"]
+    - ["학·석사 연계과정", "5학기 이상 이수한 학부생"]
+    - ["석사 / 박사 / 석·박사 통합과정", "학부생 또는 대학원생"]
+  faq_title: "자주 묻는 질문"
+  faq:
+    - q: "몇 학년부터 참여할 수 있나요?"
+      a: "학부 재학생이면 학년에 관계없이 문의할 수 있습니다. 학·석사 연계과정은 5학기 이상 이수한 학생이 대상입니다."
+    - q: "딥러닝을 잘 몰라도 괜찮을까요?"
+      a: "괜찮습니다. 필요한 기초는 참여하면서 함께 익힙니다. 파이썬 프로그래밍 경험이 있으면 시작이 수월합니다."
+    - q: "전자정보공학부가 아니어도 되나요?"
+      a: "됩니다. 현재 구성원 중에도 컴퓨터, AI, 영상공학 전공자가 있습니다."
+    - q: "장학금이나 지원이 있나요?"
+      a: "구성원들이 한국연구재단 석사과정생 연구장려금과 서울장학재단 AI 대학원 장학생에 선정되었습니다. 연구 참여에 따른 지원 내용은 면담에서 안내합니다."
+    - q: "대학원 진학을 아직 정하지 않았어도 되나요?"
+      a: "됩니다. 학부연구는 연구가 자신에게 맞는지 알아보는 과정이기도 합니다."
+  apply_title: "지원 방법"
+  apply:
+    - { title: "면담 신청", text: "이메일로 학년과 관심 분야를 알려 주세요. 서류는 면담 뒤에 준비해도 됩니다." }
+    - { title: "서류 제출", text: "자기소개서와 성적증명서(필수), 포트폴리오(선택)를 이메일로 보내 주세요." }
+  forms_title: "지원 양식"
+  explore_title: "연구실 둘러보기"
+  explore: ["구성원", "연구", "연구실 생활"]
+en:
+  lead_title: "Research you start as an undergraduate can become a paper."
+  lead: "4ILab works with undergraduate researchers. You will see how the deep learning you study in class is used on real CT and MRI images, speech, and video, and carry the results through to conference talks and papers."
+  cta_primary: "Request a meeting"
+  cta_secondary: "See our research"
+  mail_subject: "[4ILab] Undergraduate research meeting request"
+  paths_title: "A lab that runs on a system"
+  paths_note: "From the first step to the paper, you have support at every stage."
+  paths:
+    - stage: "Research teams"
+      title: "We work in teams"
+      text: "The lab is organized into teams by research topic. Each team has a leader, and undergraduate researchers take on a role of their own within a team."
+    - stage: "Mentoring"
+      title: "Guidance that fits your stage"
+      text: "The professor, postdoctoral researchers, and senior graduate students guide you together, according to where you are."
+    - stage: "Regular meetings"
+      title: "Steady check-ins"
+      text: "At regular meetings we share progress and decide the next steps together."
+    - stage: "Research planning"
+      title: "Planned around deadlines"
+      text: "We plan research around conference dates and move in order from experiments to writing the paper."
+  roadmap_title: "First steps as an undergraduate researcher"
+  roadmap_note: "Timing and pace are adjusted to your course schedule."
+  roadmap:
+    - { title: "Build the basics", text: "Learn the fundamentals of deep learning and how to read a paper." }
+    - { title: "Implement it yourself", text: "Pick one paper in the area you like and implement it." }
+    - { title: "Join a project", text: "Take on experiments in a senior member's project and discuss the results every week." }
+    - { title: "Share the results", text: "Write up the results for a conference talk or a paper." }
+  team_title: "You do not start alone"
+  team: "%P% postdoctoral researchers, %G% graduate students, and %U% undergraduate researchers work together."
+  achievements_title: "What our members achieve"
+  topics_title: "Research you can join"
+  topics_link: "More about our research"
+  who_title: "Who can apply"
+  who_head: ["Track", "Eligibility"]
+  who:
+    - ["Undergraduate researcher / intern", "Undergraduate students"]
+    - ["Combined B.S.–M.S. program", "Undergraduates who have completed 5+ semesters"]
+    - ["M.S. / Ph.D. / Integrated program", "Undergraduate or graduate students"]
+  faq_title: "Frequently asked questions"
+  faq:
+    - q: "From which year can I join?"
+      a: "Any enrolled undergraduate can ask, whatever the year. The combined B.S.–M.S. program is for students who have completed five or more semesters."
+    - q: "Is it fine if I do not know deep learning well?"
+      a: "Yes. You learn the basics you need as you take part. Some Python programming experience makes the start easier."
+    - q: "Do I have to be in Electronic Engineering?"
+      a: "No. Current members also come from computer science, AI, and media engineering."
+    - q: "Are there scholarships or support?"
+      a: "Our members have received the NRF Master's Research Fellowship and the Seoul Scholarship Foundation AI Graduate Fellowship. Support for research participation is explained at the meeting."
+    - q: "What if I have not decided on graduate school?"
+      a: "That is fine. Undergraduate research is also a way to find out whether research suits you."
+  apply_title: "How to apply"
+  apply:
+    - { title: "Request a meeting", text: "Email us your year and the area you are interested in. Documents can follow after the meeting." }
+    - { title: "Send documents", text: "Email a statement of purpose and an academic transcript (required), and a portfolio (optional)." }
+  forms_title: "Application forms"
+  explore_title: "Explore the lab"
+  explore: ["Members", "Research", "Lab life"]
