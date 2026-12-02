@@ -4,7 +4,8 @@
 # Each area has:
 #   id        : anchor used in URLs (letters, digits, hyphens only)
 #   title     : heading
-#   emoji     : optional icon
+#   visual    : optional line illustration (imaging | multimodal | detection); areas with one
+#               are listed first as core areas, the rest as related areas
 #   tagline   : one-line pitch (shown under the heading)
 #   summary   : short paragraph (Markdown allowed)
 #   image     : optional image in assets/img/research/
@@ -12,8 +13,8 @@
 # =============================================================================
 
 - id: medical-imaging
+  visual: imaging
   title: Medical Image Processing
-  emoji: 🏥
   tagline: Supporting doctors with AI-driven medical imaging
   summary: >
     We develop deep-learning methods for medical image reconstruction, restoration and
@@ -34,8 +35,8 @@
         - { name: Code (CoMed-SAM), url: "https://github.com/hunzo300/CoMed-SAM" }
 
 - id: multimodal
+  visual: multimodal
   title: Multimodal Generation & Retrieval
-  emoji: 🔀
   tagline: AI that generates and searches across text, image, and audio
   summary: >
     We study models that move freely between modalities — audio-text retrieval,
@@ -53,8 +54,8 @@
         - { name: Paper (SIGIR 2024), url: "https://dl.acm.org/doi/pdf/10.1145/3626772.3657976" }
 
 - id: deepfake-detection
+  visual: detection
   title: Deepfake Detection
-  emoji: 🕵️
   tagline: Telling real from AI-generated audio and video
   summary: >
     We build robust detectors for forged speech and video, including approaches
@@ -68,7 +69,6 @@
 
 - id: speech-signal-processing
   title: Speech Signal Processing
-  emoji: 🎙️
   tagline: Emotion-aware AI agents that understand and express feelings
   summary: >
     Controllable and expressive speech synthesis — e.g. continuous emotional-intensity control
@@ -81,7 +81,6 @@
 
 - id: natural-image-processing
   title: Natural & Industrial Image Processing
-  emoji: 📷
   tagline: From blurry to brilliant — and from lab to factory
   summary: >
     Image restoration and super-resolution for natural images, plus imaging problems from

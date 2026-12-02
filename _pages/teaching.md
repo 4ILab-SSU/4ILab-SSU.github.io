@@ -9,7 +9,7 @@ nav_order: 5
 
 {% for term in site.data.courses %}
 <div class="course-term">
-  <h3>{{ term.term }} {{ term.emoji }}</h3>
+  <h3>{{ term.term }}</h3>
   <table>
     <tbody>
       {% for c in term.courses %}

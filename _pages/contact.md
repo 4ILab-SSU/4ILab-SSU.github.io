@@ -24,6 +24,6 @@ nav_order: 8
   src="https://www.google.com/maps?q=Soongsil+University+Hyeongnam+Engineering+Building&output=embed"></iframe>
 
 <p style="margin-top:1rem">
-  <a class="lab-btn primary" href="{{ '/join/' | relative_url }}">Apply to join 4ILab ✍️</a>
+  <a class="lab-btn primary" href="{{ '/join/' | relative_url }}">Apply to join 4ILab</a>
   <a class="lab-btn" href="https://github.com/4ILab-SSU">GitHub: 4ILab-SSU</a>
 </p>

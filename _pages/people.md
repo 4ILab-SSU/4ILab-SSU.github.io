@@ -56,6 +56,9 @@ nav_order: 1
               {% endfor %}
             </div>
           {% endif %}
+          {% if group.id == 'professor' and m.links.homepage %}
+            <a class="member-profile-link" href="{{ m.links.homepage | relative_url }}">View profile <span aria-hidden="true">→</span></a>
+          {% endif %}
         </div>
       </div>
     {% endfor %}
@@ -86,4 +89,4 @@ nav_order: 1
 </div>
 {% endif %}
 
-<p class="members-note">인공지능 기술에 관심 있고 열정적인 연구원을 항상 기다립니다 🙏 — see <a href="{{ '/join/' | relative_url }}">Join us</a>.</p>
+<p class="members-note">We welcome researchers with curiosity and enthusiasm for AI. See <a href="{{ '/join/' | relative_url }}">Join us</a>.</p>

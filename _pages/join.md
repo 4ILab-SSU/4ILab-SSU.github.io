@@ -2,7 +2,7 @@
 layout: page
 title: join us
 permalink: /join/
-description: 인공지능에 관심 있고 열정적인 분들을 기다립니다 🙂
+description: 인공지능에 관심 있고 열정적인 분들을 기다립니다
 nav: true
 nav_order: 7
 ---

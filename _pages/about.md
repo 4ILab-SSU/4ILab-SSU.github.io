@@ -21,10 +21,22 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
       </div>
     </div>
     <figure class="hero-photo">
-      <img src="{{ home.hero.image | relative_url }}" alt="{{ home.hero.image_alt | escape }}" width="1280" height="871" fetchpriority="high" decoding="async">
+      <img src="{{ home.hero.image | relative_url }}" alt="{{ home.hero.image_alt | escape }}" width="1280" height="1037" fetchpriority="high" decoding="async">
       <figcaption><strong>{{ home.hero.caption }}</strong><span>{{ home.hero.caption_detail }}</span></figcaption>
-      <span class="photo-corner" aria-hidden="true">4I / together</span>
     </figure>
+  </section>
+
+  {% capture journal_count %}{% bibliography_count --query @article %}{% endcapture %}
+  {% capture conference_count %}{% bibliography_count --query @inproceedings %}{% endcapture %}
+  {% assign ongoing_projects = site.data.grants | where: 'status', 'ongoing' %}
+  <section class="home-glance" aria-label="Lab at a glance">
+    <dl class="glance-stats">
+      <div><dt>Journal papers</dt><dd>{{ journal_count | strip }}</dd></div>
+      <div><dt>Conference papers</dt><dd>{{ conference_count | strip }}</dd></div>
+      <div><dt>Patents filed &amp; registered</dt><dd>{{ site.data.patents.size }}</dd></div>
+      <div><dt>Ongoing funded projects</dt><dd>{{ ongoing_projects.size }}</dd></div>
+    </dl>
+    <div class="glance-venues"><p class="section-label">PUBLISHED IN</p><ul>{% for venue in home.glance.venues %}<li>{{ venue }}</li>{% endfor %}</ul></div>
   </section>
 
   <section class="home-section" aria-labelledby="research-heading">
@@ -49,17 +61,25 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     </div>
   </section>
 
+  {% assign professor = site.data.members.groups | where: 'id', 'professor' | first %}{% assign professor = professor.members | first %}
+  <section class="home-section home-pi" aria-labelledby="pi-heading">
+    <img src="{{ professor.photo | prepend: '/assets/img/members/' | relative_url }}" alt="{{ home.pi.name | escape }}" width="413" height="531" loading="lazy" decoding="async">
+    <div class="pi-copy">
+      <p class="section-label">03 / PRINCIPAL INVESTIGATOR</p>
+      <h2 id="pi-heading">{{ home.pi.name }}</h2>
+      <p class="pi-role" lang="ko">{{ home.pi.role }}</p>
+      <p class="pi-description" lang="ko">{{ home.pi.description }}</p>
+      <ul class="pi-credentials">{% for item in home.pi.credentials %}<li lang="ko">{{ item }}</li>{% endfor %}</ul>
+      <a class="text-link" href="{{ '/professor/' | relative_url }}">View profile <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
   <section class="home-section people-story" aria-labelledby="people-heading">
-    <figure><img src="{{ home.people.image | relative_url }}" alt="{{ home.people.image_alt | escape }}" width="1280" height="615" loading="lazy" decoding="async"><figcaption>{{ home.people.image_caption }}</figcaption></figure>
-    <div class="people-copy"><p class="section-label">03 / {{ home.people.eyebrow }}</p><h2 id="people-heading" lang="ko">{{ home.people.title | newline_to_br }}</h2><p lang="ko">{{ home.people.description }}</p><div class="team-faces" aria-hidden="true">{% assign students = site.data.members.groups | where: 'id', 'graduate' | first %}{% for member in students.members limit: 5 %}<img src="{{ member.photo | prepend: '/assets/img/members/' | relative_url }}" alt="" width="44" height="44" loading="lazy">{% endfor %}{% assign member_count = 0 %}{% for group in site.data.members.groups %}{% assign member_count = member_count | plus: group.members.size %}{% endfor %}<span>{{ member_count }} <span>people. Shared curiosity.</span></span></div><a class="text-link" href="{{ '/people/' | relative_url }}">Get to know 4ILab <span aria-hidden="true">↗</span></a></div>
+    <figure><img src="{{ home.people.image | relative_url }}" alt="{{ home.people.image_alt | escape }}" width="1280" height="1151" loading="lazy" decoding="async"><figcaption>{{ home.people.image_caption }}</figcaption></figure>
+    <div class="people-copy"><p class="section-label">04 / {{ home.people.eyebrow }}</p><h2 id="people-heading" lang="ko">{{ home.people.title | newline_to_br }}</h2><p lang="ko">{{ home.people.description }}</p><div class="team-faces" aria-hidden="true">{% assign students = site.data.members.groups | where: 'id', 'graduate' | first %}{% for member in students.members limit: 5 %}<img src="{{ member.photo | prepend: '/assets/img/members/' | relative_url }}" alt="" width="44" height="44" loading="lazy">{% endfor %}{% assign member_count = 0 %}{% for group in site.data.members.groups %}{% assign member_count = member_count | plus: group.members.size %}{% endfor %}<span>{{ member_count }} <span>people. Shared curiosity.</span></span></div><div class="people-links"><a class="text-link" href="{{ '/people/' | relative_url }}">Get to know 4ILab <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ '/photos/' | relative_url }}">View photo albums <span aria-hidden="true">↗</span></a></div></div>
   </section>
 
-  <section class="home-section lab-moments" aria-labelledby="moments-heading">
-    <div class="section-heading"><div><p class="section-label">LIFE BETWEEN THE DISCOVERIES</p><h2 id="moments-heading">A little more than research.</h2></div><a class="text-link" href="{{ '/photos/' | relative_url }}">View photo albums <span aria-hidden="true">↗</span></a></div>
-    <div class="moment-grid">{% for moment in home.moments %}<a class="moment" href="{{ moment.url | relative_url }}"><div class="moment-image"><img src="{{ moment.image | relative_url }}" alt="{{ moment.alt | escape }}" loading="lazy" decoding="async" width="640" height="480"></div><p class="section-label">{{ moment.label }}</p><h3 lang="ko">{{ moment.title }} <span aria-hidden="true">↗</span></h3></a>{% endfor %}</div>
-  </section>
-
-  <section class="home-section home-news" aria-labelledby="news-heading"><div><p class="section-label">04 / LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2><a class="text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">↗</span></a></div><div class="news-stream">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="news-item"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><div>{% include news-content.liquid item=item %}</div></article>{% endfor %}</div></section>
+  <section class="home-section home-news" aria-labelledby="news-heading"><div><p class="section-label">05 / LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2><a class="text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">↗</span></a></div><div class="news-stream">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="news-item"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><div>{% include news-content.liquid item=item %}</div></article>{% endfor %}</div></section>
 
   <section class="home-join" aria-labelledby="join-heading"><div><p class="section-label">{{ home.join.eyebrow }}</p><h2 id="join-heading" lang="ko">{{ home.join.title }}</h2><p lang="ko">{{ home.join.description }}</p></div><div class="join-actions"><a class="home-button" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">↗</span></a><a class="text-link" href="mailto:{{ site.data.recruitment.email }}">{{ home.join.secondary_label }} <span aria-hidden="true">→</span></a></div></section>
 </div>
