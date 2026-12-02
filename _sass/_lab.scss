@@ -100,9 +100,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--global-theme-co
 .home-button:hover { background: #3563e9; }
 // Facts first: counts come from the bibliography, patents and grants data.
 .home-glance { border-top: 1px solid var(--global-divider-color); border-bottom: 1px solid var(--global-divider-color); padding: 24px 0; }
-.glance-venues { display: flex; align-items: baseline; gap: 12px 28px; flex-wrap: wrap; }
-.lab-home .glance-venues .section-label { margin: 0; flex-shrink: 0; }
-.glance-venues ul { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; margin: 0; padding: 0; font-size: 13px; font-weight: 500; }
+.lab-home .home-glance .section-label { margin: 0 0 16px; }
+// Venue names scroll left to right in a seamless loop: the list is rendered twice and the track shifts by one list width.
+.venue-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.venue-track { display: flex; width: max-content; animation: venue-marquee 45s linear infinite; }
+.venue-marquee:hover .venue-track { animation-play-state: paused; }
+.venue-track ul { display: flex; flex-shrink: 0; list-style: none; margin: 0; padding: 0; }
+.venue-track li { display: flex; align-items: center; white-space: nowrap; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--global-text-color); }
+.venue-track li::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--global-theme-color); margin: 0 30px; opacity: .6; }
+@keyframes venue-marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .home-pi { display: grid; grid-template-columns: 220px 1fr; gap: 55px; align-items: center; border-top: 1px solid var(--global-divider-color); padding-top: 55px; }
 .home-pi > img { width: 100%; height: auto; border-radius: 6px; display: block; }
 .lab-home .home-pi h2 { margin-bottom: 6px; }
@@ -242,6 +248,10 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .lab-home *, .lab-home *::before, .lab-home *::after { transition: none !important; scroll-behavior: auto !important; }
+  .venue-marquee { -webkit-mask-image: none; mask-image: none; }
+  .venue-track { animation: none; width: auto; }
+  .venue-track ul { flex-wrap: wrap; row-gap: 8px; }
+  .venue-track ul[aria-hidden] { display: none; }
 }
 // Theme typography assigns text colors directly; set colors for dark panels explicitly.
 .lab-home .research-spotlight h2,

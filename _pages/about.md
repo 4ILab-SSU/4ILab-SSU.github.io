@@ -26,7 +26,13 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
   </section>
 
   <section class="home-glance" aria-label="Published in">
-    <div class="glance-venues"><p class="section-label">PUBLISHED IN</p><ul>{% for venue in home.glance.venues %}<li>{{ venue }}</li>{% endfor %}</ul></div>
+    <p class="section-label">PUBLISHED IN</p>
+    <div class="venue-marquee">
+      <div class="venue-track">
+        <ul>{% for venue in home.glance.venues %}<li>{{ venue }}</li>{% endfor %}</ul>
+        <ul aria-hidden="true">{% for venue in home.glance.venues %}<li>{{ venue }}</li>{% endfor %}</ul>
+      </div>
+    </div>
   </section>
 
   <section class="home-section" aria-labelledby="research-heading">
