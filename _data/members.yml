@@ -166,13 +166,6 @@ groups:
   - title: Undergraduate Researchers & Interns
     id: undergraduate
     members:
-      - name: Soyoon Lee
-        role: B.S. Student
-        name_ko: 이소윤
-        photo: soyoon-lee.jpg
-        email: syzzang7564@gmail.com
-        department: Electronic Engineering (IT)
-        since: "2025.11"
       - name: Sunyoung Park
         role: B.S. Student
         name_ko: 박선영
@@ -199,4 +192,9 @@ alumni:
     role: Undergraduate Intern
     since: "2024.08"
     until: "2025.07"
+    now: B.S. Student at Soongsil University
+  - name: Soyoon Lee
+    role: Undergraduate Researcher
+    since: "2025.11"
+    until: "2026.12"
     now: B.S. Student at Soongsil University
