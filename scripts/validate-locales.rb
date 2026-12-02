@@ -26,21 +26,21 @@ files.each do |file|
     href = link['href']
     next unless href.start_with?('/') && !href.start_with?('//')
     path = href.split(/[?#]/).first
-    next unless data['routes'].include?(path) || data['routes'].include?(path.sub(%r{^/ko}, ''))
+    next unless data['routes'].include?(path) || data['routes'].include?(path.sub(%r{^/en}, ''))
     target = File.join(site, path.sub(%r{^/}, ''))
     target = File.join(target, 'index.html') if path.end_with?('/')
     check.call(File.file?(target), "Missing language route #{href} in #{file}")
-    if lang == 'ko' && !link['data-language-switch']
-      check.call(path.start_with?('/ko/'), "Navigation leaves Korean edition: #{href} in #{file}")
+    if lang == 'en' && !link['data-language-switch']
+      check.call(path.start_with?('/en/'), "Navigation leaves English edition: #{href} in #{file}")
     end
   end
-  if lang == 'ko'
+  if lang == 'en'
     search = doc.css('script:not([src])').find { |node| node.content.include?('ninja.data =') }
     check.call(search, "Missing search data: #{file}")
     search.content.scan(/window\.location\.href\s*=\s*("(?:\\.|[^"\\])*")/).each do |match|
       url = JSON.parse(match.first)
       path = url.split(/[?#]/).first
-      check.call(!data['routes'].include?(path), "Search leaves Korean edition: #{url} in #{file}")
+      check.call(!data['routes'].include?(path), "Search leaves English edition: #{url} in #{file}")
     end
   end
   checked += 1
@@ -48,7 +48,7 @@ end
 paper_entries = BibTeX.open(File.join(root, '_bibliography/papers.bib')).entries.values.select { |entry| %w[article inproceedings].include?(entry.type.to_s.downcase) }
 expected_papers = paper_entries.length
 %w[en ko].each do |lang|
-  dir = lang == 'en' ? site : File.join(site, 'ko')
+  dir = lang == 'ko' ? site : File.join(site, 'en')
   papers = Nokogiri::HTML(File.read(File.join(dir, 'publications/index.html')))
   check.call(papers.css('.research-area-badge').length == expected_papers, "Missing papers in #{lang}")
   paper_entries.each do |entry|
@@ -71,4 +71,6 @@ expected_papers = paper_entries.length
   check.call(news.css('.news tr').length == Dir.glob(File.join(root, '_news/*.md')).length, "Missing news in #{lang}")
 end
 check.call(expected_routes && checked == expected_routes.length * 2, 'Missing bilingual pages')
+legacy = expected_routes.count { |route| File.file?(File.join(site, 'ko', route.sub(%r{^/}, ''), route.end_with?('/') ? 'index.html' : '')) }
+check.call(legacy == expected_routes.length, 'Missing redirects from the former /ko/ addresses')
 puts "Localization OK: #{checked} pages; routes, language metadata, publications, courses and news verified."

@@ -1,4 +1,6 @@
 # Two static language editions from one set of pages and shared research data.
+# Korean is the default edition at the site root; English lives under /en/.
+# The former Korean addresses under /ko/ redirect to the root edition.
 require 'nokogiri'
 require 'cgi'
 module LabLocalization
@@ -40,14 +42,28 @@ module LabLocalization
       routes = originals.map(&:url).uniq
       site.config['localized_routes'] = routes
       originals.each do |source|
-        source.data['lang'] = 'en'
+        name = File.basename(source.path)
         source.data['language_path'] = source.url
         source.data['localized'] = true
-        localized = Jekyll::PageWithoutAFile.new(site, site.source, 'ko', File.basename(source.path))
-        localized.content = site.data.fetch('news_ko', {}).fetch(File.basename(source.path), source.content).dup
-        localized.data = source.data.dup.merge('lang' => 'ko', 'permalink' => '/ko' + source.url, 'nav' => false, 'sitemap' => true)
-        site.pages << localized
+        english = Jekyll::PageWithoutAFile.new(site, site.source, 'en', name)
+        english.content = source.content.dup
+        english.data = source.data.dup.merge('lang' => 'en', 'permalink' => '/en' + source.url, 'nav' => false, 'sitemap' => true)
+        site.pages << english
+        source.data['lang'] = 'ko'
+        # News is written in English; the root edition shows the Korean text and lists keep the English one.
+        if (korean = site.data.fetch('news_ko', {})[name])
+          source.data['content_en'] = source.content.dup
+          source.content = korean.dup
+        end
+        site.pages << legacy_redirect(site, name, source.url)
       end
+    end
+    def legacy_redirect(site, name, url)
+      target = site.config['url'].to_s + url
+      page = Jekyll::PageWithoutAFile.new(site, site.source, 'ko', name.sub(/\.[^.]+\z/, '') + '.html')
+      page.content = %(<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>4ILab</title><link rel="canonical" href="#{target}"><meta http-equiv="refresh" content="0; url=#{url}"><meta name="robots" content="noindex"></head><body><a href="#{url}">#{target}</a></body></html>)
+      page.data = { 'layout' => nil, 'permalink' => '/ko' + url, 'sitemap' => false, 'nav' => false, 'redirect' => true }
+      page
     end
   end
   def self.render(page)
@@ -85,7 +101,7 @@ module LabLocalization
       next if link['data-language-switch']
       href = link['href']
       path, suffix = href.split(/(?=[?#])/, 2)
-      link['href'] = '/ko' + path + suffix.to_s if lang == 'ko' && routes.include?(path)
+      link['href'] = '/en' + path + suffix.to_s if lang == 'en' && routes.include?(path)
     end
     # Search uses JS navigation handlers, not links; localize the generated data too.
     html.css('script:not([src])').each do |script|
@@ -93,7 +109,7 @@ module LabLocalization
       source = script.content.gsub(/window\.location\.href\s*=\s*("(?:\\.|[^"\\])*")/) do
         url = JSON.parse(Regexp.last_match(1))
         path, suffix = url.split(/(?=[?#])/, 2)
-        url = '/ko' + path + suffix.to_s if lang == 'ko' && routes.include?(path)
+        url = '/en' + path + suffix.to_s if lang == 'en' && routes.include?(path)
         "window.location.href = #{JSON.generate(url)}"
       end
       source = source.gsub(/(title|description|section):\s*("(?:\\.|[^"\\])*")/) do
@@ -112,7 +128,7 @@ module LabLocalization
     %w[en ko x-default].each do |locale|
       link = Nokogiri::XML::Node.new('link', html)
       link['rel'] = 'alternate'; link['hreflang'] = locale
-      link['href'] = site.config['url'] + (locale == 'ko' ? '/ko' : '') + path
+      link['href'] = site.config['url'] + (locale == 'en' ? '/en' : '') + path
       head.add_child(link)
     end
     html.css('meta[name="description"], meta[property="og:description"], meta[property="og:title"]').each do |node|

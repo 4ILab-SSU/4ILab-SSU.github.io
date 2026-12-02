@@ -31,7 +31,7 @@
 
 ## 로고 파일
 
-공개 안내 페이지: [/brand/](https://4ilab-ssu.github.io/brand/) · [한국어](https://4ilab-ssu.github.io/ko/brand/)
+공개 안내 페이지: [/brand/](https://4ilab-ssu.github.io/brand/) · [English](https://4ilab-ssu.github.io/en/brand/)
 
 원본 PNG·PPTX와 투명 배경의 편집 가능한 SVG를 제공한다.
 
