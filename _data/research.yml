@@ -3,96 +3,112 @@
 # -----------------------------------------------------------------------------
 # Each area has:
 #   id        : anchor used in URLs (letters, digits, hyphens only)
+#   visual    : animated illustration (imaging | multimodal | detection)
 #   title     : heading
-#   visual    : optional line illustration (imaging | multimodal | detection); areas with one
-#               are listed first as core areas, the rest as related areas
 #   tagline   : one-line pitch (shown under the heading)
-#   summary   : short paragraph (Markdown allowed)
-#   image     : optional image in assets/img/research/
-#   highlights: list of representative works with links (paper / code / demo)
+#   summary   : one paragraph on the problem and our approach (plain text)
+#   keywords  : short topic tags
+#   themes    : research themes, each with a title, a description and links
+#               link kind: paper | code | demo (omit for a plain link)
+# Text is written in English; add the Korean wording to _data/i18n.yml.
 # =============================================================================
 
 - id: medical-imaging
   visual: imaging
-  title: Medical Image Processing
-  tagline: Supporting doctors with AI-driven medical imaging
-  summary: >
-    We develop deep-learning methods for medical image reconstruction, restoration and
-    analysis — sparse-view / low-dose CT, interior tomography, accelerated MRI via k-space
-    learning, and 3D segmentation — so that safer, faster acquisitions still yield
-    diagnostic-quality images.
-  highlights:
-    - title: Sparse-view CT reconstruction
+  title: "Medical Imaging & Image Reconstruction"
+  tagline: "Seeing more from less data"
+  summary: "Imaging is an inverse problem. The measurements a scanner collects are incomplete, noisy, or truncated, and the image has to be recovered from them. We design deep networks grounded in signal-processing theory to solve this problem for CT and MRI, so that safer and faster scans still give diagnostic-quality images. We then analyze those images by segmenting vessels and organs, and carry the same methods to imaging problems outside medicine."
+  keywords:
+    - "Sparse-view CT"
+    - "Low-dose CT"
+    - "Interior tomography"
+    - "k-space learning"
+    - "Segmentation"
+    - "Super-resolution"
+  themes:
+    - title: "CT reconstruction from limited measurements"
+      description: "Fewer projection views and a lower X-ray dose reduce patient exposure but leave streaks and noise in the image. We build networks based on deep convolutional framelets and on dual-domain learning, which works in both the projection and image domains, for sparse-view, low-dose, and interior (region-of-interest) CT."
       links:
-        - { name: Paper (IEEE TMI), url: "https://ieeexplore.ieee.org/document/8332969" }
-        - { name: Paper (PMB 2024), url: "https://iopscience.iop.org/article/10.1088/1361-6560/ad31c7" }
-    - title: MRI with k-space interpolation
+        - { kind: paper, label: "IEEE TMI 2018", url: "https://ieeexplore.ieee.org/abstract/document/8332969" }
+        - { kind: paper, label: "Medical Physics 2019", url: "https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.13631" }
+        - { kind: paper, label: "PMB 2022", url: "https://iopscience.iop.org/article/10.1088/1361-6560/ac6560" }
+        - { kind: paper, label: "PMB 2024", url: "https://iopscience.iop.org/article/10.1088/1361-6560/ad31c7" }
+        - { kind: paper, label: "PMB 2025", url: "https://doi.org/10.1088/1361-6560/adb932" }
+    - title: "Accelerated MRI with k-space learning"
+      description: "Instead of correcting an image after reconstruction, we train networks to fill in the missing k-space samples directly. The approach covers accelerated acquisition, reference-free EPI ghost correction, multi-contrast reconstruction, and super-resolution of perfusion MRI."
       links:
-        - { name: Paper (IEEE TMI), url: "https://ieeexplore.ieee.org/document/8756028" }
-    - title: 3D vessel & multi-modality segmentation
+        - { kind: paper, label: "IEEE TMI 2019", url: "https://ieeexplore.ieee.org/document/8756028" }
+        - { kind: paper, label: "MRM 2019", url: "https://onlinelibrary.wiley.com/doi/abs/10.1002/mrm.27896" }
+        - { kind: paper, label: "Medical Physics 2020", url: "https://aapm.onlinelibrary.wiley.com/doi/10.1002/mp.14006" }
+        - { kind: paper, label: "CBM 2025", url: "https://www.sciencedirect.com/science/article/abs/pii/S0010482525013885" }
+    - title: "Segmentation and image analysis"
+      description: "We segment thin, branching structures such as blood vessels without breaking their connectivity, and adapt foundation models such as SAM to work across imaging modalities."
       links:
-        - { name: Paper (ICASSP 2026), url: "/publications/" }
-        - { name: Code (CoMed-SAM), url: "https://github.com/hunzo300/CoMed-SAM" }
+        - { kind: paper, label: "WACV 2027", url: "/publications/" }
+        - { kind: paper, label: "ICASSP 2026", url: "https://doi.org/10.1109/ICASSP55912.2026.11465038" }
+        - { kind: paper, label: "IEEE Access 2025", url: "https://ieeexplore.ieee.org/document/11218923" }
+        - { kind: code, label: "Vessel segmentation", url: "https://github.com/4ILab-SSU/vessel-segmentation" }
+        - { kind: code, label: "CoMed-SAM", url: "https://github.com/hunzo300/CoMed-SAM" }
+    - title: "Imaging beyond medicine"
+      description: "The same reconstruction methods apply wherever measurements are scarce: 3D elemental mapping of nanocrystals with STEM-EDX tomography, a 9-view dual-energy CT baggage scanner, and single-image super-resolution for natural images."
+      links:
+        - { kind: paper, label: "Nature Machine Intelligence 2021", url: "https://www.nature.com/articles/s42256-020-00289-5" }
+        - { kind: paper, label: "CT Meeting 2018", url: "https://arxiv.org/pdf/1801.01258.pdf" }
+        - { kind: paper, label: "CVPRW 2017 NTIRE", url: "https://openaccess.thecvf.com/content_cvpr_2017_workshops/w12/papers/Timofte_NTIRE_2017_Challenge_CVPR_2017_paper.pdf" }
+        - { kind: code, label: "NTIRE 2017", url: "https://github.com/hanyoseob/NTIRE_2017_Challenge_on_SISR" }
 
 - id: multimodal
   visual: multimodal
-  title: Multimodal Generation & Retrieval
-  tagline: AI that generates and searches across text, image, and audio
-  summary: >
-    We study models that move freely between modalities — audio-text retrieval,
-    text-conditioned video-to-speech synthesis, and LLM-based data manipulation —
-    to build systems that understand and produce information in whichever form is most useful.
-  highlights:
-    - title: Audio-text retrieval
+  title: "Multimodal Generation & Retrieval"
+  tagline: "AI that generates and searches across text, image, and audio"
+  summary: "People understand the world by combining what they see, hear, and read. We study models that link these modalities in a shared representation, and use it to retrieve one modality from another and to generate speech that matches a video, a text, or an intended emotion. We also use large language models to prepare the data these systems learn from."
+  keywords:
+    - "Audio-text retrieval"
+    - "Video-to-speech"
+    - "Expressive speech synthesis"
+    - "Large language models"
+    - "Gaze estimation"
+  themes:
+    - title: "Cross-modal retrieval"
+      description: "Audio-text retrieval finds the sound that matches a sentence, and the sentence that matches a sound. We use singular value decomposition to analyze the embedding space that retrieval models learn."
       links:
-        - { name: Paper (SIGIR 2025), url: "https://dl.acm.org/doi/pdf/10.1145/3726302.3730261" }
-    - title: Text-aware video-to-speech synthesis
+        - { kind: paper, label: "SIGIR 2025", url: "https://dl.acm.org/doi/pdf/10.1145/3726302.3730261" }
+    - title: "Speech generation from video, text, and emotion"
+      description: "We synthesize speech for silent video, using text as a condition so that the generated speech carries the right words. We also control how strongly an emotion is expressed in synthesized speech, on a continuous scale."
       links:
-        - { name: Paper (BMVC 2026), url: "/publications/" }
-    - title: LLM-based paraphrasing for data manipulation
+        - { kind: paper, label: "BMVC 2026", url: "/publications/" }
+        - { kind: paper, label: "INTERSPEECH 2023", url: "https://www.isca-archive.org/interspeech_2023/oh23_interspeech.pdf" }
+        - { kind: demo, label: "Emotional speech", url: "https://sage-ozraraptor-a82.notion.site/DEMO-CONTINUOUS-EMOTIONAL-INTENSITY-CONTROLLABLE-SPEECH-SYNTHESIS-USING-SEMI-SUPERVISED-LEARNING-8e9ef0bd22594b26b56467c5b841dfe9" }
+    - title: "Language models for text data"
+      description: "We use large language models such as ChatGPT to paraphrase sentences, combined with a distance-based sampling strategy, to manipulate text data."
       links:
-        - { name: Paper (SIGIR 2024), url: "https://dl.acm.org/doi/pdf/10.1145/3626772.3657976" }
+        - { kind: paper, label: "SIGIR 2024", url: "https://dl.acm.org/doi/pdf/10.1145/3626772.3657976" }
+    - title: "Gaze estimation"
+      description: "We estimate where a person is looking by following the trajectory of eye movements."
+      links:
+        - { kind: paper, label: "BMVC 2026", url: "/publications/" }
 
 - id: deepfake-detection
   visual: detection
-  title: Deepfake Detection
-  tagline: Telling real from AI-generated audio and video
-  summary: >
-    We build robust detectors for forged speech and video, including approaches
-    that exploit acoustic cues such as direct vs. reverberant waveforms and that stay
-    robust under adversarial attacks.
-  highlights:
-    - title: Dual-channel deepfake audio detection
+  title: "Deepfake Detection"
+  tagline: "Telling real from AI-generated audio and video"
+  summary: "Synthetic speech and video are now hard to tell from real recordings by ear or eye. We look for the traces that generation leaves behind and build detectors that stay reliable under adversarial attacks. This work is supported by national projects on forged-speech detection and on verifying manipulated content."
+  keywords:
+    - "Audio deepfakes"
+    - "Video deepfakes"
+    - "Acoustic cues"
+    - "Adversarial robustness"
+  themes:
+    - title: "Audio deepfake detection with acoustic cues"
+      description: "A real recording carries the acoustics of the room it was made in. We separate speech into direct and reverberant waveforms and give both channels to the detector."
       links:
-        - { name: Paper (IEEE Access 2025), url: "https://ieeexplore.ieee.org/document/10849546" }
-        - { name: Code, url: "https://github.com/gunwoo5034/Dual-Channel-Audio-Deepfake-Detection" }
-
-- id: speech-signal-processing
-  title: Speech Signal Processing
-  tagline: Emotion-aware AI agents that understand and express feelings
-  summary: >
-    Controllable and expressive speech synthesis — e.g. continuous emotional-intensity control
-    with disentangled representations — and speech enhancement.
-  highlights:
-    - title: Emotional speech synthesis
+        - { kind: paper, label: "IEEE Access 2025", url: "https://ieeexplore.ieee.org/document/10849546" }
+        - { kind: code, label: "Dual-channel detection", url: "https://github.com/gunwoo5034/Dual-Channel-Audio-Deepfake-Detection" }
+    - title: "Robustness to adversarial attacks"
+      description: "A detector is useful only if small, deliberate perturbations cannot fool it. In a nationally funded project we developed an AI-based forged-speech detection system that is robust to adversarial attacks."
       links:
-        - { name: Paper (INTERSPEECH 2023), url: "https://www.isca-archive.org/interspeech_2023/oh23_interspeech.pdf" }
-        - { name: Demo, url: "https://sage-ozraraptor-a82.notion.site/DEMO-CONTINUOUS-EMOTIONAL-INTENSITY-CONTROLLABLE-SPEECH-SYNTHESIS-USING-SEMI-SUPERVISED-LEARNING-8e9ef0bd22594b26b56467c5b841dfe9" }
-
-- id: natural-image-processing
-  title: Natural & Industrial Image Processing
-  tagline: From blurry to brilliant — and from lab to factory
-  summary: >
-    Image restoration and super-resolution for natural images, plus imaging problems from
-    industry such as STEM-EDX tomography for nanocrystals and few-view CT baggage scanners.
-  highlights:
-    - title: Single-image super-resolution
+        - { label: "Funded projects", url: "/projects/" }
+    - title: "Verifying manipulated content"
+      description: "In an ongoing project we are developing a system that judges whether content is authentic or manipulated."
       links:
-        - { name: Paper (CVPRW 2017 NTIRE), url: "https://openaccess.thecvf.com/content_cvpr_2017_workshops/w12/papers/Timofte_NTIRE_2017_Challenge_CVPR_2017_paper.pdf" }
-        - { name: Code, url: "https://github.com/hanyoseob/NTIRE_2017_Challenge_on_SISR" }
-    - title: STEM-EDX tomography
-      links:
-        - { name: Paper (Nature Machine Intelligence), url: "https://www.nature.com/articles/s42256-020-00289-5" }
-    - title: CT baggage scanner
-      links:
-        - { name: Paper (CT Meeting 2018), url: "https://arxiv.org/pdf/1801.01258.pdf" }
+        - { label: "Funded projects", url: "/projects/" }

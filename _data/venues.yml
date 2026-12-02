@@ -10,7 +10,7 @@
 "IP":
   name: Image Processing & Vision
   color: "#0f8b6a"
-  url: /research/#natural-image-processing
+  url: /research/#medical-imaging
 
 "ML":
   name: Multimodal Learning & Retrieval
@@ -20,7 +20,7 @@
 "AP":
   name: Audio & Speech Processing
   color: "#c2560f"
-  url: /research/#speech-signal-processing
+  url: /research/#multimodal
 
 "LP":
   name: Language Processing
