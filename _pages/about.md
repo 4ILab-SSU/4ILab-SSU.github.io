@@ -7,6 +7,9 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
 
 {% assign home = site.data.home %}
 <div class="lab-home">
+  {% capture journal_count %}{% bibliography_count --query @article %}{% endcapture %}
+  {% capture conference_count %}{% bibliography_count --query @inproceedings %}{% endcapture %}
+  {% assign ongoing_projects = site.data.grants | where: 'status', 'ongoing' %}
   <section class="home-hero" aria-labelledby="home-heading">
     <div class="hero-copy">
       <h1 id="home-heading">{{ home.hero.name }}</h1>
@@ -20,22 +23,15 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
         <a class="text-link" href="{{ '/people/' | relative_url }}">Meet the team <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <figure class="hero-photo">
-      <img src="{{ home.hero.image | relative_url }}" alt="{{ home.hero.image_alt | escape }}" width="1280" height="1037" fetchpriority="high" decoding="async">
-      <figcaption><strong>{{ home.hero.caption }}</strong><span>{{ home.hero.caption_detail }}</span></figcaption>
-    </figure>
-  </section>
-
-  {% capture journal_count %}{% bibliography_count --query @article %}{% endcapture %}
-  {% capture conference_count %}{% bibliography_count --query @inproceedings %}{% endcapture %}
-  {% assign ongoing_projects = site.data.grants | where: 'status', 'ongoing' %}
-  <section class="home-glance" aria-label="Lab at a glance">
-    <dl class="glance-stats">
+    <dl class="glance-stats" aria-label="Lab at a glance">
       <div><dt>Journal papers</dt><dd>{{ journal_count | strip }}</dd></div>
       <div><dt>Conference papers</dt><dd>{{ conference_count | strip }}</dd></div>
       <div><dt>Patents filed &amp; registered</dt><dd>{{ site.data.patents.size }}</dd></div>
       <div><dt>Ongoing funded projects</dt><dd>{{ ongoing_projects.size }}</dd></div>
     </dl>
+  </section>
+
+  <section class="home-glance" aria-label="Published in">
     <div class="glance-venues"><p class="section-label">PUBLISHED IN</p><ul>{% for venue in home.glance.venues %}<li>{{ venue }}</li>{% endfor %}</ul></div>
   </section>
 

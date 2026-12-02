@@ -98,16 +98,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--global-theme-co
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 30px; }
 .home-button { background: #10385f; color: #fff !important; display: inline-flex; gap: 24px; align-items: center; justify-content: space-between; padding: 15px 20px; font-size: 13px; font-weight: 500; border: 1px solid #10385f; border-radius: 4px; transition: background .2s; }
 .home-button:hover { background: #3563e9; }
-.hero-photo { position: relative; }
-.hero-photo > img { width: 100%; height: auto; aspect-ratio: 1.28; object-fit: cover; object-position: center; border-radius: 7px 7px 0 0; display: block; }
-.hero-photo figcaption { background: #10385f; color: #fff; display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; border-radius: 0 0 7px 7px; }
-.hero-photo figcaption strong { font-size: 16px; font-weight: 500; }
-.hero-photo figcaption span { font-size: 10px; color: #c4d3eb; letter-spacing: .5px; }
 // Facts first: counts come from the bibliography, patents and grants data.
-.home-glance { border-top: 1px solid var(--global-divider-color); border-bottom: 1px solid var(--global-divider-color); padding: 34px 0 30px; }
-.glance-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0 0 30px; }
-.glance-stats > div { display: flex; flex-direction: column-reverse; gap: 8px; }
-.glance-stats dd { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; margin: 0; font-variant-numeric: tabular-nums; }
+.home-glance { border-top: 1px solid var(--global-divider-color); border-bottom: 1px solid var(--global-divider-color); padding: 24px 0; }
+.glance-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--global-divider-color); border: 1px solid var(--global-divider-color); border-radius: 7px; overflow: hidden; }
+.glance-stats > div { display: flex; flex-direction: column-reverse; gap: 12px; padding: 34px 30px; background: var(--global-card-bg-color); }
+.glance-stats dd { font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; margin: 0; font-variant-numeric: tabular-nums; }
 .glance-stats dt { font-size: 12px; font-weight: 500; color: var(--global-text-color-light); word-break: keep-all; }
 .glance-venues { display: flex; align-items: baseline; gap: 12px 28px; flex-wrap: wrap; }
 .lab-home .glance-venues .section-label { margin: 0; flex-shrink: 0; }
@@ -186,7 +181,6 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
 @media (max-width: 900px) {
   .home-hero { gap: 28px; }
   .hero-copy h1 { font-size: 4.8rem; }
-  .hero-photo > img { aspect-ratio: .95; }
   .home-actions { gap: 18px; }
   .research-stories { gap: 14px; }
   .research-story-body { padding: 20px 17px; }
@@ -208,8 +202,6 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
   .hero-copy .hero-affiliation { font-size: 9px; gap: 2px 12px; margin-bottom: 22px; }
   .hero-copy .hero-tagline { font-size: 16px; }
   .hero-copy .hero-description { font-size: 14px; }
-  .hero-photo > img { aspect-ratio: 1.35; }
-  .hero-photo figcaption { padding: 16px 20px; }
   .home-section { margin: 55px 0; }
   .section-heading { display: block; margin-bottom: 24px; }
   .section-heading > .text-link { margin-top: 12px; }
@@ -227,8 +219,8 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
   html[lang="ko"] .spotlight-intro h2 { font-size: 2.2rem; max-width: 300px; }
   .spotlight-paper h3 { font-size: 26px; }
   .people-story { grid-template-columns: 1fr; gap: 28px; }
-  .glance-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
-  .home-glance { padding: 28px 0 24px; }
+  .glance-stats > div { padding: 24px 20px; }
+  .home-glance { padding: 20px 0; }
   .home-pi { grid-template-columns: 1fr; gap: 24px; padding-top: 35px; }
   .home-pi > img { max-width: 160px; }
   .people-story figure img { aspect-ratio: 1.45; }
@@ -251,7 +243,6 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
 // Theme typography assigns text colors directly; set colors for dark panels explicitly.
 .lab-home .research-spotlight h2,
 .lab-home .research-spotlight h3,
-.lab-home .hero-photo figcaption strong { color: #f7f9fc; }
 .lab-home .research-spotlight .paper-bottom > span:first-child { color: #c4d3eb; }
 .lab-home .home-button > span { color: #fff; }
 .lab-home .home-join h2 { color: #10385f; }
