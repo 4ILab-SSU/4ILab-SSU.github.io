@@ -84,6 +84,28 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--global-theme-co
   .research-area-visual { max-width: 420px; }
   .research-theme-grid { grid-template-columns: 1fr; }
 }
+// Lab life hub: previews of news, photo albums and the conference calendar.
+.lab-life-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.lab-life-card { border: 1px solid var(--global-divider-color); border-radius: 8px; background: var(--global-card-bg-color); padding: 26px; min-width: 0; }
+.lab-life-photos, .lab-life-calendar { grid-column: 2; }
+.lab-life-news { grid-row: 1 / span 2; }
+.lab-life-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.lab-life-heading h2 { font-size: 1.3rem; font-weight: 600; margin: 0; }
+.lab-life-news-item { display: grid; grid-template-columns: 82px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--global-divider-color); font-size: .88rem; }
+.lab-life-news-item time { font: 11px monospace; color: var(--global-theme-color); padding-top: 4px; }
+.lab-life-news-item p:last-child { margin-bottom: 0; }
+.lab-life-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.lab-life-thumbs a { display: block; color: var(--global-text-color); font-size: .72rem; line-height: 1.45; }
+.lab-life-thumbs img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 6px; }
+.lab-life-thumbs time { display: block; font: 10px monospace; color: var(--global-theme-color); }
+.lab-life-calendar > p { font-size: .9rem; margin-bottom: 12px; }
+.lab-life-conferences { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.lab-life-conferences li { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--global-theme-color) 12%, transparent); color: var(--global-theme-color); }
+@media (max-width: 900px) {
+  .lab-life-grid { grid-template-columns: 1fr; }
+  .lab-life-photos, .lab-life-calendar { grid-column: auto; }
+  .lab-life-news { grid-row: auto; }
+}
 .member-profile-link { display: inline-block; margin-top: 12px; font-size: .85rem; font-weight: 600; border-bottom: 1px solid currentColor; }
 .member-profile-link:hover { text-decoration: none; }
 .lab-home {

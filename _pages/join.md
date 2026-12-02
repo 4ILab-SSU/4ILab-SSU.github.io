@@ -53,7 +53,7 @@ Send the following documents to <a href="mailto:yoseob.han@ssu.ac.kr">yoseob.han
   {% endfor %}
 </div>
 
-Please check the current recruitment notice before submitting an application. For questions about future openings, contact <a href="mailto:{{ site.data.recruitment.email }}">{{ site.data.recruitment.email }}</a>.
+For questions about openings and research opportunities, contact <a href="mailto:{{ site.data.recruitment.email }}">{{ site.data.recruitment.email }}</a>.
 
 <div class="contact-block" style="margin-top:1.5rem">
   <h3>Explore the lab</h3>

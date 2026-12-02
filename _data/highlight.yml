@@ -6,7 +6,7 @@ items:
     venue: WACV 2027
     summary: "혈관처럼 가늘고 긴 구조를 끊김 없이 분할하는 방법을 연구합니다."
     url: /publications/#han2027tmal
-    authors: Suho Han*, Soungsill Park*, Kanghyun Ryu⁺, Yoseob Han⁺
+    authors: Suho Han*, Soungsill Park*, Kanghyun Ryu†, Yoseob Han†
   - title: "Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning"
     short_title: Watch Your Speech
     venue: BMVC 2026
@@ -18,11 +18,11 @@ items:
     venue: BMVC 2026
     summary: "눈의 움직임을 따라가며, 시선의 방향을 더 잘 이해하는 방법을 탐구합니다."
     url: /publications/#lee2026eyetag
-    authors: Jungmin Lee, Niamat Ullah⁺, Yoseob Han⁺
+    authors: Jungmin Lee, Niamat Ullah†, Yoseob Han†
   - title: "Improved Vascular Segmentation via Binary Flow Matching with Straight-Path Regularization"
     short_title: Binary Flow Matching
     venue: MICCAI 2026
     summary: "플로 매칭으로, 확산 모델보다 적은 단계에 혈관을 분할하는 방법을 연구합니다."
     url: /publications/#kim2026bfm
     authors: Yongjun Kim, Kyong Hwan Jin, Yoseob Han, Kanghyun Ryu
-note: "* equal contribution · ⁺ corresponding authors"
+note: "* equal contribution · † corresponding authors"
