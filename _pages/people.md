@@ -1,15 +1,23 @@
 ---
 layout: page
-title: people
+title: researchers & students
+nav_title: people
 permalink: /people/
-description: Members of 4ILab.
+description: Researchers and students of 4ILab.
 nav: true
 nav_order: 1
+dropdown: true
+children:
+  - title: professor
+    permalink: /professor/
+  - title: researchers & students
+    permalink: /people/
 ---
 
 {% assign icon_map = "github:fa-brands fa-github|scholar:ai ai-google-scholar|linkedin:fa-brands fa-linkedin|youtube:fa-brands fa-youtube|homepage:fa-solid fa-house|twitter:fa-brands fa-x-twitter|orcid:ai ai-orcid" | split: "|" %}
 
 {% for group in site.data.members.groups %}
+{% if group.id == 'professor' %}{% continue %}{% endif %}
 <div class="members-group" id="{{ group.id }}">
   <h2>{{ group.title }}</h2>
   {% if group.note %}<p class="members-note">{{ group.note }}</p>{% endif %}
@@ -21,7 +29,7 @@ nav_order: 1
         {% assign photo_path = m.photo | prepend: "/assets/img/members/" %}
         {% assign photo_file = site.static_files | where: "path", photo_path | first %}
       {% endif %}
-      <div class="member-card{% if group.id == 'professor' %} member-card-wide{% endif %}">
+      <div class="member-card">
         {% if photo_file %}
           <img class="member-photo" src="{{ photo_path | relative_url }}" alt="{{ m.name | escape }}" loading="lazy" decoding="async" width="120" height="120">
         {% else %}
@@ -55,9 +63,6 @@ nav_order: 1
                 <a href="{{ href }}" title="{{ key }}" aria-label="{{ key }}"><i class="{{ icon }}"></i></a>
               {% endfor %}
             </div>
-          {% endif %}
-          {% if group.id == 'professor' and m.links.homepage %}
-            <a class="member-profile-link" href="{{ m.links.homepage | relative_url }}">View profile <span aria-hidden="true">→</span></a>
           {% endif %}
         </div>
       </div>
