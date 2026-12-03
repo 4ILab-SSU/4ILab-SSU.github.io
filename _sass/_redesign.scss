@@ -88,7 +88,7 @@ html[data-theme="dark"] .ax-btn-fill, html[data-theme="dark"] .ax-btn:hover { co
 .ax-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 
 // ----- Home -----
-.ax-home { --ax-gutter: max(22px, calc((100vw - 1180px) / 2)); }
+.ax-home { --ax-gutter: max(15px, calc((100vw - 1150px) / 2)); }
 .ax-eyebrow { font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--global-theme-color); margin: 0 0 12px; text-transform: none; }
 .ax-home .ax-eyebrow, .ax-home .ax-eyebrow span { color: var(--global-theme-color); }
 
@@ -421,3 +421,21 @@ html[data-theme="dark"] .lab-btn.primary { color: #000 !important; }
 // ----- Three research themes sit on one row; large intro paragraphs keep a side margin on phones -----
 @media (min-width: 901px) { .research-theme-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .research-area .research-summary, .join-intro, .research-area-head { padding-inline: 12px; } }
+
+// ----- Fixes from the full-site check -----
+// Footer text was still tinted for the old navy footer and vanished on the light theme.
+.lab-footer .footer-main p, .lab-footer .footer-bottom, .lab-footer .footer-bottom span, .lab-footer .footer-brand > span { color: var(--global-text-color-light); }
+.lab-footer .footer-main { border-bottom-color: var(--global-divider-color); }
+.lab-footer .footer-main p { font-size: 12px; }
+.lab-footer .footer-bottom { font-size: 11px; }
+// Four research cards sit two by two when they are not stacked as a deck.
+@media (min-width: 761px) { .research-stories:not(.is-deck) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+// The research illustration keeps the full width at tablet sizes.
+.research-area-visual { max-width: none; }
+// Phones: course codes sit above the course title, and join cards use one column.
+@media (max-width: 560px) {
+  .course-term tr { display: block; padding: 10px 0; border-top: 1px solid var(--global-divider-color); }
+  .course-term td { display: block; width: auto !important; padding: 0 !important; border: 0; }
+  .course-term td:first-child { margin-bottom: 2px; }
+  .join-paths, .join-roadmap { grid-template-columns: 1fr; }
+}
