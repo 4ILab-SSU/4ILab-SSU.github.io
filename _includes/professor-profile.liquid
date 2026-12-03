@@ -1,11 +1,13 @@
 {% assign professor = site.data.members.groups | where: 'id', 'professor' | first %}
 {% assign professor = professor.members | first %}
+<div class="prof-feature">
+<img class="professor-portrait" src="{{ professor.photo | prepend: '/assets/img/members/' | relative_url }}" alt="Yoseob Han · 한요섭" width="180" height="232">
+<div class="prof-feature-body">
 <div class="professor-heading">
   <div class="professor-name">Yoseob Han, Ph.D.</div>
   <div class="professor-affiliation">Assistant Professor · IT Convergence Major, Department of Electronic Engineering, Soongsil University</div>
 </div>
-<div class="professor-intro">
-  <img class="professor-portrait" src="{{ professor.photo | prepend: '/assets/img/members/' | relative_url }}" alt="Yoseob Han · 한요섭" width="180" height="232">
+<p class="professor-bio" markdown="span">Yoseob Han is an Assistant Professor in the Department of Electronic Engineering at Soongsil University, where he leads 4ILab. His research focuses on solving inverse problems in imaging with deep learning — from CT/MRI reconstruction and interior tomography to multimodal generation, retrieval and deepfake detection. He was selected as one of the World's Top 2% Scientists in 2024.</p>
 <div class="contact-block">
   <p>Room 1106, Hyeongnam Engineering Building (형남공학관), Soongsil University</p>
   <p>+82-2-828-7150 &nbsp;·&nbsp; <a href="mailto:yoseob.han@ssu.ac.kr">yoseob.han@ssu.ac.kr</a></p>
@@ -17,7 +19,9 @@
   </p>
 </div>
 </div>
-<p class="professor-bio" markdown="span">Yoseob Han is an Assistant Professor in the Department of Electronic Engineering at Soongsil University, where he leads 4ILab. His research focuses on solving inverse problems in imaging with deep learning — from CT/MRI reconstruction and interior tomography to multimodal generation, retrieval and deepfake detection. He was selected as one of the World's Top 2% Scientists in 2024.</p>
+</div>
+<div class="prof-history">
+<div class="prof-history-col">
 <h3>Education</h3>
 <ul class="prof-timeline">
   <li>
@@ -33,6 +37,8 @@
     <div class="tl-meta">Feb. 2013</div>
   </li>
 </ul>
+</div>
+<div class="prof-history-col">
 <h3>Experience</h3>
 <ul class="prof-timeline">
   <li>
@@ -52,3 +58,5 @@
     <div class="tl-meta">Nov. 2019 – Sep. 2020 · Applied Mathematics and Plasma Physics (T-5) and Applied Modern Physics (P-21) · Deep learning for limited-view tomography of dynamic processes</div>
   </li>
 </ul>
+</div>
+</div>

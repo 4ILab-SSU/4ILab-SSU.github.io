@@ -7,7 +7,7 @@ nav: true
 nav_order: 2
 ---
 
-<p>
+<p class="research-jump">
   {% for area in site.data.research %}
     <a class="link-pill" href="#{{ area.id }}">{{ area.title }}</a>
   {% endfor %}
@@ -15,11 +15,13 @@ nav_order: 2
 
 {% for area in site.data.research %}
 <section class="research-area research-area-core" id="{{ area.id }}">
-  <div class="research-area-visual research-story-{{ area.visual }}"><div class="research-art">{% include lab-visual.liquid kind=area.visual %}</div></div>
-  <div class="research-area-body">
+  <div class="research-area-head">
     <p class="research-area-index">0{{ forloop.index }}</p>
     <h2 class="research-title">{{ area.title }}</h2>
     <p class="research-tagline">{{ area.tagline }}</p>
+  </div>
+  <div class="research-area-visual research-story-{{ area.visual }}"><div class="research-art">{% include lab-visual.liquid kind=area.visual %}</div></div>
+  <div class="research-area-body">
     <p class="research-summary">{{ area.summary }}</p>
     <ul class="research-keywords">{% for keyword in area.keywords %}<li>{{ keyword }}</li>{% endfor %}</ul>
   </div>
