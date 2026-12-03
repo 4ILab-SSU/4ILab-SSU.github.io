@@ -21,16 +21,6 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     <span class="hero-scroll-cue" aria-hidden="true"></span>
   </section>
 
-  <section class="home-stats" aria-label="Lab in numbers">
-    {% assign ongoing = site.data.grants | where: 'status', 'ongoing' %}
-    <dl>
-      <div><dd>{% bibliography_count --query @article %}</dd><dt lang="ko">{{ home.stats.journals }}</dt></div>
-      <div><dd>{% bibliography_count --query @inproceedings %}</dd><dt lang="ko">{{ home.stats.conferences }}</dt></div>
-      <div><dd>{{ site.data.patents.size }}</dd><dt lang="ko">{{ home.stats.patents }}</dt></div>
-      <div><dd>{{ ongoing.size }}</dd><dt lang="ko">{{ home.stats.projects }}</dt></div>
-    </dl>
-  </section>
-
   <section class="home-glance" aria-label="Published in">
     <p class="section-label">PUBLISHED IN</p>
     <div class="venue-marquee">

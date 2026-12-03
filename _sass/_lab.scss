@@ -99,12 +99,6 @@ body:has(.lab-home) { overflow-x: clip; }
 .hero-field canvas { display: block; width: 100%; height: 100%; }
 .home-hero { padding-top: 70px; padding-bottom: 76px; }
 @media (max-width: 900px) { .home-hero { padding-top: 36px; padding-bottom: 40px; } }
-.home-stats { margin: 0 0 40px; }
-.home-stats dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--global-divider-color); border-bottom: 1px solid var(--global-divider-color); }
-.home-stats dl > div { display: flex; flex-direction: column; padding: 26px 20px; border-left: 1px solid var(--global-divider-color); }
-.home-stats dl > div:first-child { border-left: 0; padding-left: 0; }
-.home-stats dd { order: 1; margin: 0; font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; color: var(--global-theme-color); }
-.home-stats dt { order: 2; margin-top: 8px; font-size: 12px; font-weight: 500; color: var(--global-text-color-light); word-break: keep-all; }
 .news-kind { display: inline-block; margin: 0 0 6px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; border: 1px solid currentColor; color: var(--global-theme-color); }
 .news-kind-award { color: #c98a12; }
 .news-kind-member { color: #2f9e6b; }
@@ -115,10 +109,6 @@ body:has(.lab-home) { overflow-x: clip; }
 .join-topic-keywords { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .join-topic-keywords span { font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--global-divider-color); color: var(--global-text-color-light); }
 @media (max-width: 900px) {
-  .home-stats dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-stats dl > div { padding: 20px 16px; }
-  .home-stats dl > div:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .home-stats dl > div:nth-child(n+3) { border-top: 1px solid var(--global-divider-color); }
 }
 // Join page: written for undergraduates deciding whether to start research.
 .join-page > section { margin: 0 0 64px; }
@@ -566,9 +556,6 @@ html.motion .reveal.is-in { opacity: 1; transform: none; }
   .lab-home .section-heading { margin-bottom: 48px; }
   .lab-home .section-heading h2 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); letter-spacing: -.035em; line-height: 1.18; }
   .lab-home .section-heading > div > p:last-child:not(.section-label) { font-size: 1.05rem; margin-top: 14px; }
-  .lab-home .home-stats { margin: 0 0 90px; }
-  .lab-home .home-stats dd { font-size: clamp(3rem, 6vw, 4.6rem); }
-  .lab-home .home-stats dt { font-size: 14px; }
   .lab-home .home-join { margin: 150px 0; padding: 64px 56px; border-radius: 14px; }
   .lab-home .home-join h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); letter-spacing: -.03em; }
   .lab-home .research-spotlight { border-radius: 14px; }

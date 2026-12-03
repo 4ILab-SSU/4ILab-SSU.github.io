@@ -1,4 +1,4 @@
-// Home page scroll storytelling: elements rise into view, numbers count up,
+// Home page scroll storytelling: elements rise into view
 // and the research areas turn over one sheet at a time.
 (function () {
   var root = document.documentElement;
@@ -7,7 +7,7 @@
   root.classList.add('motion');
 
   // Rise into view. Items that share a parent follow one another.
-  var groups = ['.home-stats dl > div', '.home-glance', '.section-heading', '.home-join > *', '.spotlight-intro > *', '.spotlight-paper', '.student-highlights > li', '.people-link', '.home-news > div:first-child', '.news-item'];
+  var groups = ['.home-glance', '.section-heading', '.home-join > *', '.spotlight-intro > *', '.spotlight-paper', '.student-highlights > li', '.people-link', '.home-news > div:first-child', '.news-item'];
   var targets = [];
   groups.forEach(function (selector) {
     var seen = new Map();
@@ -27,25 +27,6 @@
     });
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
   targets.forEach(function (el) { revealer.observe(el); });
-
-  // Numbers count up once.
-  var counter = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      counter.unobserve(entry.target);
-      var el = entry.target, goal = parseInt(el.textContent, 10), began = 0;
-      if (!goal) return;
-      function tick(now) {
-        if (!began) began = now;
-        var p = Math.min(1, (now - began) / 1300);
-        el.textContent = Math.round(goal * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      el.textContent = '0';
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.6 });
-  home.querySelectorAll('.home-stats dd').forEach(function (el) { counter.observe(el); });
 
   // Research areas: each sheet stays in place while the next one slides over it.
   var deck = home.querySelector('.research-stories');
