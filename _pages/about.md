@@ -11,8 +11,7 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     <div class="hero-field" aria-hidden="true"><canvas></canvas></div>
     <div class="hero-stage">
       <p class="hero-eyebrow"><span>{{ home.hero.full_name | escape }}</span><span>{{ home.hero.affiliation }}</span></p>
-      <h1 id="home-heading" class="hero-wordmark">{{ home.hero.name }}</h1>
-      <p class="hero-headline">{{ home.hero.headline }} <span>{{ home.hero.headline_accent }}</span></p>
+      <h1 id="home-heading" class="hero-headline">{{ home.hero.headline }} <span>{{ home.hero.headline_accent }}</span></h1>
       <p class="hero-description" lang="ko">{{ home.hero.description }}</p>
       <div class="hero-actions">
         <a class="hero-pill hero-pill-primary" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }}</a>
