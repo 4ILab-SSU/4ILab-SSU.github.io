@@ -1,4 +1,4 @@
-// Home hero background: signal waves on the left turning into a connected network on the right.
+// Home hero background: a connected network, signal waves and a tomographic scanner rising under the headline.
 (function () {
   var canvas = document.querySelector('.hero-field canvas');
   if (!canvas || !canvas.getContext) return;
@@ -27,8 +27,8 @@
     nodes = [];
     for (var i = 0; i < count; i++) {
       // Nodes gather towards the right, where the waves resolve into a network.
-      var x = Math.pow(Math.random(), 0.55);
-      nodes.push({ x: width * (0.3 + 0.72 * x), y: Math.random() * height, vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16, r: 1 + Math.random() * 1.8 });
+      var x = Math.random();
+      nodes.push({ x: width * x, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16, r: 1 + Math.random() * 1.8 });
     }
     pulses = [];
   }
@@ -36,18 +36,18 @@
   function waves(t) {
     var lines = 5;
     for (var i = 0; i < lines; i++) {
-      var base = height * (0.3 + 0.1 * i);
+      var base = height * (0.62 + 0.05 * i);
       var amplitude = 16 + i * 6;
       var gradient = ctx.createLinearGradient(0, 0, width, 0);
       gradient.addColorStop(0, 'rgba(' + color + ',0)');
-      gradient.addColorStop(0.18, 'rgba(' + color + ',' + (0.3 - i * 0.035) + ')');
-      gradient.addColorStop(0.62, 'rgba(' + color + ',' + (0.12 - i * 0.015) + ')');
-      gradient.addColorStop(0.85, 'rgba(' + color + ',0)');
+      gradient.addColorStop(0.25, 'rgba(' + color + ',' + (0.2 - i * 0.025) + ')');
+      gradient.addColorStop(0.75, 'rgba(' + color + ',' + (0.2 - i * 0.025) + ')');
+      gradient.addColorStop(1, 'rgba(' + color + ',0)');
       ctx.strokeStyle = gradient;
       ctx.lineWidth = 1.1;
       ctx.beginPath();
       for (var x = 0; x <= width; x += 6) {
-        var fade = 1 - Math.min(1, x / (width * 0.9));
+        var fade = 0.75;
         var y = base + Math.sin(x * 0.011 + t * (0.5 + i * 0.07) + i * 1.3) * amplitude * fade
           + Math.sin(x * 0.027 - t * 0.35 + i) * amplitude * 0.35 * fade;
         if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
@@ -62,7 +62,7 @@
       var a = nodes[i];
       if (moving) {
         a.x += a.vx; a.y += a.vy;
-        if (a.x < width * 0.25 || a.x > width + 20) a.vx = -a.vx;
+        if (a.x < -20 || a.x > width + 20) a.vx = -a.vx;
         if (a.y < -20 || a.y > height + 20) a.vy = -a.vy;
       }
       for (var j = i + 1; j < nodes.length; j++) {
@@ -96,8 +96,9 @@
   // A large tomographic scanner rising from the lower right: rings, tick marks and a fan beam that keeps rotating.
   function scanner(t) {
     var small = width < 760;
-    var R = small ? Math.max(190, width * 0.62) : Math.max(280, Math.min(width * 0.36, height * 0.74));
-    var cx = small ? width * 0.78 : width * 0.8, cy = small ? height * 0.9 : height * 0.97;
+    // Centred under the headline; only the upper arc of the scanner shows above the fold.
+    var R = small ? Math.max(210, width * 0.78) : Math.max(320, Math.min(width * 0.4, height * 0.62));
+    var cx = width * 0.5, cy = height + R * (small ? 0.3 : 0.12);
     var accent = '95,212,232';
     var glow = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.25);
     glow.addColorStop(0, 'rgba(' + color + ',0.2)');

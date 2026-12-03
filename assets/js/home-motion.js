@@ -1,13 +1,34 @@
-// Home page scroll storytelling: elements rise into view
-// and the research areas turn over one sheet at a time.
+// Home page scroll storytelling: the hero recedes, a statement lights up word by word,
+// sections rise into view, research areas turn over one sheet at a time, and papers sit in a swipeable row.
 (function () {
   var root = document.documentElement;
-  var home = document.querySelector('.lab-home');
-  if (!home || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var home = document.querySelector('.ax-home');
+  if (!home) return;
+
+  // Paper gallery: the buttons move one tile at a time; touch and trackpads scroll it directly.
+  home.querySelectorAll('.ax-gallery').forEach(function (gallery) {
+    var track = gallery.querySelector('.ax-gallery-track');
+    var buttons = gallery.querySelectorAll('.ax-gallery-nav button');
+    function step() { var tile = track.querySelector('li'); return tile ? tile.getBoundingClientRect().width + 20 : 320; }
+    function sync() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      buttons[0].disabled = track.scrollLeft <= 2;
+      buttons[1].disabled = track.scrollLeft >= max;
+      gallery.classList.toggle('is-static', max <= 2);
+    }
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () { track.scrollBy({ left: step() * Number(button.dataset.dir), behavior: 'smooth' }); });
+    });
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   root.classList.add('motion');
 
   // Rise into view. Items that share a parent follow one another.
-  var groups = ['.section-heading', '.home-join > *', '.spotlight-intro > *', '.spotlight-paper', '.student-highlights > li', '.people-link', '.home-news > div:first-child', '.news-item', '.home-collaborators'];
+  var groups = ['.ax-head > *', '.ax-gallery-track > li', '.student-highlights > li', '.ax-news-item', '.ax-more', '.ax-note', '.ax-cta > *', '.home-collaborators'];
   var targets = [];
   groups.forEach(function (selector) {
     var seen = new Map();
@@ -25,21 +46,44 @@
       entry.target.classList.add('is-in');
       revealer.unobserve(entry.target);
     });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.06 });
   targets.forEach(function (el) { revealer.observe(el); });
 
-  // Research areas: each sheet stays in place while the next one slides over it.
+  // Statement: split into words that brighten as the paragraph crosses the window.
+  var statement = home.querySelector('.ax-statement-text');
+  var words = [];
+  if (statement) {
+    var text = statement.textContent.trim();
+    statement.setAttribute('aria-label', text);
+    statement.textContent = '';
+    text.split(/\s+/).forEach(function (word, i) {
+      if (i) statement.appendChild(document.createTextNode(' '));
+      var span = document.createElement('span');
+      span.textContent = word;
+      span.setAttribute('aria-hidden', 'true');
+      statement.appendChild(span);
+      words.push(span);
+    });
+  }
+
   var deck = home.querySelector('.research-stories');
   var cards = deck ? Array.prototype.slice.call(deck.children) : [];
   var wide = window.matchMedia('(min-width: 901px) and (min-height: 620px)');
-  var hero = home.querySelector('.home-hero');
+  var hero = home.querySelector('.ax-hero');
   var queued = false;
   function setDeck() { if (deck) deck.classList.toggle('is-deck', wide.matches); update(); }
   function update() {
     queued = false;
+    var vh = window.innerHeight;
     if (hero) {
-      var p = Math.max(0, Math.min(1, window.scrollY / (hero.offsetHeight * 0.75)));
+      var p = Math.max(0, Math.min(1, window.scrollY / (hero.offsetHeight * 0.8)));
       hero.style.setProperty('--hero-p', p.toFixed(3));
+    }
+    if (statement && words.length) {
+      var box = statement.getBoundingClientRect();
+      var progress = (vh * 0.82 - box.top) / (box.height + vh * 0.42);
+      var lit = Math.max(0, Math.min(1, progress)) * (words.length + 1);
+      words.forEach(function (word, i) { word.style.opacity = (0.16 + 0.84 * Math.max(0, Math.min(1, lit - i))).toFixed(2); });
     }
     if (!deck || !deck.classList.contains('is-deck')) return;
     cards.forEach(function (card, i) {

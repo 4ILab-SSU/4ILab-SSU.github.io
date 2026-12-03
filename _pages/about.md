@@ -6,23 +6,26 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
 ---
 
 {% assign home = site.data.home %}
-<div class="lab-home">
-  <section class="home-hero hero-copy" aria-labelledby="home-heading">
+<div class="lab-home ax-home">
+  <section class="ax-hero" aria-labelledby="home-heading">
     <div class="hero-field" aria-hidden="true"><canvas></canvas></div>
-    <div class="hero-stage">
-      <p class="hero-eyebrow"><span>{{ home.hero.full_name | escape }}</span><span>{{ home.hero.affiliation }}</span></p>
-      <h1 id="home-heading" class="hero-headline">{{ home.hero.headline }} <span>{{ home.hero.headline_accent }}</span></h1>
-      <p class="hero-description" lang="ko">{{ home.hero.description }}</p>
-      <div class="hero-actions">
-        <a class="hero-pill hero-pill-primary" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }}</a>
-        <a class="hero-pill" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">→</span></a>
+    <div class="ax-hero-copy">
+      <p class="ax-eyebrow">{{ home.hero.name }}</p>
+      <h1 id="home-heading" class="ax-hero-title">{{ home.hero.headline }} <span>{{ home.hero.headline_accent }}</span></h1>
+      <p class="ax-hero-sub" lang="ko">{{ home.hero.description }}</p>
+      <div class="ax-actions">
+        <a class="ax-btn ax-btn-fill" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }}</a>
+        <a class="ax-btn" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">›</span></a>
       </div>
     </div>
-    <span class="hero-scroll-cue" aria-hidden="true"></span>
   </section>
 
-  <section class="home-section" aria-labelledby="research-heading">
-    <div class="section-heading"><div><p class="section-label">01 / {{ home.research.eyebrow }}</p><h2 id="research-heading" lang="ko">{{ home.research.title }}</h2><p lang="ko">{{ home.research.description }}</p></div><a class="text-link" href="{{ '/research/' | relative_url }}">All research <span aria-hidden="true">↗</span></a></div>
+  <section class="ax-statement" aria-label="4ILab">
+    <p class="ax-statement-text" lang="ko">{{ home.statement }}</p>
+  </section>
+
+  <section class="ax-section" id="research" aria-labelledby="research-heading">
+    <header class="ax-head"><p class="ax-eyebrow">{{ home.research.eyebrow }}</p><h2 id="research-heading" lang="ko">{{ home.research.title }}</h2><p lang="ko">{{ home.research.description }}</p></header>
     <div class="research-stories">
       {% for area in home.research.areas %}
       <a class="research-story research-story-{{ area.visual }}" href="{{ '/research/' | relative_url }}#{{ area.id }}">
@@ -31,31 +34,43 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
       </a>
       {% endfor %}
     </div>
+    <p class="ax-more"><a class="ax-link" href="{{ '/research/' | relative_url }}">All research <span aria-hidden="true">›</span></a></p>
   </section>
 
-  <section class="home-join" id="join" aria-labelledby="join-heading">
-    <div><p class="section-label">{{ home.join.eyebrow }}</p><h2 id="join-heading" lang="ko">{{ home.join.title }}</h2><p lang="ko">{{ home.join.description }}</p></div>
-    <div class="join-actions"><p lang="ko">{{ home.join.action_note }}</p><a class="home-button" href="mailto:{{ site.data.recruitment.email }}">{{ site.data.recruitment.email }}</a><a class="text-link" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">→</span></a></div>
-  </section>
-
-  <section class="research-spotlight" aria-labelledby="spotlight-heading">
-    <div class="spotlight-intro"><p class="section-label">02 / RESEARCH IN FOCUS</p><h2 id="spotlight-heading">New ideas. <br>Shared with <br>the world.</h2><p>{{ site.data.highlight.title }}</p><a class="text-link" href="{{ '/publications/' | relative_url }}">Browse publications <span aria-hidden="true">↗</span></a></div>
-    <div class="spotlight-papers">
-      {% for paper in site.data.highlight.items %}
-      <a class="spotlight-paper" href="{{ paper.url | default: '/publications/' | relative_url }}"><span class="paper-index">0{{ forloop.index }} / {{ paper.venue | default: 'FEATURED RESEARCH' }}</span><h3>{{ paper.short_title | default: paper.title }}</h3>{% if paper.summary %}<p lang="ko">{{ paper.summary }}</p>{% endif %}<div class="paper-bottom"><span>{{ paper.authors }}</span><span aria-hidden="true">↗</span></div></a>
-      {% endfor %}
-      {% if site.data.highlight.note %}<p class="spotlight-note">{{ site.data.highlight.note }}</p>{% endif %}
+  <section class="ax-section ax-band" aria-labelledby="spotlight-heading">
+    <header class="ax-head"><p class="ax-eyebrow">RESEARCH IN FOCUS</p><h2 id="spotlight-heading">New ideas. <br>Shared with <br>the world.</h2><p>{{ site.data.highlight.title }}</p></header>
+    <div class="ax-gallery">
+      <ul class="ax-gallery-track">
+        {% for paper in site.data.highlight.items %}
+        <li><a class="ax-tile ax-paper" href="{{ paper.url | default: '/publications/' | relative_url }}"><span class="ax-tile-label">{{ paper.venue | default: 'FEATURED RESEARCH' }}</span><h3>{{ paper.short_title | default: paper.title }}</h3>{% if paper.summary %}<p lang="ko">{{ paper.summary }}</p>{% endif %}<span class="ax-tile-foot">{{ paper.authors }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <div class="ax-gallery-nav"><button type="button" data-dir="-1" aria-label="Previous"><span aria-hidden="true">‹</span></button><button type="button" data-dir="1" aria-label="Next"><span aria-hidden="true">›</span></button></div>
     </div>
+    {% if site.data.highlight.note %}<p class="ax-note">{{ site.data.highlight.note }}</p>{% endif %}
+    <p class="ax-more"><a class="ax-link" href="{{ '/publications/' | relative_url }}">Browse publications <span aria-hidden="true">›</span></a></p>
   </section>
 
-  <section class="home-section people-story" aria-labelledby="people-heading">
-    <div class="section-heading"><div><p class="section-label">03 / {{ home.people.eyebrow }}</p><h2 id="people-heading" lang="ko">{{ home.people.title | newline_to_br }}</h2><p lang="ko">{{ home.people.description }}</p></div><a class="text-link" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">↗</span></a></div>
+  <section class="ax-section" aria-labelledby="people-heading">
+    <header class="ax-head"><p class="ax-eyebrow">{{ home.people.eyebrow }}</p><h2 id="people-heading" lang="ko">{{ home.people.title | newline_to_br }}</h2><p lang="ko">{{ home.people.description }}</p></header>
     {% include student-highlights.liquid %}
-    {% assign member_count = 0 %}{% for group in site.data.members.groups %}{% assign member_count = member_count | plus: group.members.size %}{% endfor %}
-    <div class="people-links"><p class="team-count">{{ member_count }} <span>people. Shared curiosity.</span></p><a class="text-link" href="{{ '/people/' | relative_url }}">Get to know 4ILab <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ '/photos/' | relative_url }}">View photo albums <span aria-hidden="true">↗</span></a></div>
+    <p class="ax-more"><a class="ax-link" href="{{ '/people/' | relative_url }}">Get to know 4ILab <span aria-hidden="true">›</span></a><a class="ax-link" href="{{ '/photos/' | relative_url }}">View photo albums <span aria-hidden="true">›</span></a></p>
   </section>
 
-  <section class="home-section home-news" aria-labelledby="news-heading"><div><p class="section-label">04 / LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2><a class="text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">↗</span></a></div><div class="news-stream">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="news-item"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><div>{% include news-kind.liquid item=item %}{% include news-content.liquid item=item %}</div></article>{% endfor %}</div></section>
+  <section class="ax-section" aria-labelledby="news-heading">
+    <header class="ax-head"><p class="ax-eyebrow">LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2></header>
+    <div class="ax-news">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="ax-tile ax-news-item"><div class="ax-news-meta"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time>{% include news-kind.liquid item=item %}</div><div class="ax-news-body">{% include news-content.liquid item=item %}</div></article>{% endfor %}</div>
+    <p class="ax-more"><a class="ax-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">›</span></a></p>
+  </section>
+
+  <section class="ax-cta" id="join" aria-labelledby="join-heading">
+    <p class="ax-eyebrow">{{ home.join.eyebrow }}</p>
+    <h2 id="join-heading" lang="ko">{{ home.join.title }}</h2>
+    <p class="ax-cta-text" lang="ko">{{ home.join.description }}</p>
+    <div class="ax-actions"><a class="ax-btn ax-btn-fill" href="mailto:{{ site.data.recruitment.email }}">{{ site.data.recruitment.email }}</a><a class="ax-btn" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">›</span></a></div>
+    <p class="ax-cta-note" lang="ko">{{ home.join.action_note }}</p>
+  </section>
+
   <section class="home-collaborators" aria-label="Collaborators">
     <p class="section-label">COLLABORATORS</p>
     <div class="logo-marquee">
