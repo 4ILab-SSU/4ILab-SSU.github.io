@@ -26,6 +26,11 @@ nav_order: 7
     </div>
   </section>
 
+  <section aria-labelledby="join-intro">
+    <div class="join-heading"><h2 id="join-intro">{{ copy.intro_title }}</h2><a class="join-text-link" href="{{ '/people/' | relative_url }}#professor">{{ copy.intro_link }} <span aria-hidden="true">↗</span></a></div>
+    <p class="join-intro">{{ copy.intro }}</p>
+  </section>
+
   <section aria-labelledby="join-paths">
     <div class="join-heading"><h2 id="join-paths">{{ copy.paths_title }}</h2><p>{{ copy.paths_note }}</p></div>
     <ol class="join-paths">
@@ -52,7 +57,7 @@ nav_order: 7
     <div class="join-heading"><h2 id="join-topics">{{ copy.topics_title }}</h2><a class="join-text-link" href="{{ '/research/' | relative_url }}">{{ copy.topics_link }} <span aria-hidden="true">↗</span></a></div>
     <div class="join-topics">
       {% for area in site.data.home.research.areas %}
-      <a class="join-topic" href="{{ '/research/' | relative_url }}#{{ area.id }}"><span class="join-topic-label">{{ area.label }}</span><h3 lang="ko">{{ area.title }}</h3><p lang="ko">{{ area.description }}</p></a>
+      <a class="join-topic" href="{{ '/research/' | relative_url }}#{{ area.id }}"><span class="join-topic-label">{{ area.label }}</span><h3 lang="ko">{{ area.title }}</h3><p lang="ko">{{ area.description }}</p>{% assign detail = site.data.research | where: 'id', area.id | first %}{% if detail.keywords %}<span class="join-topic-keywords">{% for k in detail.keywords %}<span>{{ k }}</span>{% endfor %}</span>{% endif %}</a>
       {% endfor %}
     </div>
   </section>

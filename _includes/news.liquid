@@ -19,6 +19,7 @@
             <th scope="row" style="width: 20%">{% if page.lang == 'ko' %}{{ item.date | date: '%Y.%m.%d' }}{% else %}{{ item.date | date: '%b %d, %Y' }}{% endif %}</th>
             <td>
               {% if item.inline %}
+                {% include news-kind.liquid item=item %}
                 {% include news-content.liquid item=item %}
               {% else %}
                 <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>

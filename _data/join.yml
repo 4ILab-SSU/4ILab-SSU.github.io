@@ -6,6 +6,9 @@ ko:
   cta_primary: "면담 신청하기"
   cta_secondary: "연구 분야 보기"
   mail_subject: "[4ILab] 학부연구 면담 신청"
+  intro_title: "연구실 소개"
+  intro: "4ILab은 딥러닝으로 의료영상 복원, 멀티모달 생성·검색, 딥페이크 탐지를 연구합니다. 지도교수는 KAIST에서 박사 학위를 받고 Harvard Medical School·Massachusetts General Hospital과 Los Alamos National Laboratory에서 박사후연구원으로 연구했으며, 2024년 세계 상위 2% 과학자에 선정되었습니다."
+  intro_link: "지도교수 소개"
   paths_title: "체계적으로 운영되는 연구실"
   paths_note: "연구의 시작부터 논문까지, 단계마다 함께합니다."
   paths:
@@ -64,6 +67,9 @@ en:
   cta_primary: "Request a meeting"
   cta_secondary: "See our research"
   mail_subject: "[4ILab] Undergraduate research meeting request"
+  intro_title: "About the lab"
+  intro: "4ILab uses deep learning to study medical image reconstruction, multimodal generation and retrieval, and deepfake detection. The professor received his Ph.D. from KAIST, worked as a postdoctoral researcher at Harvard Medical School and Massachusetts General Hospital and at Los Alamos National Laboratory, and was named one of the World's Top 2% Scientists in 2024."
+  intro_link: "About the professor"
   paths_title: "A lab that runs on a system"
   paths_note: "From the first step to the paper, you have support at every stage."
   paths:

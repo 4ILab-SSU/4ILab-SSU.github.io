@@ -90,6 +90,36 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--global-theme-co
 .professor-bio { line-height: 1.85; word-break: keep-all; }
 .members-professor h3 { font-size: 1.15rem; font-weight: 600; margin: 28px 0 14px; }
 .members-professor { margin-bottom: 56px; }
+// Animated hero background. The canvas spans the full window width behind the hero text.
+body:has(.lab-home) { overflow-x: clip; }
+.home-hero { position: relative; isolation: isolate; }
+.hero-field { position: absolute; z-index: -1; top: -90px; bottom: -30px; left: calc(50% - 50vw); width: 100vw; pointer-events: none; overflow: hidden;
+  background: radial-gradient(ellipse 60% 70% at 78% 35%, color-mix(in srgb, var(--global-theme-color) 16%, transparent), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+.hero-field canvas { display: block; width: 100%; height: 100%; }
+.home-hero { padding-top: 70px; padding-bottom: 76px; }
+@media (max-width: 900px) { .home-hero { padding-top: 36px; padding-bottom: 40px; } }
+.home-stats { margin: 0 0 40px; }
+.home-stats dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--global-divider-color); border-bottom: 1px solid var(--global-divider-color); }
+.home-stats dl > div { display: flex; flex-direction: column; padding: 26px 20px; border-left: 1px solid var(--global-divider-color); }
+.home-stats dl > div:first-child { border-left: 0; padding-left: 0; }
+.home-stats dd { order: 1; margin: 0; font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; color: var(--global-theme-color); }
+.home-stats dt { order: 2; margin-top: 8px; font-size: 12px; font-weight: 500; color: var(--global-text-color-light); word-break: keep-all; }
+.news-kind { display: inline-block; margin: 0 0 6px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; border: 1px solid currentColor; color: var(--global-theme-color); }
+.news-kind-award { color: #c98a12; }
+.news-kind-member { color: #2f9e6b; }
+.news-kind-lab { color: var(--global-text-color-light); }
+.news td .news-kind { margin-right: 8px; }
+.news td .news-kind + p { display: inline; }
+.join-intro { max-width: 860px; line-height: 1.9; margin: 0; word-break: keep-all; }
+.join-topic-keywords { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.join-topic-keywords span { font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--global-divider-color); color: var(--global-text-color-light); }
+@media (max-width: 900px) {
+  .home-stats dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-stats dl > div { padding: 20px 16px; }
+  .home-stats dl > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .home-stats dl > div:nth-child(n+3) { border-top: 1px solid var(--global-divider-color); }
+}
 // Join page: written for undergraduates deciding whether to start research.
 .join-page > section { margin: 0 0 64px; }
 .join-page h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.4px; margin: 0; word-break: keep-all; }
@@ -265,10 +295,11 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
 .news-item time { font: 11px monospace; color: var(--global-theme-color); padding-top: 5px; }
 .news-item div { font-size: 13px; }
 .news-item p:last-child { margin-bottom: 0; }
-.home-join { padding: 42px; margin: 85px 0 35px; background: #e5edff; color: #10385f; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+.home-join { padding: 42px; margin: 85px 0; background: #e5edff; color: #10385f; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; gap: 35px; }
 .home-join .section-label { color: #526176; }
 .home-join h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
-.home-join p:not(.section-label) { font-size: 13px; max-width: 490px; margin: 0; word-break: keep-all; }
+.home-join p:not(.section-label) { font-size: 14px; line-height: 1.8; max-width: 560px; margin: 12px 0 0; word-break: keep-all; }
+.home-join .join-actions p:not(.section-label) { margin: 0; font-weight: 600; text-align: center; }
 .join-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; flex-shrink: 0; }
 .home-join .text-link { color: #10385f; }
 .lab-footer { background: #10385f; color: #dce4ee; padding: 50px 0 20px; margin-top: 65px; font-size: 12px; }

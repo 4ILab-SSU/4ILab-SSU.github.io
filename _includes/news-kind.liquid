@@ -1,0 +1,1 @@
+{% if include.item.kind %}{% assign kind_labels = "paper:Paper|award:Award|member:Member|lab:Lab" | split: "|" %}{% for pair in kind_labels %}{% assign kv = pair | split: ":" %}{% if kv[0] == include.item.kind %}<span class="news-kind news-kind-{{ kv[0] }}">{{ kv[1] }}</span>{% endif %}{% endfor %}{% endif %}

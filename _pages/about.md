@@ -8,6 +8,7 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
 {% assign home = site.data.home %}
 <div class="lab-home">
   <section class="home-hero hero-copy" aria-labelledby="home-heading">
+    <div class="hero-field" aria-hidden="true"><canvas></canvas></div>
     <div class="hero-title">
       <h1 id="home-heading">{{ home.hero.name }}</h1>
       <p class="hero-full-name">{{ home.hero.full_name | escape }}</p>
@@ -24,6 +25,16 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="home-stats" aria-label="Lab in numbers">
+    {% assign ongoing = site.data.grants | where: 'status', 'ongoing' %}
+    <dl>
+      <div><dd>{% bibliography_count --query @article %}</dd><dt lang="ko">{{ home.stats.journals }}</dt></div>
+      <div><dd>{% bibliography_count --query @inproceedings %}</dd><dt lang="ko">{{ home.stats.conferences }}</dt></div>
+      <div><dd>{{ site.data.patents.size }}</dd><dt lang="ko">{{ home.stats.patents }}</dt></div>
+      <div><dd>{{ ongoing.size }}</dd><dt lang="ko">{{ home.stats.projects }}</dt></div>
+    </dl>
   </section>
 
   <section class="home-glance" aria-label="Published in">
@@ -48,6 +59,11 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     </div>
   </section>
 
+  <section class="home-join" id="join" aria-labelledby="join-heading">
+    <div><p class="section-label">{{ home.join.eyebrow }}</p><h2 id="join-heading" lang="ko">{{ home.join.title }}</h2><p lang="ko">{{ home.join.description }}</p></div>
+    <div class="join-actions"><p lang="ko">{{ home.join.action_note }}</p><a class="home-button" href="mailto:{{ site.data.recruitment.email }}">{{ site.data.recruitment.email }}</a><a class="text-link" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">→</span></a></div>
+  </section>
+
   <section class="research-spotlight" aria-labelledby="spotlight-heading">
     <div class="spotlight-intro"><p class="section-label">02 / RESEARCH IN FOCUS</p><h2 id="spotlight-heading">New ideas. <br>Shared with <br>the world.</h2><p>{{ site.data.highlight.title }}</p><a class="text-link" href="{{ '/publications/' | relative_url }}">Browse publications <span aria-hidden="true">↗</span></a></div>
     <div class="spotlight-papers">
@@ -65,7 +81,6 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     <div class="people-links"><p class="team-count">{{ member_count }} <span>people. Shared curiosity.</span></p><a class="text-link" href="{{ '/people/' | relative_url }}">Get to know 4ILab <span aria-hidden="true">↗</span></a><a class="text-link" href="{{ '/photos/' | relative_url }}">View photo albums <span aria-hidden="true">↗</span></a></div>
   </section>
 
-  <section class="home-section home-news" aria-labelledby="news-heading"><div><p class="section-label">04 / LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2><a class="text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">↗</span></a></div><div class="news-stream">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="news-item"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><div>{% include news-content.liquid item=item %}</div></article>{% endfor %}</div></section>
-
-  <section class="home-join" aria-labelledby="join-heading"><div><p class="section-label">{{ home.join.eyebrow }}</p><h2 id="join-heading" lang="ko">{{ home.join.title }}</h2><p lang="ko">{{ home.join.description }}</p></div><div class="join-actions"><a class="home-button" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">↗</span></a><a class="text-link" href="mailto:{{ site.data.recruitment.email }}">{{ home.join.secondary_label }} <span aria-hidden="true">→</span></a></div></section>
+  <section class="home-section home-news" aria-labelledby="news-heading"><div><p class="section-label">04 / LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2><a class="text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">↗</span></a></div><div class="news-stream">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="news-item"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><div>{% include news-kind.liquid item=item %}{% include news-content.liquid item=item %}</div></article>{% endfor %}</div></section>
 </div>
+<script src="{{ '/assets/js/hero-field.js' | relative_url | bust_file_cache }}" defer></script>
