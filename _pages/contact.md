@@ -8,13 +8,13 @@ nav_order: 8
 ---
 
 <div class="contact-block">
-  <h3>Office</h3>
+  <h2>Office</h2>
   <p>Room 1106, Hyeongnam Engineering Building (형남공학관)</p>
   <p>+82-2-828-7150 &nbsp;·&nbsp; <a href="mailto:yoseob.han@ssu.ac.kr">yoseob.han@ssu.ac.kr</a></p>
 </div>
 
 <div class="contact-block">
-  <h3>Address</h3>
+  <h2>Address</h2>
   <p>4ILab, Department of Electronic Engineering, Soongsil University</p>
   <p>369 Sangdo-ro, Dongjak-gu, Seoul 06978, Republic of Korea</p>
   <p>서울특별시 동작구 상도로 369 숭실대학교 전자정보공학부</p>

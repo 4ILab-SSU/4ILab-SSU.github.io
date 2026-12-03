@@ -294,7 +294,7 @@ html[data-theme="dark"] .lab-btn.primary { color: #000 !important; }
 .post article:has(> .course-term) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .post article:has(> .course-term) > p { grid-column: 1 / -1; text-align: center; margin-top: 30px; font-size: 1.1rem; }
 .course-term { padding: clamp(24px, 3vw, 36px); margin: 0; }
-.course-term h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.03em; margin: 0 0 16px; border: 0; padding: 0; }
+.course-term h2 { font-size: 1.6rem !important; font-weight: 700; letter-spacing: -.03em; margin: 0 0 16px !important; border: 0; padding: 0; }
 .course-term table { width: 100%; margin: 0; }
 .course-term td { padding: 12px 0; border-top: 1px solid var(--global-divider-color); font-size: 1.02rem; vertical-align: top; }
 .course-term td:first-child { width: 46%; font-size: .82rem; color: var(--global-text-color-light); padding-top: 15px; }
@@ -302,7 +302,7 @@ html[data-theme="dark"] .lab-btn.primary { color: #000 !important; }
 // ----- Contact -----
 .post article:has(> .contact-block) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .post article:has(> .contact-block) > .contact-block { margin: 0; padding: clamp(26px, 3vw, 40px); font-size: 1.05rem; }
-.post article:has(> .contact-block) > .contact-block h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.03em; margin: 0 0 16px; }
+.post article:has(> .contact-block) > .contact-block h2 { font-size: 1.6rem !important; font-weight: 700; letter-spacing: -.03em; margin: 0 0 16px !important; }
 .post article:has(> .contact-block) > .map-embed { grid-column: 1 / -1; height: clamp(320px, 56vh, 560px); border-radius: 34px; }
 .post article:has(> .contact-block) > p { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
@@ -439,3 +439,20 @@ html[data-theme="dark"] .lab-btn.primary { color: #000 !important; }
   .course-term td:first-child { margin-bottom: 2px; }
   .join-paths, .join-roadmap { grid-template-columns: 1fr; }
 }
+
+// ----- Accessibility: contrast, skip link -----
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 2000; padding: 10px 16px; border-radius: 999px; background: var(--global-theme-color); color: #fff !important; font-size: 14px; font-weight: 600; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+html[data-theme="dark"] .skip-link { color: #000 !important; }
+#main-start { display: block; height: 0; outline: 0; scroll-margin-top: 70px; }
+// Small coloured labels: darker text on the light theme, dark text on bright fills in the dark theme.
+html:not([data-theme="dark"]) .news-kind-award { color: #875a00; }
+html:not([data-theme="dark"]) .news-kind-member { color: #1b7449; }
+html:not([data-theme="dark"]) .research-keywords li, html:not([data-theme="dark"]) .lab-life-conferences li { color: #0a4fb3; }
+.lab-life-conferences li { font-size: 12px; }
+html[data-theme="dark"] .status-badge { color: #06080e; }
+html[data-theme="dark"] .status-badge.kr, html[data-theme="dark"] .status-badge.us, html[data-theme="dark"] .status-badge.pct { color: #fff; }
+.status-badge.registered, html[data-theme="dark"] .status-badge.registered { background: #0b7558; color: #fff; }
+html:not([data-theme="dark"]) .status-badge.completed, html:not([data-theme="dark"]) .status-badge.pending { background: #5c5f68; }
+html:not([data-theme="dark"]) .publications pre code .na, html:not([data-theme="dark"]) .publications pre code .nv { color: #5b3fa8; }
+html[data-theme="dark"] .publications pre code .nc { color: #8fb8ff; }
