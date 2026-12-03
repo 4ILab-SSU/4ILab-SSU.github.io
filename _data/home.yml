@@ -14,31 +14,31 @@ statement: "보이지 않던 것을 보이게 하고, 흩어진 신호에서 의
 research:
   eyebrow: THE QUESTIONS WE EXPLORE
   title: "우리가 풀고 있는 문제들"
-  description: "영상 속 작은 단서에서, 서로 다른 데이터를 연결하는 새로운 가능성까지."
+  description: "부족한 측정에서 영상을 되살리는 일부터, AI가 만든 것을 가려내는 일까지."
   areas:
     - id: medical-imaging
       visual: imaging
-      label: MEDICAL IMAGING
+      label: MEDICAL & SCIENTIFIC IMAGING
       title: "더 적은 데이터로, 더 선명하게 볼 수 있을까?"
-      description: "CT·MRI 영상의 복원과 분석을 통해 더 정확한 의료영상 AI를 연구합니다."
-      tags: "Reconstruction / Segmentation"
+      description: "CT·MRI부터 전자현미경까지, 부족한 측정에서 영상을 복원하고 분석하는 방법을 연구합니다."
+      tags: "Reconstruction / Analysis"
     - id: multimodal
       visual: multimodal
-      label: MULTIMODAL AI
+      label: MULTIMODAL UNDERSTANDING
       title: "AI가 보고, 듣고, 읽는 것을 함께 이해한다면?"
-      description: "텍스트·영상·음성을 연결해 정보를 이해하고 검색하는 방법을 탐구합니다."
-      tags: "Understanding / Retrieval"
+      description: "텍스트·영상·음성을 하나로 연결해, 원하는 정보를 찾고 소리 내는 대상을 가려내는 방법을 연구합니다."
+      tags: "Retrieval / Audio-Visual"
     - id: generation
       visual: generation
-      label: GENERATIVE AI
+      label: CONTROLLABLE GENERATION
       title: "생성 결과를 원하는 만큼 조절할 수 있을까?"
-      description: "음성, 동작, 이미지를 의도한 대로 정밀하게 만들어 내는 생성 모델을 연구합니다."
+      description: "음성의 감정, 사람의 동작, 사진 편집의 정도를 의도한 만큼 조절하는 생성 모델을 연구합니다."
       tags: "Speech / Motion / Image"
     - id: deepfake-detection
       visual: detection
-      label: TRUSTWORTHY MEDIA
+      label: DEEPFAKE DETECTION
       title: "진짜와 만들어진 것의 차이는 어디에 있을까?"
-      description: "합성된 음성과 영상의 흔적을 찾아 딥페이크를 탐지하는 기술을 개발합니다."
+      description: "AI가 만든 음성과 영상이 남기는 흔적을 찾아, 공격에도 흔들리지 않는 탐지 기술을 개발합니다."
       tags: "Audio / Video Deepfakes"
 people:
   eyebrow: THE PEOPLE BEHIND THE IDEAS

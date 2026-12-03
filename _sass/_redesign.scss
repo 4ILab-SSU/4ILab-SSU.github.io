@@ -220,7 +220,7 @@ html[data-theme="dark"] .ax-home .research-stories.is-deck .research-story { box
 .post > .post-header { text-align: center; padding: clamp(70px, 14vh, 150px) 0 clamp(40px, 7vh, 80px); margin-bottom: 0; }
 .post > .post-header .post-title { font-size: clamp(3rem, 8.4vw, 6.6rem); }
 .post > .post-header .post-description { margin-inline: auto; }
-.post article { padding-bottom: clamp(70px, 12vh, 140px); }
+.post > article { padding-bottom: clamp(70px, 12vh, 140px); }
 .lab-btn { display: inline-flex; align-items: center; padding: 13px 26px; border-radius: 999px; font-size: 16px; font-weight: 500; border: 1px solid var(--global-theme-color); color: var(--global-theme-color) !important; background: transparent; text-decoration: none !important; }
 .lab-btn.primary { background: var(--global-theme-color); color: #fff !important; }
 html[data-theme="dark"] .lab-btn.primary { color: #000 !important; }
@@ -417,3 +417,7 @@ html[data-theme="dark"] .lab-btn.primary { color: #000 !important; }
 .lab-visual .lv-meter-fake { animation: lv-meter-fake-scan 7s ease-in-out infinite; }
 @keyframes lv-meter-real-scan { 0%, 11.5% { transform: scaleX(.9); } 15%, 23% { transform: scaleX(.14); } 27.5%, 42% { transform: scaleX(.9); } 47%, 58% { transform: scaleX(.14); } 64%, 100% { transform: scaleX(.9); } }
 @keyframes lv-meter-fake-scan { 0%, 11.5% { transform: scaleX(.1); } 15%, 23% { transform: scaleX(.92); } 27.5%, 42% { transform: scaleX(.1); } 47%, 58% { transform: scaleX(.92); } 64%, 100% { transform: scaleX(.1); } }
+
+// ----- Three research themes sit on one row; large intro paragraphs keep a side margin on phones -----
+@media (min-width: 901px) { .research-theme-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .research-area .research-summary, .join-intro, .research-area-head { padding-inline: 12px; } }

@@ -1,5 +1,5 @@
 en:
-  intro: We connect signals and information to build a clearer understanding of the world. Our research spans medical imaging, multimodal learning, speech processing, and deepfake detection.
+  intro: We connect signals and information to build a clearer understanding of the world. Our research spans medical and scientific imaging, multimodal understanding, controllable generation, and deepfake detection.
   direction_title: Our research, in one idea
   direction: From incomplete measurements to reconstructed images, and from different modalities to shared meaning, we study how AI can reveal useful information. Precision, curiosity, connection, and clarity guide how we work and communicate.
   name_title: Four I’s. One laboratory.
@@ -8,11 +8,11 @@ en:
   logo_body: Our original symbol joins a signal waveform to a network of six nodes. It represents the connection between information and learning. The original waveform, node arrangement, proportions, and different line weights are retained.
   logo_caption: Original full-name logo designed for 4ILab
   colors_title: Our signature colors
-  colors_intro: 4I Navy anchors our identity. Discovery Blue is reserved for links, selected states, and focused emphasis. The logo itself stays monochrome.
+  colors_intro: 4I Navy anchors our identity. Discovery Blue is reserved for links, selected states, and focused emphasis. The logo itself stays monochrome. This website is set on black and white with a blue accent; 4I Navy is kept for the logo, print, and slides.
   colors:
-    navy: Primary identity · logos, headings, and key backgrounds
+    navy: Primary identity · logos, print, and slides
     blue: Accent · links, selected states, and research highlights
-    paper: Light background · websites and presentation slides
+    paper: Light background · presentation slides and documents
     ink: Body text · explanations and tables
     mist: Dividers · borders and supporting surfaces
   downloads_title: Logos and editable files
@@ -39,7 +39,7 @@ en:
   imagery_body: Favor actual research results, comparisons, and photographs of our people at work. Explain concrete questions and evidence, and give both images and text room to breathe.
   file_note: SVG wordmarks contain editable text. Check font rendering before print production. For the exact original artwork, use the PNG files or the PowerPoint source.
 ko:
-  intro: 서로 다른 신호와 정보를 연결해, 더 선명한 이해를 만드는 연구실입니다. 의료영상, 멀티모달 학습, 음성 처리, 딥페이크 탐지를 연구합니다.
+  intro: 서로 다른 신호와 정보를 연결해, 더 선명한 이해를 만드는 연구실입니다. 의료·과학 영상, 멀티모달 이해, 제어 가능한 생성, 딥페이크 탐지를 연구합니다.
   direction_title: 우리의 연구가 향하는 곳
   direction: 불완전한 측정에서 선명한 영상을 복원하고, 서로 다른 데이터에서 연결된 의미를 찾습니다. AI로 유용한 정보를 발견하는 과정에서 정밀함, 탐구심, 연결, 명료함을 추구합니다.
   name_title: 네 개의 I, 하나의 연구실
@@ -48,11 +48,11 @@ ko:
   logo_body: 직접 설계한 원본 심볼은 신호 파형과 6개 노드의 네트워크를 연결해 정보와 학습의 만남을 표현합니다. 파형의 곡선, 노드 배치, 비례와 서로 다른 선 두께를 원본대로 유지합니다.
   logo_caption: 4ILab이 직접 설계한 전체 이름 포함형 원본 로고
   colors_title: 연구실을 나타내는 색상
-  colors_intro: 대표색은 4I Navy입니다. Discovery Blue는 링크, 선택 상태와 중요한 내용을 강조할 때 사용합니다. 로고는 단색을 유지합니다.
+  colors_intro: 대표색은 4I Navy입니다. Discovery Blue는 링크, 선택 상태와 중요한 내용을 강조할 때 사용합니다. 로고는 단색을 유지합니다. 이 홈페이지는 검정과 흰색 바탕에 파란 강조색을 쓰고, 4I Navy는 로고와 인쇄물, 발표 자료에 사용합니다.
   colors:
-    navy: 대표색 · 로고, 제목, 주요 배경
+    navy: 대표색 · 로고, 인쇄물, 발표 자료
     blue: 보조색 · 링크, 선택 상태, 연구 결과 강조
-    paper: 밝은 배경 · 홈페이지와 발표 자료
+    paper: 밝은 배경 · 발표 자료와 문서
     ink: 본문색 · 설명과 표
     mist: 구분색 · 경계선과 보조 배경
   downloads_title: 로고와 편집 원본 다운로드
