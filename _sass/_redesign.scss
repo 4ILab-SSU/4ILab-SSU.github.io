@@ -394,3 +394,19 @@ html[data-theme="dark"] .lab-btn.primary { color: #000 !important; }
 .research-story-generation .research-art { --art-accent: #7fe3b0; }
 .ax-home .research-stories.is-deck .research-story:nth-child(4) { top: 118px; }
 @media (min-width: 761px) { .join-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+// ----- Controllable generation: sliders drive the figure -----
+.lab-visual .lv-s1 { --d: 40px; --o0: 52; --o1: 12; --delay: 0s; }
+.lab-visual .lv-s2 { --d: -44px; --o0: 14; --o1: 58; --delay: -1.5s; }
+.lab-visual .lv-s3 { --d: 30px; --o0: 36; --o1: 6; --delay: -3s; }
+.lab-visual .lv-track { stroke-dashoffset: var(--o0); animation: lv-track 4.5s ease-in-out var(--delay) infinite; }
+.lab-visual .lv-knob { animation: lv-knob 4.5s ease-in-out var(--delay) infinite; }
+.lab-visual .lv-limb { animation: lv-limb 4.5s ease-in-out infinite; }
+.lab-visual .lv-arm-r { transform-origin: 304px 96px; --r: -115deg; --delay: 0s; animation-delay: 0s; }
+.lab-visual .lv-arm-l { transform-origin: 304px 96px; --r0: 110deg; --r: 0deg; animation-delay: -1.5s; }
+.lab-visual .lv-leg-l { transform-origin: 304px 104px; --r: 34deg; animation-delay: -3s; }
+.lab-visual .lv-leg-r { transform-origin: 304px 104px; --r: -34deg; animation-delay: -3s; }
+@keyframes lv-track { 0%, 100% { stroke-dashoffset: var(--o0); } 50% { stroke-dashoffset: var(--o1); } }
+@keyframes lv-knob { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(var(--d)); } }
+@keyframes lv-limb { 0%, 100% { transform: rotate(var(--r0, 0deg)); } 50% { transform: rotate(var(--r)); } }
+@media (prefers-reduced-motion: reduce) { .lab-visual .lv-track, .lab-visual .lv-knob, .lab-visual .lv-limb { animation: none; } }
