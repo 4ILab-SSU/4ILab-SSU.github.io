@@ -10,7 +10,7 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
   <section class="ax-hero" aria-labelledby="home-heading">
     <div class="hero-field" aria-hidden="true"><canvas></canvas></div>
     <div class="ax-hero-copy">
-      <p class="ax-eyebrow">{{ home.hero.name }}</p>
+      <p class="ax-eyebrow" lang="en">{{ site.data.brand.full_name | remove: "." }}</p>
       <h1 id="home-heading" class="ax-hero-title">{{ home.hero.headline }} <span>{{ home.hero.headline_accent }}</span></h1>
       <p class="ax-hero-sub" lang="ko">{{ home.hero.description }}</p>
       <div class="ax-actions">
