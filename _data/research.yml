@@ -3,7 +3,7 @@
 # -----------------------------------------------------------------------------
 # Each area has:
 #   id        : anchor used in URLs (letters, digits, hyphens only)
-#   visual    : animated illustration (imaging | multimodal | detection)
+#   visual    : animated illustration (imaging | multimodal | generation | detection)
 #   title     : heading
 #   tagline   : one-line pitch (shown under the heading)
 #   summary   : one paragraph on the problem and our approach (plain text)
@@ -15,9 +15,9 @@
 
 - id: medical-imaging
   visual: imaging
-  title: "Medical Imaging & Image Reconstruction"
+  title: "Medical & Scientific Imaging"
   tagline: "Seeing more from less data"
-  summary: "Imaging is an inverse problem. The measurements a scanner collects are incomplete, noisy, or truncated, and the image has to be recovered from them. We design deep networks grounded in signal-processing theory to solve this problem for CT and MRI, so that safer and faster scans still give diagnostic-quality images. We then analyze those images by segmenting vessels and organs, and carry the same methods to imaging problems outside medicine."
+  summary: "Imaging is an inverse problem. The measurements a scanner collects are incomplete, noisy, or truncated, and the image has to be recovered from them. We design deep networks grounded in signal-processing theory to solve this problem for CT and MRI, so that safer and faster scans still give diagnostic-quality images. We then analyze those images by segmenting vessels and organs, and carry the same methods to scientific imaging outside medicine."
   keywords:
     - "Sparse-view CT"
     - "Low-dose CT"
@@ -50,8 +50,8 @@
         - { kind: paper, label: "IEEE Access 2025", url: "https://ieeexplore.ieee.org/document/11218923" }
         - { kind: code, label: "BFM", url: "https://github.com/YongjunKim98/BFM" }
         - { kind: code, label: "CoMed-SAM", url: "https://github.com/hunzo300/CoMed-SAM" }
-    - title: "Imaging beyond medicine"
-      description: "The same reconstruction methods apply wherever measurements are scarce: 3D elemental mapping of nanocrystals with STEM-EDX tomography, a 9-view dual-energy CT baggage scanner, and single-image super-resolution for natural images."
+    - title: "Scientific and industrial imaging"
+      description: "The same methods apply wherever measurements are scarce: 3D elemental mapping of nanocrystals with STEM-EDX tomography, a 9-view dual-energy CT baggage scanner, and single-image super-resolution for natural images. We also study how to measure the 3D size of microscopic crystals from a single electron microscope image."
       links:
         - { kind: paper, label: "Nature Machine Intelligence 2021", url: "https://www.nature.com/articles/s42256-020-00289-5" }
         - { kind: paper, label: "CT Meeting 2018", url: "https://arxiv.org/pdf/1801.01258.pdf" }
@@ -60,13 +60,12 @@
 
 - id: multimodal
   visual: multimodal
-  title: "Multimodal Generation & Retrieval"
-  tagline: "AI that generates and searches across text, image, and audio"
-  summary: "People understand the world by combining what they see, hear, and read. We study models that link these modalities in a shared representation, and use it to retrieve one modality from another and to generate speech that matches a video, a text, or an intended emotion. We also use large language models to prepare the data these systems learn from."
+  title: "Multimodal Understanding & Retrieval"
+  tagline: "AI that understands and searches across text, image, and audio"
+  summary: "People understand the world by combining what they see, hear, and read. We study models that link these modalities in a shared representation, and use it to retrieve one modality from another and to find which objects in a video are making the sound we hear. We also use large language models to prepare the data these systems learn from."
   keywords:
     - "Audio-text retrieval"
-    - "Video-to-speech"
-    - "Expressive speech synthesis"
+    - "Audio-visual segmentation"
     - "Large language models"
     - "Gaze estimation"
   themes:
@@ -74,12 +73,8 @@
       description: "Audio-text retrieval finds the sound that matches a sentence, and the sentence that matches a sound. We use singular value decomposition to analyze the embedding space that retrieval models learn."
       links:
         - { kind: paper, label: "SIGIR 2025", url: "https://dl.acm.org/doi/pdf/10.1145/3726302.3730261" }
-    - title: "Speech generation from video, text, and emotion"
-      description: "We synthesize speech for silent video, using text as a condition so that the generated speech carries the right words. We also control how strongly an emotion is expressed in synthesized speech, on a continuous scale."
-      links:
-        - { kind: paper, label: "BMVC 2026", url: "/publications/" }
-        - { kind: paper, label: "INTERSPEECH 2023", url: "https://www.isca-archive.org/interspeech_2023/oh23_interspeech.pdf" }
-        - { kind: demo, label: "Emotional speech", url: "https://sage-ozraraptor-a82.notion.site/DEMO-CONTINUOUS-EMOTIONAL-INTENSITY-CONTROLLABLE-SPEECH-SYNTHESIS-USING-SEMI-SUPERVISED-LEARNING-8e9ef0bd22594b26b56467c5b841dfe9" }
+    - title: "Audio-visual understanding"
+      description: "A video shows many objects, but only some of them are making sound. We study segmentation models that treat the audio as evidence, so that an object is marked only when it is actually heard."
     - title: "Language models for text data"
       description: "We use large language models such as ChatGPT to paraphrase sentences, combined with a distance-based sampling strategy, to manipulate text data."
       links:
@@ -88,6 +83,28 @@
       description: "We estimate where a person is looking by following the trajectory of eye movements."
       links:
         - { kind: paper, label: "BMVC 2026", url: "/publications/" }
+
+- id: generation
+  visual: generation
+  title: "Controllable Generation"
+  tagline: "Generative AI you can steer"
+  summary: "Generative models can now produce convincing speech, images, and motion, but it is still hard to tell them exactly how much to change, and where. We study conditioning methods that give that control: speech that carries the right words and the intended strength of emotion, human motion whose direction and intensity can be set for each body part, and edits that stay consistent across several photos of the same subject."
+  keywords:
+    - "Video-to-speech"
+    - "Expressive speech synthesis"
+    - "Text-to-motion"
+    - "Image editing"
+  themes:
+    - title: "Speech generation from video, text, and emotion"
+      description: "We synthesize speech for silent video, using text as a condition so that the generated speech carries the right words. We also control how strongly an emotion is expressed in synthesized speech, on a continuous scale."
+      links:
+        - { kind: paper, label: "BMVC 2026", url: "/publications/" }
+        - { kind: paper, label: "INTERSPEECH 2023", url: "https://www.isca-archive.org/interspeech_2023/oh23_interspeech.pdf" }
+        - { kind: demo, label: "Emotional speech", url: "https://sage-ozraraptor-a82.notion.site/DEMO-CONTINUOUS-EMOTIONAL-INTENSITY-CONTROLLABLE-SPEECH-SYNTHESIS-USING-SEMI-SUPERVISED-LEARNING-8e9ef0bd22594b26b56467c5b841dfe9" }
+    - title: "Human motion generation"
+      description: "A text description can say what a person does, but not how far each joint moves. We study text conditions that set the direction and intensity of movement for each body part."
+    - title: "Consistent image editing"
+      description: "Editing several photos of the same subject one at a time gives results that disagree. We study methods that edit a group of photos together and let the amount of change be adjusted continuously."
 
 - id: deepfake-detection
   visual: detection

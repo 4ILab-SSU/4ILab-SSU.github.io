@@ -49,6 +49,26 @@
     <circle cx="177" cy="115" r="3.200" fill="currentColor"/><circle class="lv-af" cx="187" cy="120" r="3.200"/><circle cx="170" cy="123" r="2.400" fill="currentColor" opacity=".6"/><circle class="lv-af" cx="181" cy="103" r="2.400"/>
   </g>
   <g class="lv-label"><text x="180" y="167" text-anchor="middle">SHARED EMBEDDING</text><text x="304" y="64.800" text-anchor="middle">GENERATION</text><text x="304" y="140.800" text-anchor="middle">RETRIEVAL</text></g>
+{% when 'generation' %}
+  <g stroke="currentColor" stroke-width="1.4">
+    <rect x="22" y="34" width="102" height="118" rx="8" opacity=".55"/>
+    <path d="M36 62H110M36 93H110M36 124H110" stroke-linecap="round" opacity=".7"/>
+    <rect x="146" y="66" width="68" height="68" rx="14" opacity=".55"/>
+    <g opacity=".3"><path d="M124 100H146M214 88C242 84 240 44 270 42M214 100H270M214 112C242 116 240 156 270 158"/></g>
+    <rect x="270" y="22" width="68" height="40" rx="6"/><rect x="270" y="80" width="68" height="40" rx="6"/><rect x="270" y="138" width="68" height="40" rx="6"/>
+    <circle cx="304" cy="89" r="3.500"/><path d="M304 92.500V104M304 96L295 100M304 96L313 92M304 104L298 114M304 104L311 113" stroke-linecap="round"/>
+    <circle cx="322" cy="150" r="4"/><path d="M277 171L294 150L306 163L313 156L331 171"/>
+  </g>
+  <g class="lv-bars" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M284 36V48"/><path d="M292 31V53"/><path d="M300 34V50"/><path d="M308 28V56"/><path d="M316 35V49"/><path d="M324 38V46"/></g>
+  <g class="lv-a lv-flow" stroke-width="1.7" stroke-dasharray="4 10" stroke-linecap="round"><path d="M124 100H146"/><path d="M214 88C242 84 240 44 270 42"/><path d="M214 100H270"/><path d="M214 112C242 116 240 156 270 158"/></g>
+  <g class="lv-a" stroke-width="2.4" stroke-linecap="round"><path d="M36 62H58"/><path d="M36 93H96"/><path d="M36 124H74"/></g>
+  <circle class="lv-af" cx="58" cy="62" r="5.500"/><circle class="lv-af" cx="96" cy="93" r="5.500"/><circle class="lv-af" cx="74" cy="124" r="5.500"/>
+  <g class="lv-dots">
+    <circle cx="164" cy="84" r="2.400" fill="currentColor" opacity=".6"/><circle class="lv-af" cx="180" cy="82" r="3.200"/><circle cx="196" cy="86" r="2.400" fill="currentColor" opacity=".6"/>
+    <circle class="lv-af" cx="166" cy="100" r="3.200"/><circle cx="180" cy="100" r="3.200" fill="currentColor"/><circle class="lv-af" cx="194" cy="100" r="3.200"/>
+    <circle cx="164" cy="116" r="2.400" fill="currentColor" opacity=".6"/><circle class="lv-af" cx="180" cy="118" r="3.200"/><circle cx="196" cy="114" r="2.400" fill="currentColor" opacity=".6"/>
+  </g>
+  <g class="lv-label"><text x="73" y="172" text-anchor="middle">CONTROL</text><text x="180" y="154" text-anchor="middle">GENERATOR</text></g>
 {% when 'detection' %}
   <path stroke="currentColor" opacity=".25" d="M24 62H336"/>
   <path stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" d="M24 69.7L27 54.4L30 73.4L33 53.3L36 74.8L39 49.5L42 72.8L45 46.6L48 73.7L51 46.1L54 74.6L57 49.1L60 78.0L63 42.5L66 74.3L69 49.4L72 77.3L75 45.3L78 74.9L81 51.4L84 75.2L87 55.0L90 72.5L93 55.0L96 67.9L99 56.6L102 67.8L105 54.6L108 66.9L111 55.6L114 68.8L117 55.9L120 69.1L123 56.5L126 67.9L129 54.9L132 72.3L135 52.3L138 71.9L141 49.4L144 74.6L147 49.7L150 79.3L153 44.7L156 75.7L159 44.8L162 79.0L165 41.7L168 80.7L171 48.0L174 81.7L177 50.6L180 75.0L183 47.5L186 71.3L189 51.5L192 69.0L195 52.6L198 70.9L201 54.7L204 69.8L207 56.6L210 69.1L213 55.0L216 69.1L219 55.2L222 70.5L225 52.9L228 69.3L231 53.6L234 68.0L237 52.5L240 71.8L243 49.6L246 74.3L249 52.2L252 73.2L255 48.0L258 71.7L261 48.3L264 73.7L267 50.5L270 73.0L273 45.0L276 73.3L279 50.1L282 74.4L285 47.0L288 70.6L291 52.0L294 71.5L297 52.0L300 70.5L303 54.4L306 67.6L309 55.2L312 69.0L315 52.2L318 72.5L321 55.3L324 68.8L327 55.0L330 68.9L333 54.0L336 70.4"/>

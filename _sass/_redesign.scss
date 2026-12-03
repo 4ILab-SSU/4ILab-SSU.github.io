@@ -389,3 +389,8 @@ html[data-theme="dark"] .lab-btn.primary { color: #000 !important; }
 .photo-atlas > p { text-align: center; margin-inline: auto; }
 .conference-calendar .conference-intro { background: var(--ax-tile); border-radius: 34px; padding: clamp(34px, 6vw, 72px); }
 .ax-hero .ax-eyebrow { font-size: clamp(.95rem, 1.7vw, 1.35rem); font-weight: 600; letter-spacing: -.01em; text-wrap: balance; max-width: 34em; margin-inline: auto; }
+
+// ----- Fourth research area -----
+.research-story-generation .research-art { --art-accent: #7fe3b0; }
+.ax-home .research-stories.is-deck .research-story:nth-child(4) { top: 118px; }
+@media (min-width: 761px) { .join-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

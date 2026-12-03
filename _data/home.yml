@@ -7,10 +7,10 @@ hero:
   location: SEOUL, SOUTH KOREA
   headline: "From Signals to"
   headline_accent: "Understanding."
-  description: "더 선명하게 보고, 더 깊이 이해하는 AI. 우리는 의료영상, 멀티모달 학습, 딥페이크 탐지를 연구하는 숭실대학교 4ILab입니다."
+  description: "더 선명하게 보고, 더 깊이 이해하는 AI. 우리는 의료영상, 멀티모달 AI, 생성 AI, 딥페이크 탐지를 연구하는 숭실대학교 4ILab입니다."
 # Venues listed under the hero.
 # Large statement under the hero; its words light up as the visitor scrolls.
-statement: "보이지 않던 것을 보이게 하고, 흩어진 신호에서 의미를 찾습니다. 4ILab은 의료영상, 멀티모달 AI, 딥페이크 탐지의 문제를 딥러닝으로 풉니다."
+statement: "보이지 않던 것을 보이게 하고, 흩어진 신호에서 의미를 찾습니다. 4ILab은 의료영상, 멀티모달 AI, 생성 AI, 딥페이크 탐지의 문제를 딥러닝으로 풉니다."
 research:
   eyebrow: THE QUESTIONS WE EXPLORE
   title: "우리가 풀고 있는 문제들"
@@ -26,8 +26,14 @@ research:
       visual: multimodal
       label: MULTIMODAL AI
       title: "AI가 보고, 듣고, 읽는 것을 함께 이해한다면?"
-      description: "텍스트·영상·음성을 연결해 정보를 생성하고 검색하는 방법을 탐구합니다."
-      tags: "Generation / Retrieval"
+      description: "텍스트·영상·음성을 연결해 정보를 이해하고 검색하는 방법을 탐구합니다."
+      tags: "Understanding / Retrieval"
+    - id: generation
+      visual: generation
+      label: GENERATIVE AI
+      title: "생성 결과를 원하는 만큼 조절할 수 있을까?"
+      description: "음성, 동작, 이미지를 의도한 대로 정밀하게 만들어 내는 생성 모델을 연구합니다."
+      tags: "Speech / Motion / Image"
     - id: deepfake-detection
       visual: detection
       label: TRUSTWORTHY MEDIA
@@ -49,6 +55,6 @@ people:
 join:
   eyebrow: JOIN 4ILAB
   title: "함께 연구할 대학원생과 학부연구생을 찾습니다"
-  description: "4ILab은 의료영상 복원, 멀티모달 생성·검색, 딥페이크 탐지를 연구합니다. 연구에 함께할 대학원생과 학부연구생의 연락을 기다립니다. 학부연구생은 학년과 전공에 관계없이 문의할 수 있습니다."
+  description: "4ILab은 의료·과학 영상, 멀티모달 이해·검색, 제어 가능한 생성, 딥페이크 탐지를 연구합니다. 연구에 함께할 대학원생과 학부연구생의 연락을 기다립니다. 학부연구생은 학년과 전공에 관계없이 문의할 수 있습니다."
   action_note: "자기소개서와 성적증명서를 보내 주세요."
   primary_label: "모집 안내 자세히 보기"
