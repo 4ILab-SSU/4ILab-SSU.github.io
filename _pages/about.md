@@ -9,20 +9,13 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
 <div class="lab-home">
   <section class="home-hero hero-copy" aria-labelledby="home-heading">
     <div class="hero-field" aria-hidden="true"><canvas></canvas></div>
-    <div class="hero-title">
-      <h1 id="home-heading">{{ home.hero.name }}</h1>
-      <p class="hero-full-name">{{ home.hero.full_name | escape }}</p>
-      <p class="hero-korean-name" lang="ko">{{ home.hero.name_ko | escape }}</p>
-      <p class="hero-affiliation"><span>{{ home.hero.affiliation }}</span><span>{{ home.hero.location }}</span></p>
-    </div>
-    <div class="hero-lead">
-      <p class="hero-tagline">{{ home.hero.headline }} <span>{{ home.hero.headline_accent }}</span></p>
-      <div class="hero-lead-body">
-        <p class="hero-description" lang="ko">{{ home.hero.description }}</p>
-        <div class="home-actions">
-          <a class="home-button" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">→</span></a>
-        </div>
+    <div class="hero-stage">
+      <p class="hero-eyebrow"><span>{{ home.hero.full_name | escape }}</span><span>{{ home.hero.affiliation }}</span></p>
+      <h1 id="home-heading" class="hero-headline">{{ home.hero.headline }} <span>{{ home.hero.headline_accent }}</span></h1>
+      <p class="hero-description" lang="ko">{{ home.hero.description }}</p>
+      <div class="hero-actions">
+        <a class="hero-pill hero-pill-primary" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }}</a>
+        <a class="hero-pill" href="{{ '/research/' | relative_url }}">Explore our research <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <span class="hero-scroll-cue" aria-hidden="true"></span>

@@ -93,11 +93,71 @@
     }
   }
 
+  // A large tomographic scanner rising from the lower right: rings, tick marks and a fan beam that keeps rotating.
+  function scanner(t) {
+    var small = width < 760;
+    var R = small ? Math.max(190, width * 0.62) : Math.max(280, Math.min(width * 0.36, height * 0.74));
+    var cx = small ? width * 0.78 : width * 0.8, cy = small ? height * 0.9 : height * 0.97;
+    var accent = '95,212,232';
+    var glow = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.25);
+    glow.addColorStop(0, 'rgba(' + color + ',0.2)');
+    glow.addColorStop(0.6, 'rgba(' + color + ',0.07)');
+    glow.addColorStop(1, 'rgba(' + color + ',0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, 0, Math.PI * 2); ctx.fill();
+    for (var k = 0; k < 6; k++) {
+      ctx.strokeStyle = 'rgba(' + color + ',' + (0.42 - k * 0.055) + ')';
+      ctx.lineWidth = k === 0 ? 1.6 : 1;
+      ctx.setLineDash(k % 2 ? [3, 9] : []);
+      ctx.beginPath(); ctx.arc(cx, cy, R * (1 - k * 0.14), 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(' + color + ',0.38)';
+    ctx.lineWidth = 1;
+    for (var d = 0; d < 360; d += 3) {
+      var rad = d * Math.PI / 180 + t * 0.02, len = d % 15 === 0 ? 13 : 6;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(rad) * (R + 8), cy + Math.sin(rad) * (R + 8));
+      ctx.lineTo(cx + Math.cos(rad) * (R + 8 + len), cy + Math.sin(rad) * (R + 8 + len));
+      ctx.stroke();
+    }
+    // The object being scanned.
+    ctx.strokeStyle = 'rgba(' + color + ',0.5)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.3, R * 0.38, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, cy, R * 0.26, R * 0.34, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx - R * 0.1, cy - R * 0.02, R * 0.055, R * 0.15, -0.3, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx + R * 0.1, cy - R * 0.02, R * 0.07, R * 0.17, 0.3, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, cy - R * 0.2, R * 0.06, R * 0.035, 0, 0, Math.PI * 2); ctx.stroke();
+    // Source, fan beam and detector arc. The source stays on the visible upper half.
+    var a = -Math.PI / 2 + Math.sin(t * 0.22) * 1.25, spread = 0.42;
+    var sx = cx + Math.cos(a) * R, sy = cy + Math.sin(a) * R;
+    var d1 = a + Math.PI - spread, d2 = a + Math.PI + spread;
+    var beam = ctx.createLinearGradient(sx, sy, cx - Math.cos(a) * R, cy - Math.sin(a) * R);
+    beam.addColorStop(0, 'rgba(' + accent + ',0.3)');
+    beam.addColorStop(1, 'rgba(' + accent + ',0.03)');
+    ctx.fillStyle = beam;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.arc(cx, cy, R, d1, d2); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(' + accent + ',0.5)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(cx + Math.cos(d1) * R, cy + Math.sin(d1) * R); ctx.moveTo(sx, sy); ctx.lineTo(cx + Math.cos(d2) * R, cy + Math.sin(d2) * R); ctx.stroke();
+    ctx.strokeStyle = 'rgba(' + accent + ',0.95)';
+    ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx, cy, R, a - 0.5, a + 0.5); ctx.stroke();
+    ctx.lineCap = 'butt';
+    ctx.fillStyle = 'rgba(' + accent + ',0.25)';
+    ctx.beginPath(); ctx.arc(sx, sy, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(' + accent + ',1)';
+    ctx.beginPath(); ctx.arc(sx, sy, 5.5, 0, Math.PI * 2); ctx.fill();
+  }
+
   function draw(now) {
     frame = 0;
     var moving = !reduce.matches;
     ctx.clearRect(0, 0, width, height);
-    waves(moving ? (now - start) / 1000 : 2);
+    var t = moving ? (now - start) / 1000 : 2;
+    scanner(t);
+    waves(t);
     network(moving);
     if (moving && visible) frame = requestAnimationFrame(draw);
   }
