@@ -544,3 +544,50 @@ html[data-theme="dark"] { --brand-mark-color: #fff; }
   .lab-visual * { animation: none !important; }
   .lab-visual .lv-scan, .lab-visual .lv-sweep, .lab-visual .lv-streaks { opacity: 0; }
 }
+
+// ---------------------------------------------------------------------------
+// Home scroll storytelling. `html.motion` is set by assets/js/home-motion.js,
+// so the page stays fully readable without JavaScript or with reduced motion.
+// ---------------------------------------------------------------------------
+.lab-home .home-hero { min-height: calc(100svh - 72px); align-content: center; padding-top: 40px; padding-bottom: 90px; }
+.lab-home .hero-title h1 { font-size: clamp(4.2rem, 11vw, 9rem); letter-spacing: -.05em; line-height: .95; }
+.lab-home .hero-field { top: -90px; bottom: 0; }
+html.motion .hero-title, html.motion .hero-lead { transform: translateY(calc(var(--hero-p, 0) * -46px)); opacity: calc(1 - var(--hero-p, 0) * 1.15); will-change: transform, opacity; }
+html.motion .hero-field { opacity: calc(1 - var(--hero-p, 0) * .7); }
+.hero-scroll-cue { position: absolute; left: 50%; bottom: 26px; width: 22px; height: 36px; margin-left: -11px; border: 1.5px solid var(--global-text-color-light); border-radius: 12px; opacity: calc(.7 - var(--hero-p, 0) * 3); }
+.hero-scroll-cue::after { content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--global-text-color-light); animation: hero-scroll-cue 1.8s ease-in-out infinite; }
+@keyframes hero-scroll-cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(11px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+
+html.motion .reveal { opacity: 0; transform: translateY(38px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0s), transform .9s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0s); }
+html.motion .reveal.is-in { opacity: 1; transform: none; }
+
+@media (min-width: 901px) {
+  .lab-home .home-section { margin: 150px 0; }
+  .lab-home .section-heading { margin-bottom: 48px; }
+  .lab-home .section-heading h2 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); letter-spacing: -.035em; line-height: 1.18; }
+  .lab-home .section-heading > div > p:last-child:not(.section-label) { font-size: 1.05rem; margin-top: 14px; }
+  .lab-home .home-stats { margin: 0 0 90px; }
+  .lab-home .home-stats dd { font-size: clamp(3rem, 6vw, 4.6rem); }
+  .lab-home .home-stats dt { font-size: 14px; }
+  .lab-home .home-join { margin: 150px 0; padding: 64px 56px; border-radius: 14px; }
+  .lab-home .home-join h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); letter-spacing: -.03em; }
+  .lab-home .research-spotlight { border-radius: 14px; }
+  .lab-home .spotlight-intro h2 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); letter-spacing: -.035em; }
+}
+
+// Research areas as a deck: one sheet fills the window, the next slides over it.
+.research-stories.is-deck { display: block; }
+.research-stories.is-deck .research-story { position: sticky; top: 92px; height: calc(100vh - 124px); min-height: 460px; max-height: 780px; flex-direction: row; margin-bottom: 14vh; border-radius: 18px; transform-origin: 50% 0; transform: scale(calc(1 - var(--cover, 0) * .06)); filter: brightness(calc(1 - var(--cover, 0) * .5)); transition: border-color .2s; box-shadow: 0 -14px 40px rgba(3, 10, 24, .16); }
+html[data-theme="dark"] .research-stories.is-deck .research-story { box-shadow: 0 -18px 50px rgba(3, 10, 24, .4); }
+.research-stories.is-deck .research-story:nth-child(2) { top: 106px; }
+.research-stories.is-deck .research-story:nth-child(3) { top: 120px; }
+.research-stories.is-deck .research-story:last-child { margin-bottom: 0; }
+.research-stories.is-deck .research-story:hover { transform: scale(calc(1 - var(--cover, 0) * .06)); }
+.research-stories.is-deck .research-art { flex: 1.35; display: flex; align-items: center; justify-content: center; padding: 48px 40px; }
+.research-stories.is-deck .research-art svg { max-height: 100%; }
+.research-stories.is-deck .art-number { top: 28px; left: 32px; font-size: 13px; }
+.research-stories.is-deck .research-story-body { flex: 1; justify-content: center; padding: 56px 52px; }
+.research-stories.is-deck .research-story-body .section-label { font-size: 11px; margin-bottom: 20px; }
+.research-stories.is-deck .research-story h3 { font-size: clamp(1.9rem, 3vw, 2.7rem); line-height: 1.32; letter-spacing: -.03em; margin-bottom: 24px; }
+.research-stories.is-deck .research-story-body > p:not(.section-label) { font-size: 1.05rem; line-height: 1.85; margin-bottom: 40px; }
+.research-stories.is-deck .story-bottom { margin-top: 0; }

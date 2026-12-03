@@ -25,6 +25,7 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
         </div>
       </div>
     </div>
+    <span class="hero-scroll-cue" aria-hidden="true"></span>
   </section>
 
   <section class="home-stats" aria-label="Lab in numbers">
@@ -84,3 +85,4 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
   <section class="home-section home-news" aria-labelledby="news-heading"><div><p class="section-label">04 / LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2><a class="text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">↗</span></a></div><div class="news-stream">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="news-item"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><div>{% include news-kind.liquid item=item %}{% include news-content.liquid item=item %}</div></article>{% endfor %}</div></section>
 </div>
 <script src="{{ '/assets/js/hero-field.js' | relative_url | bust_file_cache }}" defer></script>
+<script src="{{ '/assets/js/home-motion.js' | relative_url | bust_file_cache }}" defer></script>
