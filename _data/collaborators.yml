@@ -1,0 +1,42 @@
+# Collaborators shown as a scrolling logo banner at the bottom of the home page.
+# Add a logo to assets/img/collaborators/ and list it here; width and height are the image size in pixels.
+- name: Seoul National University
+  logo: snu.png
+  width: 420
+  height: 94
+- name: Korea Institute of Science and Technology
+  logo: kist.png
+  width: 420
+  height: 94
+- name: Harvard Medical School
+  logo: harvard-medical-school.png
+  width: 420
+  height: 94
+- name: Massachusetts General Hospital
+  logo: mgh.png
+  width: 420
+  height: 94
+- name: University of Pittsburgh
+  logo: pitt.png
+  width: 420
+  height: 129
+- name: Seoul National University Hospital
+  logo: snuh.png
+  width: 420
+  height: 94
+- name: Korea University Guro Hospital
+  logo: korea-university-guro-hospital.png
+  width: 420
+  height: 94
+- name: SST Labs
+  logo: sst-labs.png
+  width: 420
+  height: 94
+- name: weflo
+  logo: weflo.png
+  width: 420
+  height: 94
+- name: Purple Talk
+  logo: purple-talk.png
+  width: 420
+  height: 197

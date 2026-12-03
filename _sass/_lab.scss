@@ -217,16 +217,7 @@ body:has(.lab-home) { overflow-x: clip; }
 .home-button { background: #10385f; color: #fff !important; display: inline-flex; gap: 24px; align-items: center; justify-content: space-between; padding: 15px 20px; font-size: 13px; font-weight: 500; border: 1px solid #10385f; border-radius: 4px; transition: background .2s; }
 .home-button:hover { background: #3563e9; }
 // Facts first: counts come from the bibliography, patents and grants data.
-.home-glance { border-top: 1px solid var(--global-divider-color); border-bottom: 1px solid var(--global-divider-color); padding: 24px 0; }
-.lab-home .home-glance .section-label { margin: 0 0 16px; }
 // Venue names scroll left to right in a seamless loop: the list is rendered twice and the track shifts by one list width.
-.venue-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
-.venue-track { display: flex; width: max-content; animation: venue-marquee 45s linear infinite; }
-.venue-marquee:hover .venue-track { animation-play-state: paused; }
-.venue-track ul { display: flex; flex-shrink: 0; list-style: none; margin: 0; padding: 0; }
-.venue-track li { display: flex; align-items: center; white-space: nowrap; font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--global-text-color); }
-.venue-track li::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--global-theme-color); margin: 0 30px; opacity: .6; }
-@keyframes venue-marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .people-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .home-section { margin: 85px 0; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 32px; }
@@ -342,7 +333,6 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
   .spotlight-paper h3 { font-size: 26px; }
   .people-story { padding-top: 35px; }
   .student-highlights { grid-template-columns: 1fr; gap: 14px; }
-    .home-glance { padding: 20px 0; }
   .home-news { grid-template-columns: 1fr; gap: 30px; padding-top: 35px; }
   .news-item { grid-template-columns: 1fr; gap: 8px; }
   .home-join { flex-direction: column; align-items: flex-start; padding: 30px 25px; margin-top: 55px; gap: 25px; }
@@ -357,10 +347,6 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .lab-home *, .lab-home *::before, .lab-home *::after { transition: none !important; scroll-behavior: auto !important; }
-  .venue-marquee { -webkit-mask-image: none; mask-image: none; }
-  .venue-track { animation: none; width: auto; }
-  .venue-track ul { flex-wrap: wrap; row-gap: 8px; }
-  .venue-track ul[aria-hidden] { display: none; }
 }
 // Theme typography assigns text colors directly; set colors for dark panels explicitly.
 .lab-home .research-spotlight h2,
@@ -601,4 +587,26 @@ html[data-theme="dark"] .lab-home .hero-eyebrow, html[data-theme="dark"] .lab-ho
   .lab-home .hero-headline { margin-bottom: 20px; }
   .lab-home .hero-stage .hero-description { margin-bottom: 26px; }
   .hero-pill { padding: 13px 22px; font-size: .92rem; }
+}
+
+// Collaborator logos move left to right in a seamless loop: the list is rendered twice and the track shifts by half its width.
+.home-collaborators { margin: 110px 0 30px; padding-top: 44px; border-top: 1px solid var(--global-divider-color); }
+.lab-home .home-collaborators .section-label { margin: 0 0 26px; }
+.logo-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+.logo-track { display: flex; width: max-content; animation: logo-marquee 50s linear infinite; }
+.logo-marquee:hover .logo-track { animation-play-state: paused; }
+.logo-track ul { display: flex; flex-shrink: 0; list-style: none; margin: 0; padding: 0; }
+.logo-track li { display: flex; align-items: center; justify-content: center; height: 84px; margin-right: 18px; padding: 0 26px; border-radius: 12px; background: #fff; }
+.logo-track img { height: 44px; width: auto; max-width: 230px; object-fit: contain; display: block; }
+@keyframes logo-marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (max-width: 760px) {
+  .home-collaborators { margin-top: 70px; }
+  .logo-track li { height: 64px; padding: 0 18px; margin-right: 12px; }
+  .logo-track img { height: 32px; max-width: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee { -webkit-mask-image: none; mask-image: none; }
+  .logo-track { animation: none; width: auto; }
+  .logo-track ul { flex-wrap: wrap; row-gap: 12px; }
+  .logo-track ul[aria-hidden] { display: none; }
 }

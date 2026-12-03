@@ -21,16 +21,6 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     <span class="hero-scroll-cue" aria-hidden="true"></span>
   </section>
 
-  <section class="home-glance" aria-label="Published in">
-    <p class="section-label">PUBLISHED IN</p>
-    <div class="venue-marquee">
-      <div class="venue-track">
-        <ul>{% for venue in home.glance.venues %}<li>{{ venue }}</li>{% endfor %}</ul>
-        <ul aria-hidden="true">{% for venue in home.glance.venues %}<li>{{ venue }}</li>{% endfor %}</ul>
-      </div>
-    </div>
-  </section>
-
   <section class="home-section" aria-labelledby="research-heading">
     <div class="section-heading"><div><p class="section-label">01 / {{ home.research.eyebrow }}</p><h2 id="research-heading" lang="ko">{{ home.research.title }}</h2><p lang="ko">{{ home.research.description }}</p></div><a class="text-link" href="{{ '/research/' | relative_url }}">All research <span aria-hidden="true">↗</span></a></div>
     <div class="research-stories">
@@ -66,6 +56,15 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
   </section>
 
   <section class="home-section home-news" aria-labelledby="news-heading"><div><p class="section-label">04 / LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2><a class="text-link" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">↗</span></a></div><div class="news-stream">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="news-item"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time><div>{% include news-kind.liquid item=item %}{% include news-content.liquid item=item %}</div></article>{% endfor %}</div></section>
+  <section class="home-collaborators" aria-label="Collaborators">
+    <p class="section-label">COLLABORATORS</p>
+    <div class="logo-marquee">
+      <div class="logo-track">
+        <ul>{% for c in site.data.collaborators %}<li><img src="{{ c.logo | prepend: '/assets/img/collaborators/' | relative_url }}" alt="{{ c.name | escape }}" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" decoding="async"></li>{% endfor %}</ul>
+        <ul aria-hidden="true">{% for c in site.data.collaborators %}<li><img src="{{ c.logo | prepend: '/assets/img/collaborators/' | relative_url }}" alt="" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" decoding="async"></li>{% endfor %}</ul>
+      </div>
+    </div>
+  </section>
 </div>
 <script src="{{ '/assets/js/hero-field.js' | relative_url | bust_file_cache }}" defer></script>
 <script src="{{ '/assets/js/home-motion.js' | relative_url | bust_file_cache }}" defer></script>

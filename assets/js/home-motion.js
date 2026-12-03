@@ -7,7 +7,7 @@
   root.classList.add('motion');
 
   // Rise into view. Items that share a parent follow one another.
-  var groups = ['.home-glance', '.section-heading', '.home-join > *', '.spotlight-intro > *', '.spotlight-paper', '.student-highlights > li', '.people-link', '.home-news > div:first-child', '.news-item'];
+  var groups = ['.section-heading', '.home-join > *', '.spotlight-intro > *', '.spotlight-paper', '.student-highlights > li', '.people-link', '.home-news > div:first-child', '.news-item', '.home-collaborators'];
   var targets = [];
   groups.forEach(function (selector) {
     var seen = new Map();
