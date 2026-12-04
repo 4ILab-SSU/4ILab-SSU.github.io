@@ -98,7 +98,7 @@
     var small = width < 760;
     // Centred under the headline; only the upper arc of the scanner shows above the fold.
     var R = small ? Math.max(210, width * 0.78) : Math.max(320, Math.min(width * 0.4, height * 0.62));
-    var cx = width * 0.5, cy = height + R * (small ? 0.3 : 0.12);
+    var cx = width * 0.5, cy = small ? height + R * 0.3 : Math.max(height + R * 0.12, height * 0.8 + R);
     var accent = '95,212,232';
     var glow = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.25);
     glow.addColorStop(0, 'rgba(' + color + ',0.2)');

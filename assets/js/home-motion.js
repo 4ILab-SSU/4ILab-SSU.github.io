@@ -81,7 +81,8 @@
     }
     if (statement && words.length) {
       var box = statement.getBoundingClientRect();
-      var progress = (vh * 0.82 - box.top) / (box.height + vh * 0.42);
+      // Starts as the block enters the viewport and finishes just before it is vertically centred.
+      var progress = (vh * 0.92 - box.top) / (vh * 0.37 + box.height / 2);
       var lit = Math.max(0, Math.min(1, progress)) * (words.length + 1);
       words.forEach(function (word, i) { word.style.opacity = (0.16 + 0.84 * Math.max(0, Math.min(1, lit - i))).toFixed(2); });
     }
