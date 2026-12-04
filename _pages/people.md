@@ -2,7 +2,7 @@
 layout: page
 title: people
 permalink: /people/
-description: Members of 4ILab.
+description: Members of 4I Lab.
 nav: true
 nav_order: 1
 ---
@@ -76,7 +76,7 @@ nav_order: 1
   <div class="alumni-table-scroll" role="region" aria-label="Alumni" tabindex="0">
   <table class="alumni-table">
     <thead>
-      <tr><th>Name</th><th>Position at 4ILab</th><th>Period</th><th>Current affiliation</th></tr>
+      <tr><th>Name</th><th>Position at 4I Lab</th><th>Period</th><th>Current affiliation</th></tr>
     </thead>
     <tbody>
       {% for a in site.data.members.alumni %}

@@ -1,4 +1,4 @@
-# 4ILab 홈페이지 편집 가이드
+# 4I Lab 홈페이지 편집 가이드
 
 > 이 사이트는 **GitHub 저장소의 파일을 고치면 자동으로 다시 배포**됩니다.
 > 코드를 몰라도 됩니다. 대부분의 작업은 **텍스트 파일 한 개에 몇 줄 추가**하는 것이 전부입니다.
@@ -139,7 +139,7 @@ inline: true
 related_posts: false
 ---
 
-Welcome to 4ILab! **Sunyoung Park** and **Yeojoon Yoon** joined us as undergraduate interns.
+Welcome to 4I Lab! **Sunyoung Park** and **Yeojoon Yoon** joined us as undergraduate interns.
 ```
 
 - 본문은 한 문단, Markdown 가능(`**굵게**`, `*기울임*`, `[링크](https://...)`).

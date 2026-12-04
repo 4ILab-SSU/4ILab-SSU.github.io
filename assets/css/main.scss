@@ -11,7 +11,7 @@
    Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
 @use "variables" with (
   $max-content-width: {{ site.max_width | default:  "930px" }},
-  $purple-color: #1f5fa8 /* 4ILab light-theme accent (overrides al-folio purple) */
+  $purple-color: #1f5fa8 /* 4I Lab light-theme accent (overrides al-folio purple) */
 );
 
 /* Your project partials — convert these files to `@use "variables";`
@@ -33,7 +33,7 @@
 @use "teachings";
 @use "typograms";
 
-// 4ILab site-specific components (members, research, grants, ...)
+// 4I Lab site-specific components (members, research, grants, ...)
 @use "custom";
 
 @use "lab";

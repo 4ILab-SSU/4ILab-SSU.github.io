@@ -1,8 +1,8 @@
 ---
 layout: default
-title: 4ILab
+title: 4I Lab
 permalink: /
-description: "We explore AI for medical imaging, multimodal understanding, and trustworthy media. Meet the people and ideas at 4ILab, Soongsil University."
+description: "We explore AI for medical imaging, multimodal understanding, and trustworthy media. Meet the people and ideas at 4I Lab, Soongsil University."
 ---
 
 {% assign home = site.data.home %}
@@ -20,7 +20,7 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     </div>
   </section>
 
-  <section class="ax-statement" aria-label="4ILab">
+  <section class="ax-statement" aria-label="4I Lab">
     <p class="ax-statement-text" lang="ko">{{ home.statement }}</p>
   </section>
 
@@ -54,7 +54,7 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
   <section class="ax-section" aria-labelledby="people-heading">
     <header class="ax-head"><p class="ax-eyebrow">{{ home.people.eyebrow }}</p><h2 id="people-heading" lang="ko">{{ home.people.title | newline_to_br }}</h2><p lang="ko">{{ home.people.description }}</p></header>
     {% include student-highlights.liquid %}
-    <p class="ax-more"><a class="ax-link" href="{{ '/people/' | relative_url }}">Get to know 4ILab <span aria-hidden="true">›</span></a><a class="ax-link" href="{{ '/photos/' | relative_url }}">View photo albums <span aria-hidden="true">›</span></a></p>
+    <p class="ax-more"><a class="ax-link" href="{{ '/people/' | relative_url }}">Get to know 4I Lab <span aria-hidden="true">›</span></a><a class="ax-link" href="{{ '/photos/' | relative_url }}">View photo albums <span aria-hidden="true">›</span></a></p>
   </section>
 
   <section class="ax-section" aria-labelledby="news-heading">

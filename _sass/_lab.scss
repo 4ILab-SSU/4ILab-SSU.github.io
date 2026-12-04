@@ -1,4 +1,4 @@
-/* Shared 4ILab identity and the research-lab landing page. */
+/* Shared 4I Lab identity and the research-lab landing page. */
 :root {
   --global-bg-color: #f7f9fc;
   --global-text-color: #202b38;
@@ -408,7 +408,7 @@ html[lang="ko"] .spotlight-intro h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); }
   #navbar .lab-brand { gap: 7px; }
 }
 
-// 4ILab signature: navy identity, blue interaction, monochrome mark.
+// 4I Lab signature: navy identity, blue interaction, monochrome mark.
 :root { --brand-navy: #10385f; --brand-blue: #3563e9; --brand-mark-color: #10385f; }
 html[data-theme="dark"] { --brand-mark-color: #fff; }
 .brand-symbol svg { display: block; width: 100%; height: 100%; }

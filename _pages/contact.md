@@ -15,7 +15,7 @@ nav_order: 8
 
 <div class="contact-block">
   <h2>Address</h2>
-  <p>4ILab, Department of Electronic Engineering, Soongsil University</p>
+  <p>4I Lab, Department of Electronic Engineering, Soongsil University</p>
   <p>369 Sangdo-ro, Dongjak-gu, Seoul 06978, Republic of Korea</p>
   <p>서울특별시 동작구 상도로 369 숭실대학교 전자정보공학부</p>
 </div>
@@ -24,6 +24,6 @@ nav_order: 8
   src="https://www.google.com/maps?q=Soongsil+University+Hyeongnam+Engineering+Building&output=embed"></iframe>
 
 <p style="margin-top:1rem">
-  <a class="lab-btn primary" href="{{ '/join/' | relative_url }}">Apply to join 4ILab</a>
+  <a class="lab-btn primary" href="{{ '/join/' | relative_url }}">Apply to join 4I Lab</a>
   <a class="lab-btn" href="https://github.com/4ILab-SSU">GitHub: 4ILab-SSU</a>
 </p>

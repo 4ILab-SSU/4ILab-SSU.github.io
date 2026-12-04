@@ -2,7 +2,7 @@
 layout: page
 title: Brand & Identity
 permalink: /brand/
-description: The ideas, colors, and visual identity of 4ILab.
+description: The ideas, colors, and visual identity of 4I Lab.
 nav: false
 ---
 
@@ -10,7 +10,7 @@ nav: false
 {% assign brand = site.data.brand %}
 <div class="brand-page">
   <section class="brand-intro" aria-labelledby="brand-signature">
-    <p class="section-label">4ILab</p>
+    <p class="section-label">4I Lab</p>
     <h2 id="brand-signature">{{ brand.signature[page.lang] }}</h2>
     <p>{{ copy.intro }}</p>
   </section>

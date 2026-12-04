@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Lightweight content validator for the 4ILab website.
+ * Lightweight content validator for the 4I Lab website.
  * Runs in CI (and locally with `node scripts/validate.js`) BEFORE Jekyll so that a
  * typo in a YAML/BibTeX file gives a clear message instead of a cryptic build error.
  *

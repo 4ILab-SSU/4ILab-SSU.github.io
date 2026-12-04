@@ -65,7 +65,7 @@ module LabLocalization
     def legacy_redirect(site, name, url)
       target = site.config['url'].to_s + url
       page = Jekyll::PageWithoutAFile.new(site, site.source, 'ko', name.sub(/\.[^.]+\z/, '') + '.html')
-      page.content = %(<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>4ILab</title><link rel="canonical" href="#{target}"><meta http-equiv="refresh" content="0; url=#{url}"><meta name="robots" content="noindex"></head><body><a href="#{url}">#{target}</a></body></html>)
+      page.content = %(<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>4I Lab</title><link rel="canonical" href="#{target}"><meta http-equiv="refresh" content="0; url=#{url}"><meta name="robots" content="noindex"></head><body><a href="#{url}">#{target}</a></body></html>)
       page.data = { 'layout' => nil, 'permalink' => '/ko' + url, 'sitemap' => false, 'nav' => false, 'redirect' => true }
       page
     end
@@ -81,11 +81,15 @@ module LabLocalization
     html.xpath('//text()[not(ancestor::script or ancestor::style or ancestor::pre or ancestor::code)]').each do |node|
       node.content = translate(node.text, dictionary)
     end
+    # Keep the lab name on one line: "4I" and "Lab" must not wrap apart.
+    html.xpath('//body//text()[not(ancestor::script or ancestor::style or ancestor::pre or ancestor::code)]').each do |node|
+      node.content = node.text.gsub('4I Lab', "4I\u00a0Lab") if node.text.include?('4I Lab')
+    end
     html.css('[title], [alt], [aria-label], [placeholder]').each do |node|
       %w[title alt aria-label placeholder].each { |attr| node[attr] = translate(node[attr], dictionary) if node[attr] }
     end
     if (title = html.at_css('title'))
-      title.content = title.text.split(' | ').map { |part| dictionary[normalize(part)] || part }.join(' | ')
+      title.content = title.text.split(' | ').map { |part| dictionary[normalize(part)] || part.strip }.uniq.join(' | ')
     end
     html.css('[lang]').each { |node| node['lang'] = lang unless node['data-preserve-language'] }
     # Show local names first on Korean People pages without duplicating member records.

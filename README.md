@@ -1,6 +1,6 @@
-# 4ILab website — https://4ilab-ssu.github.io
+# 4I Lab website — https://4ilab-ssu.github.io
 
-Homepage of **4ILab (Integrated Information & Intelligence Imaging Lab)**, Department of Electronic Engineering, Soongsil University.
+Homepage of **4I Lab (Integrated Information & Intelligence Imaging Lab)**, Department of Electronic Engineering, Soongsil University.
 Built with [Jekyll](https://jekyllrb.com/) and the [al-folio](https://github.com/alshedivat/al-folio) academic theme, hosted on GitHub Pages.
 
 - 📖 **[편집 가이드 / How to update — docs/HOWTO.md](docs/HOWTO.md)** ← 논문·멤버·뉴스 추가는 여기부터
@@ -53,7 +53,7 @@ See [docs/SETUP.md](docs/SETUP.md).
 
 ## License
 
-Site content © 4ILab. Theme: al-folio, MIT License (see `LICENSE`).
+Site content © 4I Lab. Theme: al-folio, MIT License (see `LICENSE`).
 
 The site is available in Korean at `/` (the default) and English at `/en/`.
 The former Korean addresses under `/ko/` redirect to `/`. Use the header's

@@ -1,7 +1,7 @@
 {
   "name": "4ilab-ssu-website",
   "private": true,
-  "description": "4ILab (Soongsil University) lab website built with Jekyll + al-folio",
+  "description": "4I Lab (Soongsil University) lab website built with Jekyll + al-folio",
   "scripts": {
     "lint": "node scripts/validate.js"
   },

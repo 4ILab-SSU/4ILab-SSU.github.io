@@ -1,4 +1,4 @@
-# 4ILab 브랜드 가이드
+# 4I Lab 브랜드 가이드
 
 ## 정체성
 
@@ -7,7 +7,7 @@
 정밀함, 탐구심, 연결, 명료함을 표현한다.
 
 - 공식 명칭: Integrated Information & Intelligence Imaging Lab.
-- 약칭: **4ILab** (공백 없이, I와 L은 대문자)
+- 약칭: **4I Lab** (4I는 붙여 쓰고 한 칸 띄운 뒤 Lab. AI와 닮은 글자 모양에서 온 이름)
 - 영문 시그니처: **From Signals to Understanding.**
 - 한글 시그니처: **신호를 연결하고, 의미를 발견하다.**
 - 홈페이지·발표 표지·포스터에 시그니처를 사용한다. 공식 로고에 문구를 덧붙이지 않는다.
@@ -36,7 +36,7 @@
 원본 PNG·PPTX와 투명 배경의 편집 가능한 SVG를 제공한다.
 
 - `assets/img/logo/4ilab-full-navy.svg`: 전체 연구실명 포함
-- `assets/img/logo/4ilab-compact-navy.svg`: 심볼 + 4ILab
+- `assets/img/logo/4ilab-compact-navy.svg`: 심볼 + 4I Lab
 - `assets/img/logo/4ilab-mark.svg`: 심볼 단독
 - `full-white`, `compact-white`: 어두운 배경용
 - `full-black`, `compact-black`: 단색 인쇄용
