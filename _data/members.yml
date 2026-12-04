@@ -179,6 +179,12 @@ groups:
         email: joonyoon0225@soongsil.ac.kr
         department: Electronic Engineering (IT)
         since: "2026.09"
+      - name: Minseo Kang
+        role: B.S. Student
+        name_ko: 강민서
+        photo: minseo-kang.jpg
+        department: Electronic Engineering (EE)
+        since: "2026.12"
 
 # Alumni are rendered as a table (no photos needed).
 alumni:
