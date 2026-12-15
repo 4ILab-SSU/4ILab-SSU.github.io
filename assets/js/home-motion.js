@@ -22,6 +22,26 @@
     track.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
     sync();
+
+    // Autoplay: advance one tile every few seconds and return to the start after the last one.
+    // It waits while the pointer or keyboard focus is on the gallery, while it is off screen, and for reduced motion.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    var held = false, visible = false;
+    function hold() { held = true; }
+    function release() { held = false; }
+    gallery.addEventListener('pointerenter', hold);
+    gallery.addEventListener('pointerleave', release);
+    gallery.addEventListener('focusin', hold);
+    gallery.addEventListener('focusout', release);
+    gallery.addEventListener('touchstart', hold, { passive: true });
+    gallery.addEventListener('touchend', function () { setTimeout(release, 6000); }, { passive: true });
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.5 }).observe(gallery);
+    setInterval(function () {
+      if (held || !visible || document.hidden || gallery.classList.contains('is-static')) return;
+      var max = track.scrollWidth - track.clientWidth - 2;
+      if (track.scrollLeft >= max) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else track.scrollBy({ left: step(), behavior: 'smooth' });
+    }, 4000);
   });
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;

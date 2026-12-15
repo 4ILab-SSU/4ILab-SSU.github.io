@@ -21,7 +21,7 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
   </section>
 
   <section class="ax-section ax-band" aria-labelledby="spotlight-heading">
-    <header class="ax-head"><p class="ax-eyebrow">RESEARCH IN FOCUS</p><h2 id="spotlight-heading">New ideas. <br>Shared with <br>the world.</h2><p>{{ site.data.highlight.title }}</p></header>
+    <header class="ax-head"><p class="ax-eyebrow">RESEARCH IN FOCUS</p><h2 id="spotlight-heading">New ideas. <br>Shared with the world.</h2><p>{{ site.data.highlight.title }}</p></header>
     <div class="ax-gallery">
       <ul class="ax-gallery-track">
         {% for paper in site.data.highlight.items %}
