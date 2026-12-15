@@ -457,3 +457,12 @@ html[data-theme="dark"] .status-badge.kr, html[data-theme="dark"] .status-badge.
 html:not([data-theme="dark"]) .status-badge.completed, html:not([data-theme="dark"]) .status-badge.pending { background: #5c5f68; }
 html:not([data-theme="dark"]) .publications pre code .na, html:not([data-theme="dark"]) .publications pre code .nv { color: #5b3fa8; }
 html[data-theme="dark"] .publications pre code .nc { color: #8fb8ff; }
+
+/* Home: main figure at the top of each featured paper. Figures are drawn on white, so the panel stays white in both themes. */
+.ax-paper-figure { display: flex; align-items: center; justify-content: center; aspect-ratio: 2 / 1; margin: -6px -6px 26px; padding: 14px; border-radius: 18px; background: #fff; overflow: hidden; }
+.ax-paper-figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ax-paper-figure.is-empty { background: linear-gradient(135deg, color-mix(in srgb, var(--global-theme-color) 20%, transparent), color-mix(in srgb, #7fe3b0 16%, transparent)); }
+.ax-paper-figure.is-empty span { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.03em; color: color-mix(in srgb, var(--global-text-color) 34%, transparent); }
+.ax-gallery-track > li { flex-basis: clamp(300px, 50vw, 660px); }
+.ax-paper-figure.is-empty span { font-size: clamp(1.1rem, 2vw, 1.6rem); text-align: center; }
+@media (max-width: 760px) { .ax-gallery-track > li { flex-basis: 86vw; } }

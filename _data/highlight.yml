@@ -1,6 +1,7 @@
 # "Latest research highlight" box on the home page. Edit freely.
+# figure: main figure of the paper, a file in assets/img/highlight/ (about 1400px wide); width/height are its pixel size.
 # impact_factor (journals only): the Journal Impact Factor shown after the venue. Update it when a new JCR is released.
-title: Recently accepted papers and landmark work
+title: Papers accepted to JEV, WACV 2027, BMVC 2026 and MICCAI 2026
 items:
   - title: "Plasmon-amplified cell-specific single extracellular vesicle profiling for molecular detection of idiopathic pulmonary fibrosis"
     short_title: PAVE-IPF
@@ -8,42 +9,44 @@ items:
     impact_factor: 21.7
     summary: "세포외소포체 하나하나의 신호를 증폭해, 특발성 폐섬유증을 찾아내는 액체생검 기술입니다."
     url: /publications/#jeong2026pave
+    figure: pave-ipf.webp
+    figure_width: 1013
+    figure_height: 445
     authors: Mi Ho Jeong, Donato Conteduca, Moonhyun Choi, Yoseob Han, …, Hyungsoon Im†
   - title: "TMAL: Topology-preserving Multi-offset Affinity Learning for Curvilinear Structure Segmentation"
     short_title: TMAL
     venue: WACV 2027
     summary: "혈관처럼 가늘고 긴 구조를 끊김 없이 분할하는 방법을 연구합니다."
     url: /publications/#han2027tmal
+    figure: tmal.webp
+    figure_width: 1400
+    figure_height: 459
     authors: Suho Han*, Soungsill Park*, Kanghyun Ryu†, Yoseob Han†
   - title: "Watch Your Speech: Text-aware Video-to-Speech Synthesis with Textual Conditioning"
     short_title: Watch Your Speech
     venue: BMVC 2026
     summary: "영상에 텍스트 정보를 더해, 말소리를 생성하는 방법을 연구합니다."
     url: /publications/#lee2026watchyourspeech
+    figure: watch-your-speech.webp
+    figure_width: 1400
+    figure_height: 298
     authors: Gunwoo Lee*, Yoori Oh*, Yoseob Han
   - title: "EyeTAG: Eye Trajectory-Aware Gaze Estimation"
     short_title: EyeTAG
     venue: BMVC 2026
     summary: "눈의 움직임을 따라가며, 시선의 방향을 더 잘 이해하는 방법을 탐구합니다."
     url: /publications/#lee2026eyetag
+    figure: eyetag.webp
+    figure_width: 1400
+    figure_height: 493
     authors: Jungmin Lee, Niamat Ullah†, Yoseob Han†
   - title: "Improved Vascular Segmentation via Binary Flow Matching with Straight-Path Regularization"
     short_title: Binary Flow Matching
     venue: MICCAI 2026
     summary: "플로 매칭으로, 확산 모델보다 적은 단계에 혈관을 분할하는 방법을 연구합니다."
     url: /publications/#kim2026bfm
+    figure: bfm.webp
+    figure_width: 1400
+    figure_height: 570
     authors: Yongjun Kim, Kyong Hwan Jin, Yoseob Han, Kanghyun Ryu
-  - title: "Deep Learning STEM-EDX Tomography for Nanocrystals"
-    short_title: STEM-EDX Tomography
-    venue: Nature Machine Intelligence 2021
-    summary: "딥러닝으로 나노 결정 속 원소의 3차원 분포를 복원합니다."
-    url: /publications/#han2021stemedx
-    authors: Yoseob Han*, Jaeduck Jang*, Eunju Cha*, Junho Lee*, …, Jong Chul Ye
-  - title: "k-Space Deep Learning for Accelerated MRI"
-    short_title: k-Space Deep Learning
-    venue: IEEE TMI 2019
-    impact_factor: 12.4
-    summary: "빠르게 촬영해 비어 있는 k-space 데이터를 신경망이 직접 채워, MRI 영상을 복원합니다."
-    url: /publications/#han2019kspace
-    authors: Yoseob Han, Leonard Sunwoo, Jong Chul Ye
 note: "* equal contribution · † corresponding authors"
