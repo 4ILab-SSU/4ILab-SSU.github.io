@@ -455,18 +455,3 @@ html[data-theme="dark"] .status-badge.kr, html[data-theme="dark"] .status-badge.
 html:not([data-theme="dark"]) .status-badge.completed, html:not([data-theme="dark"]) .status-badge.pending { background: #5c5f68; }
 html:not([data-theme="dark"]) .publications pre code .na, html:not([data-theme="dark"]) .publications pre code .nv { color: #5b3fa8; }
 html[data-theme="dark"] .publications pre code .nc { color: #8fb8ff; }
-
-/* Home: evidence strip under the hero. */
-.ax-proof { padding: clamp(56px, 9vh, 100px) 0 clamp(64px, 10vh, 110px); text-align: center; }
-.ax-proof-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; list-style: none; margin: 0 0 clamp(40px, 6vh, 60px); padding: 0; }
-.ax-proof-stats li { padding: 0 12px; }
-.ax-proof-stats li + li { border-left: 1px solid var(--global-divider-color); }
-.ax-proof-stats strong { display: block; font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; color: var(--global-text-color); }
-.ax-proof-stats span { display: block; margin-top: 12px; font-size: clamp(.95rem, 1.4vw, 1.15rem); font-weight: 500; line-height: 1.45; color: var(--global-text-color-light); word-break: keep-all; }
-.ax-proof-label { font-size: 14px; font-weight: 600; color: var(--global-text-color-light); margin: 0 0 18px; }
-.ax-proof-venues { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; list-style: none; margin: 0 auto; padding: 0; max-width: 980px; }
-.ax-proof-venues li { padding: 9px 18px; border-radius: 999px; background: var(--ax-tile); font-size: clamp(.9rem, 1.3vw, 1.05rem); font-weight: 600; letter-spacing: -.01em; color: var(--global-text-color); }
-@media (max-width: 640px) {
-  .ax-proof-stats { grid-template-columns: 1fr; gap: 30px; }
-  .ax-proof-stats li + li { border-left: 0; }
-}

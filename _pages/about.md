@@ -20,16 +20,6 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     </div>
   </section>
 
-  <section class="ax-proof" aria-label="{{ home.proof.label }}">
-    <ul class="ax-proof-stats">
-      <li><strong>{% bibliography_count %}</strong><span lang="ko">{{ home.proof.papers }}</span></li>
-      <li><strong>{% bibliography_count --query @*[year>=2025] %}</strong><span lang="ko">{{ home.proof.recent }}</span></li>
-      <li><strong>Top 2%</strong><span lang="ko">{{ home.proof.top }}</span></li>
-    </ul>
-    <p class="ax-proof-label" lang="ko">{{ home.proof.venues_label }}</p>
-    <ul class="ax-proof-venues">{% for v in home.proof.venues %}<li>{{ v }}</li>{% endfor %}</ul>
-  </section>
-
   <section class="ax-section ax-band" aria-labelledby="spotlight-heading">
     <header class="ax-head"><p class="ax-eyebrow">RESEARCH IN FOCUS</p><h2 id="spotlight-heading">New ideas. <br>Shared with <br>the world.</h2><p>{{ site.data.highlight.title }}</p></header>
     <div class="ax-gallery">
