@@ -12,6 +12,7 @@
     function step() { var tile = track.querySelector('li'); return tile ? tile.getBoundingClientRect().width + 20 : 320; }
     function sync() {
       var max = track.scrollWidth - track.clientWidth - 2;
+      if (gallery.classList.contains('is-flowing')) return;
       buttons[0].disabled = track.scrollLeft <= 2;
       buttons[1].disabled = track.scrollLeft >= max;
       gallery.classList.toggle('is-static', max <= 2);
@@ -23,32 +24,54 @@
     window.addEventListener('resize', sync);
     sync();
 
-    // Autoplay: advance one tile every few seconds and return to the start after the last one.
-    // It waits while the pointer or keyboard focus is on the gallery, while it is off screen, and for reduced motion.
+    // Flow: the tiles drift from left to right without end, like the collaborator logos.
+    // The list is doubled so the loop has no seam. It waits while the pointer or keyboard focus is on the
+    // gallery and while it is off screen; with reduced motion it stays a plain scrolling list.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-    var held = false, visible = false;
-    function hold() { held = true; }
-    function release() { held = false; }
-    gallery.addEventListener('pointerenter', hold);
-    gallery.addEventListener('pointerleave', release);
+    var originals = Array.prototype.slice.call(track.children);
+    if (originals.length < 2) return;
+    originals.forEach(function (tile) {
+      var copy = tile.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('a').forEach(function (link) { link.tabIndex = -1; });
+      track.appendChild(copy);
+    });
+    gallery.classList.add('is-flowing');
+    gallery.classList.remove('is-static');
+    buttons.forEach(function (button) { button.disabled = false; });
+    function span() { return track.children[originals.length].offsetLeft - track.children[0].offsetLeft; }
+    function wrap(x) { var w = span(); while (x <= 0) x += w; while (x > w) x -= w; return x; }
+    var pos = span(), holds = 0, visible = false, last = 0;
+    track.scrollLeft = pos;
+    function hold() { holds += 1; }
+    function release() { holds = Math.max(0, holds - 1); pos = wrap(track.scrollLeft); track.scrollLeft = pos; }
+    gallery.addEventListener('pointerenter', function (event) { if (event.pointerType === 'mouse') hold(); });
+    gallery.addEventListener('pointerleave', function (event) { if (event.pointerType === 'mouse') release(); });
     gallery.addEventListener('focusin', hold);
     gallery.addEventListener('focusout', release);
     gallery.addEventListener('touchstart', hold, { passive: true });
-    gallery.addEventListener('touchend', function () { setTimeout(release, 6000); }, { passive: true });
-    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.5 }).observe(gallery);
-    setInterval(function () {
-      if (held || !visible || document.hidden || gallery.classList.contains('is-static')) return;
+    gallery.addEventListener('touchend', function () { setTimeout(release, 4000); }, { passive: true });
+    // Keep manual scrolling endless too.
+    track.addEventListener('scroll', function () {
+      if (!holds) return;
       var max = track.scrollWidth - track.clientWidth - 2;
-      if (track.scrollLeft >= max) track.scrollTo({ left: 0, behavior: 'smooth' });
-      else track.scrollBy({ left: step(), behavior: 'smooth' });
-    }, 4000);
+      if (track.scrollLeft <= 1) track.scrollLeft += span();
+      else if (track.scrollLeft >= max) track.scrollLeft -= span();
+    }, { passive: true });
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.2 }).observe(gallery);
+    function flow(now) {
+      var dt = Math.min(64, now - (last || now)); last = now;
+      if (!holds && visible && !document.hidden) { pos = wrap(pos - dt * 0.045); track.scrollLeft = pos; }
+      requestAnimationFrame(flow);
+    }
+    requestAnimationFrame(flow);
   });
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   root.classList.add('motion');
 
   // Rise into view. Items that share a parent follow one another.
-  var groups = ['.ax-head > *', '.ax-gallery-track > li', '.student-highlights > li', '.ax-news-item', '.ax-more', '.ax-note', '.ax-cta > *', '.home-collaborators'];
+  var groups = ['.ax-head > *', '.ax-gallery', '.student-highlights > li', '.ax-news-item', '.ax-more', '.ax-note', '.ax-cta > *', '.home-collaborators'];
   var targets = [];
   groups.forEach(function (selector) {
     var seen = new Map();

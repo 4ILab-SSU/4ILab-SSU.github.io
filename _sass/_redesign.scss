@@ -138,6 +138,8 @@ html[data-theme="dark"] .ax-home .research-stories.is-deck .research-story { box
 .ax-gallery { position: relative; margin-inline: calc(var(--ax-gutter) * -1); }
 .ax-gallery-track { display: flex; gap: 20px; list-style: none; margin: 0; padding: 4px var(--ax-gutter) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ax-gutter); scrollbar-width: none; }
 .ax-gallery-track::-webkit-scrollbar { display: none; }
+.ax-gallery.is-flowing .ax-gallery-track { scroll-snap-type: none; }
+.ax-gallery.is-flowing .ax-gallery-track > li { scroll-snap-align: none; }
 .ax-gallery-track > li { flex: 0 0 clamp(280px, 38vw, 460px); scroll-snap-align: start; display: flex; }
 .ax-tile { border-radius: var(--ax-radius); background: var(--global-card-bg-color); }
 .ax-paper { display: flex; flex-direction: column; width: 100%; min-height: 400px; padding: 34px 32px 30px; color: var(--global-text-color) !important; text-decoration: none !important; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
