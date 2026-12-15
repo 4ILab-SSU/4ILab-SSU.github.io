@@ -1,7 +1,11 @@
 # "Latest research highlight" box on the home page. Edit freely.
 # figure: main figure of the paper, a file in assets/img/highlight/ (about 1400px wide); width/height are its pixel size.
+# accepted: year.month of acceptance (shown as the "Accepted" badge). acceptance_rate (international conferences only): official rate in %.
+# congrats: lab members among the authors (names as in _data/members.yml); their photos and a congratulation line appear on the card.
+#   Each new combination of names needs a Korean line in _data/i18n.yml ("Congratulations 🎉 ...").
+# The home heading says "Five papers accepted" (_pages/about.md): update it when the number of items changes.
 # impact_factor (journals only): the Journal Impact Factor shown after the venue. Update it when a new JCR is released.
-title: Papers accepted to JEV, WACV 2027, BMVC 2026 and MICCAI 2026
+title: Congratulations 🎉 JEV, WACV 2027, BMVC 2026 and MICCAI 2026
 items:
   - title: "Plasmon-amplified cell-specific single extracellular vesicle profiling for molecular detection of idiopathic pulmonary fibrosis"
     short_title: PAVE-IPF
@@ -9,6 +13,7 @@ items:
     impact_factor: 21.7
     summary: "세포외소포체 하나하나의 신호를 증폭해, 특발성 폐섬유증을 찾아내는 액체생검 기술입니다."
     url: /publications/#jeong2026pave
+    accepted: "2026.12"
     figure: pave-ipf.webp
     figure_width: 1013
     figure_height: 445
@@ -18,6 +23,8 @@ items:
     venue: WACV 2027
     summary: "혈관처럼 가늘고 긴 구조를 끊김 없이 분할하는 방법을 연구합니다."
     url: /publications/#han2027tmal
+    accepted: "2026.10"
+    congrats: [Suho Han, Soungsill Park]
     figure: tmal.webp
     figure_width: 1400
     figure_height: 459
@@ -27,6 +34,9 @@ items:
     venue: BMVC 2026
     summary: "영상에 텍스트 정보를 더해, 말소리를 생성하는 방법을 연구합니다."
     url: /publications/#lee2026watchyourspeech
+    accepted: "2026.08"
+    acceptance_rate: 28
+    congrats: [Gunwoo Lee]
     figure: watch-your-speech.webp
     figure_width: 1400
     figure_height: 298
@@ -36,6 +46,9 @@ items:
     venue: BMVC 2026
     summary: "눈의 움직임을 따라가며, 시선의 방향을 더 잘 이해하는 방법을 탐구합니다."
     url: /publications/#lee2026eyetag
+    accepted: "2026.08"
+    acceptance_rate: 28
+    congrats: [Jungmin Lee, Niamat Ullah]
     figure: eyetag.webp
     figure_width: 1400
     figure_height: 493
@@ -45,6 +58,8 @@ items:
     venue: MICCAI 2026
     summary: "플로 매칭으로, 확산 모델보다 적은 단계에 혈관을 분할하는 방법을 연구합니다."
     url: /publications/#kim2026bfm
+    accepted: "2026.06"
+    acceptance_rate: 27
     figure: bfm.webp
     figure_width: 1400
     figure_height: 570
