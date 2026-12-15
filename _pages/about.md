@@ -35,7 +35,7 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     <div class="ax-gallery">
       <ul class="ax-gallery-track">
         {% for paper in site.data.highlight.items %}
-        <li><a class="ax-tile ax-paper" href="{{ paper.url | default: '/publications/' | relative_url }}"><span class="ax-tile-label">{{ paper.venue | default: 'FEATURED RESEARCH' }}</span><h3>{{ paper.short_title | default: paper.title }}</h3>{% if paper.summary %}<p lang="ko">{{ paper.summary }}</p>{% endif %}<span class="ax-tile-foot">{{ paper.authors }}</span></a></li>
+        <li><a class="ax-tile ax-paper" href="{{ paper.url | default: '/publications/' | relative_url }}"><span class="ax-tile-label">{{ paper.venue | default: 'FEATURED RESEARCH' }}{% if paper.impact_factor %} · IF {{ paper.impact_factor }}{% endif %}</span><h3>{{ paper.short_title | default: paper.title }}</h3>{% if paper.summary %}<p lang="ko">{{ paper.summary }}</p>{% endif %}<span class="ax-tile-foot">{{ paper.authors }}</span></a></li>
         {% endfor %}
       </ul>
       <div class="ax-gallery-nav"><button type="button" data-dir="-1" aria-label="Previous"><span aria-hidden="true">‹</span></button><button type="button" data-dir="1" aria-label="Next"><span aria-hidden="true">›</span></button></div>
@@ -61,22 +61,6 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     <p class="ax-more"><a class="ax-link" href="{{ '/research/' | relative_url }}">All research <span aria-hidden="true">›</span></a></p>
   </section>
 
-  <section class="ax-section" aria-labelledby="people-heading">
-    <header class="ax-head"><p class="ax-eyebrow">{{ home.people.eyebrow }}</p><h2 id="people-heading" lang="ko">{{ home.people.title | newline_to_br }}</h2><p lang="ko">{{ home.people.description }}</p></header>
-    {% include student-highlights.liquid %}
-    <p class="ax-more"><a class="ax-link" href="{{ '/people/' | relative_url }}">Get to know 4I Lab <span aria-hidden="true">›</span></a><a class="ax-link" href="{{ '/photos/' | relative_url }}">View photo albums <span aria-hidden="true">›</span></a></p>
-  </section>
-
-  <section class="home-collaborators" aria-label="Collaborators">
-    <p class="section-label">COLLABORATORS</p>
-    <div class="logo-marquee">
-      <div class="logo-track">
-        <ul>{% for c in site.data.collaborators %}<li><img src="{{ c.logo | prepend: '/assets/img/collaborators/' | relative_url }}" alt="{{ c.name | escape }}" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" decoding="async"></li>{% endfor %}</ul>
-        <ul aria-hidden="true">{% for c in site.data.collaborators %}<li><img src="{{ c.logo | prepend: '/assets/img/collaborators/' | relative_url }}" alt="" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" decoding="async"></li>{% endfor %}</ul>
-      </div>
-    </div>
-  </section>
-
   <section class="ax-section" aria-labelledby="news-heading">
     <header class="ax-head"><p class="ax-eyebrow">LATEST UPDATES</p><h2 id="news-heading">What's happening.</h2></header>
     <div class="ax-news">{% assign recent_news = site.news | sort: 'date' | reverse %}{% for item in recent_news limit: 3 %}<article class="ax-tile ax-news-item"><div class="ax-news-meta"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time>{% include news-kind.liquid item=item %}</div><div class="ax-news-body">{% include news-content.liquid item=item %}</div></article>{% endfor %}</div>
@@ -89,6 +73,16 @@ description: "We explore AI for medical imaging, multimodal understanding, and t
     <p class="ax-cta-text" lang="ko">{{ home.join.description }}</p>
     <div class="ax-actions"><a class="ax-btn ax-btn-fill" href="mailto:{{ site.data.recruitment.email }}">{{ site.data.recruitment.email }}</a><a class="ax-btn" href="{{ '/join/' | relative_url }}">{{ home.join.primary_label }} <span aria-hidden="true">›</span></a></div>
     <p class="ax-cta-note" lang="ko">{{ home.join.action_note }}</p>
+  </section>
+
+  <section class="home-collaborators" aria-label="Collaborators">
+    <p class="section-label">COLLABORATORS</p>
+    <div class="logo-marquee">
+      <div class="logo-track">
+        <ul>{% for c in site.data.collaborators %}<li><img src="{{ c.logo | prepend: '/assets/img/collaborators/' | relative_url }}" alt="{{ c.name | escape }}" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" decoding="async"></li>{% endfor %}</ul>
+        <ul aria-hidden="true">{% for c in site.data.collaborators %}<li><img src="{{ c.logo | prepend: '/assets/img/collaborators/' | relative_url }}" alt="" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" decoding="async"></li>{% endfor %}</ul>
+      </div>
+    </div>
   </section>
 </div>
 <script src="{{ '/assets/js/hero-field.js' | relative_url | bust_file_cache }}" defer></script>

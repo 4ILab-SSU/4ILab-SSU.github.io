@@ -1,9 +1,11 @@
 # "Latest research highlight" box on the home page. Edit freely.
+# impact_factor (journals only): the Journal Impact Factor shown after the venue. Update it when a new JCR is released.
 title: Recently accepted papers and landmark work
 items:
   - title: "Plasmon-amplified cell-specific single extracellular vesicle profiling for molecular detection of idiopathic pulmonary fibrosis"
     short_title: PAVE-IPF
     venue: Journal of Extracellular Vesicles
+    impact_factor: 21.7
     summary: "세포외소포체 하나하나의 신호를 증폭해, 특발성 폐섬유증을 찾아내는 액체생검 기술입니다."
     url: /publications/#jeong2026pave
     authors: Mi Ho Jeong, Donato Conteduca, Moonhyun Choi, Yoseob Han, …, Hyungsoon Im†
@@ -40,6 +42,7 @@ items:
   - title: "k-Space Deep Learning for Accelerated MRI"
     short_title: k-Space Deep Learning
     venue: IEEE TMI 2019
+    impact_factor: 12.4
     summary: "빠르게 촬영해 비어 있는 k-space 데이터를 신경망이 직접 채워, MRI 영상을 복원합니다."
     url: /publications/#han2019kspace
     authors: Yoseob Han, Leonard Sunwoo, Jong Chul Ye
