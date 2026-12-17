@@ -1,18 +1,18 @@
 // Home page scroll storytelling: the hero recedes, a statement lights up word by word,
-// sections rise into view, research areas turn over one sheet at a time, and papers sit in a swipeable row.
+// sections rise into view, research areas turn over one sheet at a time, and papers sit in a fixed grid.
 (function () {
   var root = document.documentElement;
   var home = document.querySelector('.ax-home');
   if (!home) return;
 
-  // Paper gallery: the buttons move one tile at a time; touch and trackpads scroll it directly.
+  // Paper gallery: a fixed grid on wide screens. On narrow screens it is a swipeable row and
+  // the buttons move one tile at a time.
   home.querySelectorAll('.ax-gallery').forEach(function (gallery) {
     var track = gallery.querySelector('.ax-gallery-track');
     var buttons = gallery.querySelectorAll('.ax-gallery-nav button');
     function step() { var tile = track.querySelector('li'); return tile ? tile.getBoundingClientRect().width + 20 : 320; }
     function sync() {
       var max = track.scrollWidth - track.clientWidth - 2;
-      if (gallery.classList.contains('is-flowing')) return;
       buttons[0].disabled = track.scrollLeft <= 2;
       buttons[1].disabled = track.scrollLeft >= max;
       gallery.classList.toggle('is-static', max <= 2);
@@ -24,47 +24,6 @@
     window.addEventListener('resize', sync);
     sync();
 
-    // Flow: the tiles drift from left to right without end, like the collaborator logos.
-    // The list is doubled so the loop has no seam. It waits while the pointer or keyboard focus is on the
-    // gallery and while it is off screen; with reduced motion it stays a plain scrolling list.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-    var originals = Array.prototype.slice.call(track.children);
-    if (originals.length < 2) return;
-    originals.forEach(function (tile) {
-      var copy = tile.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      copy.querySelectorAll('a').forEach(function (link) { link.tabIndex = -1; });
-      track.appendChild(copy);
-    });
-    gallery.classList.add('is-flowing');
-    gallery.classList.remove('is-static');
-    buttons.forEach(function (button) { button.disabled = false; });
-    function span() { return track.children[originals.length].offsetLeft - track.children[0].offsetLeft; }
-    function wrap(x) { var w = span(); while (x <= 0) x += w; while (x > w) x -= w; return x; }
-    var pos = span(), holds = 0, visible = false, last = 0;
-    track.scrollLeft = pos;
-    function hold() { holds += 1; }
-    function release() { holds = Math.max(0, holds - 1); pos = wrap(track.scrollLeft); track.scrollLeft = pos; }
-    gallery.addEventListener('pointerenter', function (event) { if (event.pointerType === 'mouse') hold(); });
-    gallery.addEventListener('pointerleave', function (event) { if (event.pointerType === 'mouse') release(); });
-    gallery.addEventListener('focusin', hold);
-    gallery.addEventListener('focusout', release);
-    gallery.addEventListener('touchstart', hold, { passive: true });
-    gallery.addEventListener('touchend', function () { setTimeout(release, 4000); }, { passive: true });
-    // Keep manual scrolling endless too.
-    track.addEventListener('scroll', function () {
-      if (!holds) return;
-      var max = track.scrollWidth - track.clientWidth - 2;
-      if (track.scrollLeft <= 1) track.scrollLeft += span();
-      else if (track.scrollLeft >= max) track.scrollLeft -= span();
-    }, { passive: true });
-    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.2 }).observe(gallery);
-    function flow(now) {
-      var dt = Math.min(64, now - (last || now)); last = now;
-      if (!holds && visible && !document.hidden) { pos = wrap(pos - dt * 0.045); track.scrollLeft = pos; }
-      requestAnimationFrame(flow);
-    }
-    requestAnimationFrame(flow);
   });
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
